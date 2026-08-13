@@ -88,16 +88,32 @@ Done — see "Sleep protocol" above. 10pm bedtime confirmed by Adam, 5 recurring
 daily events created directly in his Google Calendar (primary calendar,
 Asia/Singapore time) on 2026-08-08.
 
-## Immediate next steps
+## Status (updated 2026-08-13, verified live)
 
-1. Confirm `summon.company` has the full working copy of the old Vitals product,
-   then `git rm` the legacy files listed above from this repo (keep history).
-2. Scaffold the new `vitals.run` site. No stack decision made yet — ask Adam, or
-   default to a zero-dependency static approach (matches how this repo already
-   deploys cleanly to Vercel) unless he wants something else.
-3. Build a sleep-protocol page/section using the confirmed 10pm-anchored schedule
-   above, written in Adam's voice, not Bryan Johnson's.
-4. Confirm Adam's actual wake time and correct the "morning light" time if it's not
-   ~6am, in both this file and the Google Calendar event.
-5. Keep this file updated as the single source of truth as the project evolves —
-   this is the file every new agent/session should read first.
+Steps 1 to 3 below are done. This section replaces the old numbered
+"immediate next steps" list, which described them as still pending after
+they had already shipped.
+
+- **Legacy removed.** The old Vitals dashboard files are gone from this repo
+  (confirmed 2026-08-13: no `README.md`, `SKILL.md`, `dashboard.html`, etc.
+  remain). Preserved at `summon.company`.
+- **New site scaffolded and live.** Zero-dependency static HTML/CSS
+  (`index.html`, `diet.html`, `sleep.html`, `train.html`, `style.css`), no
+  build step, deployed via `vercel.json` (`cleanUrls`, no trailing slash).
+- **Sleep protocol built in**, matching the 10pm-anchored schedule below.
+- **Deploy history fixed 2026-08-13.** The Vercel project named "vitals.run"
+  (`prj_YJyrzVmz1CQdBPLrKIMG80BgWQ4G`) was still wired to the
+  `summon.company` GitHub repo from before the pivot, so the live domain was
+  serving stale Summon content for days after this repo's own site was
+  ready. This repo was never linked to that Vercel project at all
+  (`.vercel/project.json` did not exist). Fixed by linking this repo to that
+  project and deploying directly via `vercel --prod`. Verified live:
+  `https://vitals.run` now serves this repo's actual `index.html` ("vitals.run
+  — Adam Pang's living protocol"), zero Summon references. If a future
+  GitHub-integration redeploy of `summon.company` ever re-aliases this
+  domain again, re-run `vercel --prod` from this repo to reclaim it.
+
+## Open item
+
+Confirm Adam's actual wake time and correct the "morning light" time below if
+it's not ~6am, in both this file and the Google Calendar event.
