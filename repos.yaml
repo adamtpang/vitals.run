@@ -1,0 +1,10 @@
+# repos.yaml v0 — see github.com/adamtpang/repo-connect
+repo: vitals.run
+is: Adam Pang's personal, public health protocol — sleep, diet, and training rules stated in exact numbers, no products, no supplements to sell.
+url: https://vitals.run
+
+kin:
+  - repo: summon.guide
+    why: vitals.run states the protocol as static rules; summon.guide is where a health-mentor guide layer (Bryan Johnson, Andrew Huberman, Carnivore Aurelius framing) would live as chattable figures, same pattern as its existing wealth legends, so protocol questions get sourced reasoning instead of a static page
+  - repo: summon.company
+    why: this repo used to hold "Vitals," a portable company-operating-dashboard product (KPIs, roadmap, decisions), before it was renamed and moved wholesale to summon.company. No shared code today, this repo is now a fully separate static health-protocol site, but the origin history explains why two unrelated-looking projects share a name root.
