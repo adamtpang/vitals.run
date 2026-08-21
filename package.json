@@ -1,0 +1,7 @@
+{
+  "name": "vitals.run",
+  "private": true,
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}

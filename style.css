@@ -180,6 +180,96 @@ a.cta {
 
 a.cta:hover { border-color: var(--accent); }
 
+form.log-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 2rem 0;
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+  padding: 1.25rem;
+}
+
+form.log-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+form.log-form label.wide { grid-column: 1 / -1; }
+
+form.log-form label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+form.log-form input,
+form.log-form select,
+form.log-form textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  padding: 0.5rem 0.6rem;
+}
+
+form.log-form input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+}
+
+form.log-form button {
+  grid-column: 1 / -1;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.75rem;
+  cursor: pointer;
+}
+
+form.log-form button:hover { opacity: 0.9; }
+
+table.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  margin: 1.5rem 0;
+}
+
+table.log-table th, table.log-table td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.6rem;
+  text-align: center;
+}
+
+table.log-table th {
+  color: var(--text-dim);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+table.log-table td:first-child, table.log-table th:first-child { text-align: left; }
+
+.hit { color: var(--accent); }
+.miss { color: var(--text-dim); }
+
 footer.site {
   margin-top: 5rem;
   padding-top: 1.5rem;
