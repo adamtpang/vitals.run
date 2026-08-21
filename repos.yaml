@@ -1,6 +1,6 @@
-# repos.yaml v0 — see github.com/adamtpang/repo-connect
+# repos.yaml v0 (see github.com/adamtpang/repo-connect)
 repo: vitals.run
-is: Adam Pang's personal, public health protocol — sleep, diet, and training rules stated in exact numbers, no products, no supplements to sell.
+is: Adam Pang's personal, public health protocol, sleep, diet, and training rules stated in exact numbers, no products, no supplements to sell.
 url: https://vitals.run
 
 kin:

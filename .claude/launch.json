@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "vitals",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["--yes", "serve", ".", "-l", "4173"],
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--", "-p", "4173"],
       "port": 4173
     }
   ]
