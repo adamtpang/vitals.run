@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
 import { StatsGrid } from "@/components/protocol";
+import { GradeLegend } from "@/components/grade";
 
 const stats = [
   { label: "Bedtime", value: "10:00 PM" },
@@ -28,7 +29,7 @@ const live = [
   {
     href: "/mind",
     title: "The Mind Protocol",
-    desc: "Does AI therapy actually work, especially for men? The research, and where the real risk is.",
+    desc: "AI therapy, dopamine, and flow. What the research supports and where it stops.",
   },
   {
     href: "/log",
@@ -60,6 +61,22 @@ export default function Home() {
         The body doesn&apos;t negotiate. It responds to inputs, on a schedule, whether you respect
         the schedule or not. Most people find that out the hard way, repeatedly, and call it bad
         luck. It isn&apos;t luck. It&apos;s protocol debt.
+      </p>
+
+      <h2 className="mb-4 mt-12 text-lg font-semibold tracking-tight">Everything here is graded</h2>
+      <p className="mb-2 text-muted-foreground">
+        The protocol is free and always will be. What is rarer than the protocol is an honest
+        account of how well any of it is actually evidenced, so every claim on this site carries
+        a grade.
+      </p>
+
+      <GradeLegend />
+
+      <p className="text-[0.95rem] text-muted-foreground">
+        This costs something to publish. It means saying out loud that the animal-based framing on
+        the diet page is the weakest-evidenced rule here, that the warm-light rule survives on
+        mechanism rather than outcomes, and that the dopamine section is a model rather than a
+        law. A protocol you can only defend by not grading it is not a protocol, it is a brand.
       </p>
 
       <h2 className="mb-4 mt-12 text-lg font-semibold tracking-tight">What&apos;s live</h2>

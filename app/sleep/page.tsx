@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
 import { ProtocolTimeline, ProtocolList } from "@/components/protocol";
+import type { GradeLevel } from "@/components/grade";
 
 export const metadata: Metadata = {
   title: "Sleep Protocol - vitals.run",
   description:
-    "10:00 PM, every day, no negotiation. The sleep protocol Adam Pang runs, timed, defended, and tracked nightly.",
+    "10:00 PM, every day, no negotiation. The sleep protocol Adam Pang runs, timed, defended, tracked nightly, and graded by how good the evidence actually is.",
 };
 
 const timeline = [
@@ -14,23 +15,63 @@ const timeline = [
   { t: "4:00 PM", d: "last fluids taper begins" },
   { t: "5:00 PM", d: "no arguments, no conflict, the nervous system doesn't clock out on command" },
   { t: "6:00 PM", d: "last meal, 4hrs clear before bed, lowers resting heart rate overnight" },
-  { t: "8:00 PM", d: "lights go warm, amber/red only, blue-light filters on" },
+  { t: "8:00 PM", d: "lights go amber and red only, blue-light filters on" },
   { t: "9:00 PM", d: "screens off, reading, bathing, meditation, journaling, family, nothing that argues with sleep" },
-  { t: "10:00 PM", d: "lights out, every day, ±30 min, weekends included" },
+  { t: "10:00 PM", d: "lights out, every day, plus or minus 30 min, weekends included" },
   { t: "~6:00 AM", d: "wake, morning light in the eyes within 30 min, unconfirmed exact time, adjusting" },
 ];
 
-const rules = [
-  { title: "Sleep is the #1 priority.", note: "Not something you get to if the day allows it. The day is built around it." },
-  { title: "Same bedtime, every night.", note: "10:00 PM ± 30 minutes. Weekends do not get an exception, the body doesn't know it's Saturday." },
-  { title: "60-minute screen-free wind-down.", note: "Starts 9:00 PM. Reading, bathing, meditation, journaling, music, family time, anything that isn't a screen arguing for your attention." },
-  { title: "Last meal by 6:00 PM.", note: "Four clear hours before bed. Digestion competing with sleep is a fight sleep loses quietly, you just wake up worse." },
-  { title: "No caffeine, alcohol, or stimulants after noon.", note: "Caffeine's half-life is ~6 hours. A 2 PM coffee is still partially active at 8 PM." },
-  { title: "Warm light only after 8:00 PM.", note: "Dim to amber/red. Blue light tells the brain it's noon; the brain believes it." },
-  { title: "Room at 60-67°F (15-19°C).", note: "Core temperature has to drop to fall asleep. A warm room fights that directly." },
-  { title: "Dark, quiet, clutter-free.", note: "Good mattress, good pillows. This is infrastructure, not decor." },
-  { title: "Morning light within 30 minutes of waking.", note: "Sets the clock for the following night. Skip this and the whole schedule drifts." },
-  { title: "Track it, every night. Adjust weekly.", note: "A protocol you don't measure is a hope, not a system." },
+const rules: { title: string; note: string; grade: GradeLevel }[] = [
+  {
+    title: "Sleep is the #1 priority.",
+    note: "Not something you get to if the day allows it. The day is built around it. Sleep loss degrading cognition, glucose handling and immune function is about as solid as human physiology gets.",
+    grade: "established",
+  },
+  {
+    title: "Same bedtime, every night.",
+    note: "10:00 PM plus or minus 30 minutes, weekends included. Regularity predicts outcomes in large observational cohorts, sometimes more strongly than duration does. Observational, so causation is not proven, but the signal is consistent.",
+    grade: "associated",
+  },
+  {
+    title: "60-minute screen-free wind-down.",
+    note: "Starts 9:00 PM. Trials find real but modest effects on sleep onset. The honest read is that removing the argument, the feed, the inbox, the notification, matters more than the photons do.",
+    grade: "associated",
+  },
+  {
+    title: "Last meal by 6:00 PM.",
+    note: "Four clear hours before bed. Late eating tracks with worse sleep quality and higher overnight heart rate in human studies. Much of the trial evidence for eating windows is confounded by the calorie reduction that comes with them.",
+    grade: "associated",
+  },
+  {
+    title: "No caffeine, alcohol, or stimulants after noon.",
+    note: "Caffeine's half-life is roughly 6 hours, so a 2 PM coffee is still working at 8 PM. Controlled trials show caffeine taken 6 hours before bed measurably disrupts sleep even when people report feeling no effect. This one is not a preference.",
+    grade: "established",
+  },
+  {
+    title: "Amber and red light only after 8:00 PM.",
+    note: "Blue light suppressing melatonin is real and demonstrated in the lab. The jump from that to a meaningful change in how you actually sleep is where the evidence thins out. Kept because it costs nothing, not because it is proven.",
+    grade: "mechanistic",
+  },
+  {
+    title: "Room at 60-67F (15-19C).",
+    note: "Core temperature has to drop to initiate sleep, and that thermoregulatory requirement is established physiology. The specific degree range is a sensible convention built on top of it, not a measured optimum.",
+    grade: "established",
+  },
+  {
+    title: "Dark, quiet, clutter-free.",
+    note: "Dark and quiet have real evidence: light and noise fragment sleep architecture measurably. Clutter-free is honestly aesthetic preference wearing a lab coat. Keeping it, but not pretending it is data.",
+    grade: "associated",
+  },
+  {
+    title: "Morning light within 30 minutes of waking.",
+    note: "Light exposure setting circadian phase is core chronobiology, demonstrated repeatedly in humans. This is the highest-confidence item on the page and the one most often skipped.",
+    grade: "established",
+  },
+  {
+    title: "Track it, every night. Adjust weekly.",
+    note: "A protocol you don't measure is a hope, not a system. This is a method rather than a health claim, so its grade reflects the tracking-improves-adherence literature, not sleep itself.",
+    grade: "associated",
+  },
 ];
 
 export default function SleepPage() {
@@ -50,6 +91,12 @@ export default function SleepPage() {
       <ProtocolTimeline rows={timeline} />
 
       <h2 className="mb-4 mt-12 text-lg font-semibold tracking-tight">The rules behind the schedule</h2>
+      <p className="mb-2 text-[0.9rem] text-muted-foreground">
+        Every rule carries the honest strength of its evidence.{" "}
+        <Link href="/" className="cta">
+          What the grades mean
+        </Link>
+      </p>
       <ProtocolList items={rules} />
 
       <p className="mt-10 text-[0.95rem] text-muted-foreground">

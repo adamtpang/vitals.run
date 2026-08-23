@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
 import { StatsGrid, ProtocolList } from "@/components/protocol";
+import type { GradeLevel } from "@/components/grade";
 
 export const metadata: Metadata = {
   title: "Diet Protocol - vitals.run",
   description:
-    "Food as input, not entertainment. The eating protocol Adam Pang runs, animal-based baseline, closed eating window, no outsourcing decisions to hunger.",
+    "Food as input, not entertainment. The eating protocol Adam Pang runs, animal-based baseline, closed eating window, every claim graded by how good the evidence actually is.",
 };
 
 const stats = [
@@ -18,14 +19,42 @@ const stats = [
   { label: "Caffeine cutoff", value: "12:00 PM" },
 ];
 
-const rules = [
-  { title: "Protein first, every meal.", note: "1g per lb bodyweight, non-negotiable, hit 150g before anything else on the plate counts." },
-  { title: "Animal-based baseline.", note: "Meat, eggs, and whole food as the default. Seed oils and refined sugar are the exception you have to actively choose, not the default you have to actively avoid." },
-  { title: "Eating window closes at 6:00 PM.", note: "Same anchor as the sleep protocol, four clear hours before bed, every night, no exceptions for what the day was like." },
-  { title: "No caffeine after 12:00 PM.", note: "Half-life ~6 hours. This is a sleep rule wearing a diet costume, the two protocols share this line on purpose." },
-  { title: "Electrolytes, not just water.", note: "Sodium, potassium, magnesium. Plain water without them is how you end up dehydrated while drinking constantly." },
-  { title: "No convenience food as the default.", note: "If a meal wasn't planned, hunger picked it, and hunger has bad taste. Plan the next meal before you're hungry enough to skip the plan." },
-  { title: "Track it, every day.", note: "Same rule as sleep. What isn't logged isn't a protocol, it's a mood." },
+const rules: { title: string; note: string; grade: GradeLevel }[] = [
+  {
+    title: "Protein first, every meal.",
+    note: "1g per lb bodyweight, so 150g. Protein driving muscle protein synthesis and satiety is well supported in humans. The specific 1g per lb figure sits at or slightly above the top of the evidence-based range, which is usually given as 1.6 to 2.2g per kg. It is a defensible round number, not a measured optimum.",
+    grade: "associated",
+  },
+  {
+    title: "Animal-based baseline.",
+    note: "Meat, eggs, and whole food as the default. Honest grade, and this is the weakest-evidenced rule on the site: there is no human trial showing an animal-based diet beats a comparable whole-food diet on hard outcomes. The seed oil case in particular is mechanistic and contested, not demonstrated. This is running because it works for adherence and satiety here, which is a real reason, just not the one usually given for it.",
+    grade: "mechanistic",
+  },
+  {
+    title: "Eating window closes at 6:00 PM.",
+    note: "Same anchor as the sleep protocol, four clear hours before bed. Time-restricted eating trials mostly show benefits that track the calorie reduction it causes rather than the timing itself. The sleep-side rationale (lower overnight heart rate, better sleep quality) is the stronger half of the case.",
+    grade: "associated",
+  },
+  {
+    title: "No caffeine after 12:00 PM.",
+    note: "Half-life around 6 hours. This is a sleep rule wearing a diet costume, and the two protocols share the line on purpose. Controlled trials back it directly.",
+    grade: "established",
+  },
+  {
+    title: "Electrolytes, not just water.",
+    note: "Sodium, potassium, magnesium. Genuinely established for high sweat loss and heavy training. For a normally active person in a temperate week, the case is mechanistic rather than demonstrated, and the popular version of this advice is far more confident than the data.",
+    grade: "mechanistic",
+  },
+  {
+    title: "No convenience food as the default.",
+    note: "If a meal wasn't planned, hunger picked it, and hunger has bad taste. This one is stronger than most diet advice: a controlled inpatient feeding trial found people ate substantially more and gained weight on ultra-processed food versus a matched unprocessed diet, with food freely available in both arms.",
+    grade: "associated",
+  },
+  {
+    title: "Track it, every day.",
+    note: "Same rule as sleep. What isn't logged isn't a protocol, it's a mood. Self-monitoring improving adherence is reasonably supported; whether it improves outcomes on its own is less clear.",
+    grade: "associated",
+  },
 ];
 
 export default function DietPage() {
@@ -51,12 +80,19 @@ export default function DietPage() {
       </p>
 
       <h2 className="mb-4 mt-12 text-lg font-semibold tracking-tight">What&apos;s actually running</h2>
+      <p className="mb-2 text-[0.9rem] text-muted-foreground">
+        Every rule carries the honest strength of its evidence.{" "}
+        <Link href="/" className="cta">
+          What the grades mean
+        </Link>
+      </p>
       <ProtocolList items={rules} />
 
       <p className="mt-10 text-[0.95rem] text-muted-foreground">
-        Fasting-window start time and supplement stack are still being confirmed. Calories and
-        macros above are locked and running as of today, updated again once a few weeks of
-        tracked weight trend say otherwise.
+        Note what the grades do to this page. The macros and the caffeine cutoff hold up. The
+        animal-based framing, which is the part that reads most like an identity, is the
+        weakest-evidenced thing here. That is worth knowing about your own protocol rather than
+        defending.
       </p>
 
       <p className="mt-6">

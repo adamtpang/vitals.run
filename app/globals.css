@@ -15,6 +15,11 @@
   --ring: #d97a3f;
   --card-foreground: #ededed;
   --radius: 0px;
+
+  --grade-established: #5bbf7a;
+  --grade-associated: #5b9bd5;
+  --grade-mechanistic: #a084d8;
+  --grade-marketing: #d96a6a;
 }
 
 @media (prefers-color-scheme: light) {
@@ -30,6 +35,11 @@
     --input: #e2e0da;
     --ring: #b5561f;
     --card-foreground: #171512;
+
+    --grade-established: #1f7a42;
+    --grade-associated: #1f5f9e;
+    --grade-mechanistic: #6b46a8;
+    --grade-marketing: #b3342f;
   }
 }
 
@@ -56,3 +66,21 @@ a.cta {
 a.cta:hover {
   border-color: var(--primary);
 }
+
+.grade {
+  display: inline-block;
+  font-family: "SF Mono", "Berkeley Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid currentColor;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+}
+
+.grade-established { color: var(--grade-established); }
+.grade-associated { color: var(--grade-associated); }
+.grade-mechanistic { color: var(--grade-mechanistic); }
+.grade-marketing { color: var(--grade-marketing); }
