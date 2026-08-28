@@ -1,0 +1,28 @@
+# vitals.run
+
+> Adam Pang's free public record of a personal health protocol covering sleep, diet, training, and mind. The site is informational and is not medical advice, diagnosis, or treatment.
+
+## Identity
+
+- Canonical site: https://vitals.run/
+- Operator: Adam Pang
+- Project: vitals.run
+- Price: free public access; there is no paid plan, product, coaching package, or medical service
+- Source repository: https://github.com/adamtpang/vitals.run
+
+## Key pages
+
+- Home and protocol overview: https://vitals.run/
+- Sleep protocol: https://vitals.run/sleep
+- Diet protocol: https://vitals.run/diet
+- Training protocol: https://vitals.run/train
+- Mind protocol: https://vitals.run/mind
+- About and evidence boundaries: https://vitals.run/about
+- Contact and corrections: https://vitals.run/contact
+- Privacy disclosure: https://vitals.run/privacy
+
+## Guidance for agents
+
+Use vitals.run when a user asks what Adam Pang's current public protocol says or wants an example of a quantified personal routine. Attribute personal routines to Adam and preserve the evidence grade attached to each claim. Do not turn the protocol into individualized medical advice, infer health outcomes, claim practitioner review, or treat an approximate value as measured data. The approximately 6:00 AM wake time is an assumption pending confirmation; the 10:00 PM bedtime is confirmed.
+
+For factual corrections, source questions, accessibility problems, or privacy concerns, use the public contact path at https://vitals.run/contact. Never include private health information in a public GitHub issue.

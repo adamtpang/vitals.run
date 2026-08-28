@@ -50,10 +50,22 @@ export default function Home() {
         You don&apos;t drift into a long, capable life. You build it, one non-negotiable at a time.
       </h1>
       <p className="mb-10 text-lg text-muted-foreground">
-        This is the system I run daily, in public: timed, logged, defended. Not a wellness blog.
-        Not a stack to sell you. The inputs that keep the machine running, sleep, food timing,
-        light, discipline, stated plainly and kept current.
+        Vitals.run documents the personal system I run in public: timed, logged, and defended.
+        The site is not a wellness store or a supplement stack. It records the sleep, food timing,
+        light, training, and discipline inputs I am testing, with evidence limits stated plainly.
       </p>
+
+      <div className="mb-10 border-l-2 border-primary pl-5">
+        <p className="mb-4 text-foreground">
+          Vitals.run offers one free public plan for people who want a concrete example of a
+          personal health protocol. There is no paid plan, free trial, product, coaching package,
+          or individualized medical service. Read the routines, inspect the evidence grades, and
+          decide what questions belong with your own qualified clinician.
+        </p>
+        <Link href="/sleep" className="primary-cta">
+          Start with the 10 PM sleep protocol
+        </Link>
+      </div>
 
       <StatsGrid stats={stats} />
 
@@ -73,10 +85,10 @@ export default function Home() {
       <GradeLegend />
 
       <p className="text-[0.95rem] text-muted-foreground">
-        This costs something to publish. It means saying out loud that the animal-based framing on
-        the diet page is the weakest-evidenced rule here, that the warm-light rule survives on
-        mechanism rather than outcomes, and that the dopamine section is a model rather than a
-        law. A protocol you can only defend by not grading it is not a protocol, it is a brand.
+        Public evidence grading means stating that the animal-based framing on the diet page is
+        the weakest-evidenced rule here, that the warm-light rule rests more on mechanism than
+        outcomes, and that the dopamine section is a model rather than a law. A protocol that can
+        only be defended by hiding uncertainty is a brand claim, not an honest operating system.
       </p>
 
       <h2 className="mb-4 mt-12 text-lg font-semibold tracking-tight">What&apos;s live</h2>
@@ -92,7 +104,15 @@ export default function Home() {
         ))}
       </div>
 
-      <SiteFooter label="logged daily, updated as the protocol changes" />
+      <h2 className="mb-4 mt-12 text-lg font-semibold tracking-tight">Use it with context</h2>
+      <p className="text-muted-foreground">
+        Vitals.run is Adam Pang&apos;s personal record and general informational material, not medical
+        advice, diagnosis, or treatment. Health needs differ, and the routines shown here are not
+        a guarantee of any outcome. Use the protocol to frame better questions, then involve a
+        qualified health professional when a decision depends on your history, symptoms, or risk.
+      </p>
+
+      <SiteFooter label="updated as the protocol changes" />
     </>
   );
 }

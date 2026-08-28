@@ -1,9 +1,35 @@
 import { neon } from "@neondatabase/serverless";
+import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 
 const sql = neon(process.env.DATABASE_URL!);
 
+function hasValidAccessToken(req: NextRequest) {
+  const expected = process.env.LOG_ACCESS_TOKEN;
+  const authorization = req.headers.get("authorization") || "";
+  const provided = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
+
+  if (!expected || !provided) return false;
+
+  const expectedBuffer = Buffer.from(expected);
+  const providedBuffer = Buffer.from(provided);
+  return (
+    expectedBuffer.length === providedBuffer.length &&
+    timingSafeEqual(expectedBuffer, providedBuffer)
+  );
+}
+
+function accessDenied() {
+  const configured = Boolean(process.env.LOG_ACCESS_TOKEN);
+  return NextResponse.json(
+    { error: configured ? "Unauthorized" : "Private log access is not configured" },
+    { status: configured ? 401 : 503 },
+  );
+}
+
 export async function GET(req: NextRequest) {
+  if (!hasValidAccessToken(req)) return accessDenied();
+
   const limitParam = parseInt(req.nextUrl.searchParams.get("limit") || "30", 10);
   const limit = Math.min(limitParam || 30, 90);
   const rows = await sql`
@@ -17,6 +43,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  if (!hasValidAccessToken(req)) return accessDenied();
+
   const b = await req.json();
   if (!b.log_date) {
     return NextResponse.json({ error: "log_date is required (YYYY-MM-DD)" }, { status: 400 });

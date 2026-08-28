@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
 import { Button } from "@/components/ui/button";
@@ -32,6 +32,8 @@ function mark(v: boolean | null) {
 export default function LogPage() {
   const [rows, setRows] = useState<LogRow[]>([]);
   const [status, setStatus] = useState("");
+  const [accessToken, setAccessToken] = useState("");
+  const [unlocked, setUnlocked] = useState(false);
   const [form, setForm] = useState({
     log_date: new Date().toISOString().slice(0, 10),
     mood: "",
@@ -45,19 +47,28 @@ export default function LogPage() {
     notes: "",
   });
 
-  async function loadLog() {
+  async function loadLog(token = accessToken) {
     try {
-      const res = await fetch("/api/log?limit=30");
+      const res = await fetch("/api/log?limit=30", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) throw new Error("access denied");
       const data = await res.json();
       setRows(data);
+      return true;
     } catch {
       setRows([]);
+      return false;
     }
   }
 
-  useEffect(() => {
-    loadLog();
-  }, []);
+  async function handleUnlock(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus("Checking access...");
+    const allowed = await loadLog(accessToken);
+    setUnlocked(allowed);
+    setStatus(allowed ? "Private log unlocked for this tab." : "Access denied.");
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -65,7 +76,10 @@ export default function LogPage() {
     try {
       const res = await fetch("/api/log", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
           ...form,
           mood: form.mood || null,
@@ -92,6 +106,28 @@ export default function LogPage() {
         numbers or it didn&apos;t.
       </p>
 
+      {!unlocked ? (
+        <form onSubmit={handleUnlock} className="my-8 border border-border bg-card p-5">
+          <Label htmlFor="access_token">Operator access token</Label>
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+            <Input
+              id="access_token"
+              type="password"
+              required
+              autoComplete="current-password"
+              value={accessToken}
+              onChange={(e) => setAccessToken(e.target.value)}
+            />
+            <Button type="submit" className="shrink-0">
+              Unlock private log
+            </Button>
+          </div>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Protocol records are private. The token stays in this browser tab and is not saved by
+            the page.
+          </p>
+        </form>
+      ) : (
       <form onSubmit={handleSubmit} className="my-8 grid grid-cols-2 gap-4 border border-border bg-card p-5">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="log_date">Date</Label>
@@ -181,9 +217,12 @@ export default function LogPage() {
           Save today
         </Button>
       </form>
+      )}
       {status ? <p className="-mt-6 mb-6 text-sm text-muted-foreground">{status}</p> : null}
 
-      <h2 className="mb-4 mt-12 text-lg font-semibold tracking-tight">Recent</h2>
+      {unlocked ? (
+      <>
+      <h2 className="mb-4 mt-12 text-lg font-semibold tracking-tight">Recent private entries</h2>
       <Table>
         <TableHeader>
           <TableRow>
@@ -222,6 +261,8 @@ export default function LogPage() {
           )}
         </TableBody>
       </Table>
+      </>
+      ) : null}
 
       <p className="mt-6">
         <Link href="/" className="cta">

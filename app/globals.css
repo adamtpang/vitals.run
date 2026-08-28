@@ -67,6 +67,34 @@ a.cta:hover {
   border-color: var(--primary);
 }
 
+a.primary-cta {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary-foreground);
+  text-decoration: none;
+}
+
+a.primary-cta:hover {
+  filter: brightness(1.08);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="checkbox"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
 .grade {
   display: inline-block;
   font-family: "SF Mono", "Berkeley Mono", ui-monospace, Menlo, Consolas, monospace;
