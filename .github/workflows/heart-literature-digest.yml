@@ -1,0 +1,28 @@
+name: Heart literature digest
+
+# Schedule is intentionally absent. This workflow does not run unless someone
+# starts it with workflow_dispatch. See engine/README.md before adding a cron.
+# Add that cron only after the OPENALEX_API_KEY Actions secret exists.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run one bounded digest
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: node --experimental-strip-types engine/src/cli.ts
+      - name: Upload digest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: heart-literature-digest
+          path: research/digests/*.md
+          if-no-files-found: warn

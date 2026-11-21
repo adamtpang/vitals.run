@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "id": "https://openalex.org/W100",
+      "display_name": "OpenAlex heart example",
+      "publication_date": "2026-11-17",
+      "doi": "https://doi.org/10.1000/openalex.100",
+      "is_retracted": false,
+      "abstract_inverted_index": {
+        "Lipoprotein(a)": [0],
+        "levels": [1],
+        "were": [2],
+        "described.": [3]
+      }
+    },
+    {
+      "id": "https://openalex.org/W200",
+      "display_name": "Retracted OpenAlex example",
+      "publication_date": "2026-11-16",
+      "doi": null,
+      "is_retracted": true,
+      "abstract_inverted_index": {
+        "This": [0],
+        "work": [1],
+        "is": [2],
+        "retracted.": [3]
+      }
+    }
+  ]
+}

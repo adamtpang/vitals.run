@@ -1,0 +1,49 @@
+{
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT00000001",
+          "briefTitle": "Active heart failure example"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "lastUpdatePostDateStruct": { "date": "2026-11-20" }
+        },
+        "descriptionModule": {
+          "briefSummary": "This study enrolls adults with heart failure. Extra detail is not the summary."
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT00000002",
+          "briefTitle": "Stopped atherosclerosis example"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "lastUpdatePostDateStruct": { "date": "2026-11-19" }
+        },
+        "descriptionModule": {
+          "briefSummary": "The sponsor stopped this atherosclerosis study."
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT00000003",
+          "briefTitle": "Paused Lp(a) example"
+        },
+        "statusModule": {
+          "overallStatus": "SUSPENDED",
+          "lastUpdatePostDateStruct": { "date": "2026-11-18" }
+        },
+        "descriptionModule": {
+          "briefSummary": "Enrollment is paused."
+        }
+      }
+    }
+  ]
+}

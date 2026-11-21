@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<PubmedArticleSet>
+<PubmedArticle>
+  <MedlineCitation>
+    <PMID Version="1">111</PMID>
+    <Article>
+      <Journal>
+        <JournalIssue>
+          <PubDate><Year>2026</Year><Month>Nov</Month><Day>18</Day></PubDate>
+        </JournalIssue>
+      </Journal>
+      <ArticleTitle>Example atherosclerosis paper.</ArticleTitle>
+      <ELocationID EIdType="doi" ValidYN="Y">10.1000/example.111</ELocationID>
+      <Abstract>
+        <AbstractText Label="RESULTS">Events were unchanged in the treated group. A second sentence stays out of the summary.</AbstractText>
+      </Abstract>
+      <ArticleDate DateType="Electronic"><Year>2026</Year><Month>11</Month><Day>18</Day></ArticleDate>
+    </Article>
+    <PublicationTypeList>
+      <PublicationType UI="D016428">Journal Article</PublicationType>
+    </PublicationTypeList>
+  </MedlineCitation>
+</PubmedArticle>
+<PubmedArticle>
+  <MedlineCitation>
+    <PMID Version="1">222</PMID>
+    <Article>
+      <ArticleTitle>Retracted heart failure example.</ArticleTitle>
+      <Abstract>
+        <AbstractText>This record was withdrawn by the journal.</AbstractText>
+      </Abstract>
+    </Article>
+    <PublicationTypeList>
+      <PublicationType UI="D016440">Retracted Publication</PublicationType>
+    </PublicationTypeList>
+  </MedlineCitation>
+</PubmedArticle>
+<PubmedArticle>
+  <MedlineCitation>
+    <PMID Version="1">333</PMID>
+    <Article>
+      <ArticleTitle>Retraction notice for a heart paper.</ArticleTitle>
+      <Abstract>
+        <AbstractText>The journal is retracting the earlier article.</AbstractText>
+      </Abstract>
+    </Article>
+    <PublicationTypeList>
+      <PublicationType UI="D016441">Retraction of Publication</PublicationType>
+    </PublicationTypeList>
+  </MedlineCitation>
+</PubmedArticle>
+</PubmedArticleSet>
