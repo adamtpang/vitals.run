@@ -93,7 +93,8 @@ export async function runDigest(input: RunInput): Promise<RunResult> {
     }
   }
 
-  const seen = input.seen ?? await loadSeenIds(input.digestDir);
+  const filename = digestFilename(input.runDate, input.sample);
+  const seen = input.seen ?? await loadSeenIds(input.digestDir, filename);
   const items = dedupe(collected, seen);
   const dropped = collected.length - items.length;
   if (dropped > 0) notes.push({ source: "run", message: `Dropped ${dropped} record(s) already present in an earlier digest.` });

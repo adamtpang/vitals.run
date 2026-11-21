@@ -14,7 +14,7 @@ export function idsInMarkdown(markdown: string): string[] {
   return found.map((id) => id.toLowerCase().replace(/^doi:/i, "doi:"));
 }
 
-export async function loadSeenIds(digestDir: string): Promise<Set<string>> {
+export async function loadSeenIds(digestDir: string, excludeFilename?: string): Promise<Set<string>> {
   const seen = new Set<string>();
   let names: string[] = [];
   try {
@@ -25,6 +25,7 @@ export async function loadSeenIds(digestDir: string): Promise<Set<string>> {
   }
   for (const name of names) {
     if (!/^\d{4}-\d{2}-\d{2}\.md$/.test(name)) continue;
+    if (excludeFilename && name === excludeFilename) continue;
     const markdown = await readFile(path.join(digestDir, name), "utf8");
     if (isSampleDigest(name, markdown)) continue;
     for (const id of idsInMarkdown(markdown)) seen.add(id);

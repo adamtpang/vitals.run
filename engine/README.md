@@ -12,7 +12,7 @@ Three PubMed searches, through NCBI E-utilities, limited to the last 7 publicati
 
 Three ClinicalTrials.gov API v2 searches, limited to records whose LastUpdatePostDate is in the last 14 days and 5 records each:
 
-- Lp(a) and the named agents olpasiran, lepodisiran, muvalaplin, pelacarsen, and ziltivekimab
+- intervention names olpasiran, lepodisiran, muvalaplin, pelacarsen, and ziltivekimab. The phrase lipoprotein(a) is not sent here: the registry treats parentheses as grouping, so an unquoted lipoprotein(a) matches the word "a"
 - atherosclerosis
 - heart failure
 
@@ -26,7 +26,7 @@ Each digest line is the first sentence of the abstract or the registry brief sum
 - OpenAlex `is_retracted`
 - ClinicalTrials.gov overall status `TERMINATED` or `SUSPENDED`
 
-Ids already present in `research/digests/YYYY-MM-DD.md` are dropped. Files whose names contain `SAMPLE` are examples and are not part of that history.
+Ids already present in an earlier `research/digests/YYYY-MM-DD.md` are dropped. The file about to be written is not part of that history, so a second run on the same UTC date replaces the file with the full current window instead of deleting the first run's rows. Files whose names contain `SAMPLE` are examples and are not part of that history.
 
 ## Run it
 

@@ -72,12 +72,22 @@ test("dedupe skips ids already in a real digest and ignores sample files", async
     "SAMPLE\n\n<!-- pmid:999 -->\n",
   );
   assert.equal(isSampleDigest("SAMPLE-2026-11-19.md", ""), true);
+  await writeFile(
+    path.join(dir, "2026-11-21.md"),
+    "### Same day\n\n<!-- pmid:333 -->\n",
+  );
   const seen = await loadSeenIds(dir);
   assert.equal(seen.has("pmid:111"), true);
+  assert.equal(seen.has("pmid:333"), true);
   assert.equal(seen.has("pmid:999"), false);
+  const rerun = await loadSeenIds(dir, "2026-11-21.md");
+  assert.equal(rerun.has("pmid:111"), true);
+  assert.equal(rerun.has("pmid:333"), false);
   const items = parsePubmedXml(await readFile(path.join(fixtureDir, "pubmed.xml"), "utf8"));
   const kept = dedupe(items, seen);
-  assert.deepEqual(kept.map((item) => item.ids[0]), ["pmid:222", "pmid:333"]);
+  assert.deepEqual(kept.map((item) => item.ids[0]), ["pmid:222"]);
+  const keptOnRerun = dedupe(items, rerun);
+  assert.deepEqual(keptOnRerun.map((item) => item.ids[0]), ["pmid:222", "pmid:333"]);
 });
 
 test("rendered digest carries title, source, date, link, and summary", () => {
@@ -113,6 +123,13 @@ test("queries cover Lp(a), atherosclerosis, heart failure, and cardiovascular", 
   assert.match(blob, /atherosclerosis/);
   assert.match(blob, /heart failure/);
   assert.match(blob, /cardiovascular/);
+  const agentQuery = TRIAL_QUERIES[0]?.params["query.intr"] ?? "";
+  assert.match(agentQuery, /olpasiran/);
+  assert.match(agentQuery, /lepodisiran/);
+  assert.match(agentQuery, /muvalaplin/);
+  assert.match(agentQuery, /pelacarsen/);
+  assert.match(agentQuery, /ziltivekimab/);
+  assert.equal(agentQuery.includes("("), false);
 });
 
 test("a full run uses fixtures, skips OpenAlex without a key, and does not call the network", async () => {

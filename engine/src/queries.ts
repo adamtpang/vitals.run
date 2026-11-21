@@ -7,9 +7,11 @@ export const PUBMED_QUERIES = [
 
 export const TRIAL_QUERIES: { label: string; params: Record<string, string> }[] = [
   {
-    label: "Lp(a) and named Lp(a) or IL-6 agents",
+    label: "named Lp(a) and IL-6 agents",
     params: {
-      "query.term": "olpasiran OR lepodisiran OR muvalaplin OR pelacarsen OR ziltivekimab OR lipoprotein(a)",
+      // Intervention names only. ClinicalTrials.gov treats parentheses as grouping,
+      // so an unquoted lipoprotein(a) matches the word "a" and floods the query.
+      "query.intr": "olpasiran OR lepodisiran OR muvalaplin OR pelacarsen OR ziltivekimab",
     },
   },
   {
