@@ -33,7 +33,7 @@ function LeverCard({ lever, rank }: { lever: Lever; rank: number }) {
         href={source.href}
         target="_blank"
         rel="noreferrer"
-        className="mt-4 inline-block"
+        className="mt-2 inline-flex min-h-11 items-center"
         title={`${source.population}. ${source.caveat}`}
       >
         <Chip>
@@ -52,7 +52,7 @@ export function ScoreHome({ profile, base, demo }: { profile: Profile; base: str
   return (
     <main className="mx-auto max-w-2xl px-5 pt-8 pb-14 xl:max-w-7xl xl:px-10">
       <header className="flex flex-wrap items-center gap-2">
-        <Link href="/" className="mr-auto text-sm font-semibold tracking-tight">
+        <Link href="/" className="mr-auto inline-flex min-h-11 items-center text-sm font-semibold tracking-tight hover:text-rose">
           Vitals
         </Link>
         {demo && <Chip tone="amber">Demo profile</Chip>}
@@ -110,14 +110,14 @@ export function ScoreHome({ profile, base, demo }: { profile: Profile; base: str
             >
               Start the 48-hour experiment
             </Link>
-            <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted" aria-label="More">
-              <Link href={`${base}/coach`} className="underline underline-offset-4 hover:text-ink">
+            <nav className="flex flex-wrap justify-center gap-x-5 text-sm text-muted" aria-label="More">
+              <Link href={`${base}/coach`} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink">
                 Coach
               </Link>
-              <Link href="/waveform" className="underline underline-offset-4 hover:text-ink">
+              <Link href="/waveform" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink">
                 Pulse waveform
               </Link>
-              <Link href="/room" className="underline underline-offset-4 hover:text-ink">
+              <Link href="/room" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink">
                 See the room
               </Link>
             </nav>

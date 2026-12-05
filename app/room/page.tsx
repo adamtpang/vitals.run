@@ -15,7 +15,7 @@ export default function Room() {
   return (
     <main className="mx-auto max-w-2xl px-5 pt-8 pb-14 xl:max-w-7xl xl:px-10">
       <header className="flex flex-wrap items-center gap-2">
-        <Link href="/" className="mr-auto text-sm font-semibold tracking-tight">
+        <Link href="/" className="mr-auto inline-flex min-h-11 items-center text-sm font-semibold tracking-tight hover:text-rose">
           Vitals
         </Link>
         <Chip>Sample data</Chip>

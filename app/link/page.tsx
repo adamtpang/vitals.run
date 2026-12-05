@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Open your participant link | Vitals"
 export default function LinkPage() {
   return (
     <main className="mx-auto max-w-xl px-5 pt-16 pb-16">
-      <Link href="/" className="text-sm text-muted hover:text-ink">
+      <Link href="/" className="inline-flex min-h-11 items-center text-sm text-muted hover:text-ink">
         Vitals
       </Link>
       <h1 className="mt-6 text-3xl font-semibold tracking-tight">I have a participant link</h1>

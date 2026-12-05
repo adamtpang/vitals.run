@@ -78,3 +78,58 @@ body {
     display: none;
   }
 }
+
+/* Shared interaction details: selection, focus, hover, press. One timing for all of them. */
+@theme inline {
+  --ease-out-calm: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  ::selection {
+    background: #f2617f59;
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rose);
+    outline-offset: 2px;
+  }
+
+  a,
+  button {
+    transition-property: color, filter, opacity, transform;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-out-calm);
+  }
+
+  a:hover > span {
+    filter: brightness(1.3);
+  }
+
+  a:active,
+  button:active {
+    opacity: 0.75;
+    transform: scale(0.98);
+  }
+}
+
+/* Nothing moves when the visitor asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  a:active,
+  button:active {
+    transform: none;
+  }
+}

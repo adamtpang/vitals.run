@@ -33,7 +33,7 @@ export default function Landing() {
         >
           See your heart score
         </Link>
-        <Link href="/link" className="text-sm text-muted underline underline-offset-4 hover:text-ink">
+        <Link href="/link" className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4 hover:text-ink">
           I have a participant link
         </Link>
       </div>

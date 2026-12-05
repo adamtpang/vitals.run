@@ -8,7 +8,7 @@ export function CoachView({ profile, base, demo }: { profile: Profile; base: str
   return (
     <main className="mx-auto max-w-2xl px-5 pt-8 pb-14 xl:max-w-7xl xl:px-10">
       <header className="flex flex-wrap items-center gap-2">
-        <Link href={base} className="mr-auto text-sm text-muted hover:text-ink">
+        <Link href={base} className="mr-auto inline-flex min-h-11 items-center text-sm text-muted hover:text-ink">
           Back to your levers
         </Link>
         {demo && <Chip tone="amber">Demo profile</Chip>}
