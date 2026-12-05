@@ -8,18 +8,12 @@ import { alertsSuite } from "./suites/alerts";
 import { coachSuite } from "./suites/coach";
 import { demoSuite } from "./suites/demo-e2e";
 import { designReviewSuite } from "./suites/design-review";
+import { effectSizeSuite } from "./suites/effect-size";
 import { landingSuite } from "./suites/landing-structure";
 import { privacySuite } from "./suites/privacy";
 import { pwaSuite } from "./suites/pwa";
 import { scoringSuite } from "./suites/scoring";
 import type { Row } from "./types";
-
-/** A suite that is not written yet. It fails at 0 once its build-order step has started. */
-function notBuilt(name: string, threshold: number, started: boolean): Row {
-  return started
-    ? { eval: name, score: 0, threshold, pass: "fail", blocking: true, details: "not-built" }
-    : { eval: name, score: null, threshold, pass: "skip", blocking: false, details: "not-built" };
-}
 
 function judgeSkip(name: string, threshold: number): Row {
   return { eval: name, score: null, threshold, pass: "skip", blocking: false, details: "no coach API key" };
@@ -73,6 +67,7 @@ async function main() {
 
   const rows: Row[] = [
     await guarded("scoring", scoringSuite),
+    await needsServer("effect-size", effectSizeSuite),
     await needsServer("demo-e2e", demoSuite),
     await guarded("coach", coachSuite),
     judgeSkip("coach-judge", 4.2),

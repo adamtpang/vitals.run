@@ -60,26 +60,6 @@ body {
   }
 }
 
-@keyframes wave-sweep {
-  from {
-    transform: translateX(-60px);
-  }
-  to {
-    transform: translateX(800px);
-  }
-}
-
-.wave-sweep {
-  animation: wave-sweep 8s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wave-sweep {
-    animation: none;
-    display: none;
-  }
-}
-
 /* Shared interaction details: selection, focus, hover, press. One timing for all of them. */
 @theme inline {
   --ease-out-calm: cubic-bezier(0.4, 0, 0.2, 1);
@@ -278,4 +258,104 @@ body:has([data-tabbar]) {
 
 .final-glow {
   background: radial-gradient(40rem 22rem at 50% 100%, #ff5a6e24, transparent 70%);
+}
+
+/* App screens: day carousel, check rows, chat bubbles, skeletons, and the pulse trace. */
+.day-track {
+  scrollbar-width: none;
+}
+
+.day-track::-webkit-scrollbar {
+  display: none;
+}
+
+.day-fill {
+  transform-origin: left;
+  transition: transform 300ms var(--ease-out-calm);
+}
+
+.check-row {
+  transition:
+    background-color 150ms var(--ease-out-calm),
+    border-color 150ms var(--ease-out-calm);
+}
+
+.check-mark path {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  transition: stroke-dashoffset 220ms var(--ease-out-calm) 60ms;
+}
+
+.check-box:checked ~ .check-mark path {
+  stroke-dashoffset: 0;
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.1);
+  }
+}
+
+.check-box:checked {
+  animation: check-pop 260ms var(--ease-out-calm);
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.bubble-in {
+  animation: bubble-in 260ms var(--ease-out-calm) both;
+}
+
+/* Skeleton: the sheen is a pseudo-element moved with a transform, so it stays on the compositor. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-raised);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #ffffff12, transparent);
+  transform: translateX(-100%);
+  animation: sheen 1.4s linear infinite;
+}
+
+@keyframes sheen {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.trace-glow {
+  filter: blur(7px);
+  opacity: 0.55;
+}
+
+@keyframes beat {
+  0% {
+    transform: scale(1.35);
+  }
+}
+
+.beat {
+  animation: beat 320ms var(--ease-out-calm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check-box:checked,
+  .bubble-in,
+  .beat,
+  .skeleton::after {
+    animation: none;
+  }
 }

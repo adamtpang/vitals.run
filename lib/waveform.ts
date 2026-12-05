@@ -20,18 +20,34 @@ export function syntheticPulse(): number[] {
   });
 }
 
-/** SVG path for the samples in a width by height box. */
-export function tracePath(samples: number[], width: number, height: number): string {
+/** Where each sample sits in a width by height box. */
+export function tracePoints(samples: number[], width: number, height: number): { x: number; y: number }[] {
   const lo = Math.min(...samples);
   const hi = Math.max(...samples);
   const span = hi - lo || 1;
-  return samples
-    .map((v, i) => {
-      const x = (i / (samples.length - 1)) * width;
-      const y = height - 8 - ((v - lo) / span) * (height - 16);
-      return `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
-    })
+  return samples.map((v, i) => ({
+    x: (i / (samples.length - 1)) * width,
+    y: height - 8 - ((v - lo) / span) * (height - 16),
+  }));
+}
+
+/** SVG path for the samples in a width by height box. */
+export function tracePath(samples: number[], width: number, height: number): string {
+  return tracePoints(samples, width, height)
+    .map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
     .join(" ");
+}
+
+/** Sample indexes of the main peak of each beat: local highs in the top 40% of the range. */
+export function beatPeaks(samples: number[]): number[] {
+  const lo = Math.min(...samples);
+  const hi = Math.max(...samples);
+  const floor = lo + 0.6 * (hi - lo);
+  const peaks: number[] = [];
+  for (let i = 1; i < samples.length - 1; i++) {
+    if (samples[i] > floor && samples[i] > samples[i - 1] && samples[i] >= samples[i + 1]) peaks.push(i);
+  }
+  return peaks;
 }
 
 /** A seamless tile of the synthetic pulse: a whole number of beats, and the last sample equals the first. */

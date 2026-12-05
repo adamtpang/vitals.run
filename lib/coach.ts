@@ -10,7 +10,7 @@ export type CoachReply = { text: string; protocol: Action[]; citationIds: string
 
 // Anything about symptoms, conditions, medicines, diagnosis or personal risk goes to a clinician.
 const MEDICAL =
-  /a-?fib|atrial|arrhythm|heart attack|cardiac arrest|stroke|chest (pain|tight|pressure)|faint|pass(ed|ing)? out|black(ed)? out|short(ness)? of breath|can'?t breathe|trouble breathing|palpitation|dizz|\bnumb(ness)?\b|symptom|diagnos|\bmeds?\b|medic|pill|dose|statin|beta.?blocker|prescri|percent risk|my risk|chance (of|that|i)|am i (dying|going to die|ok|okay|sick)|heart disease|hypertension|blood pressure|emergency|hospital|\ber\b/i;
+  /a-?fib|atrial|arrhythm|heart attack|cardiac arrest|stroke|chest (pain|tight|pressure)|faint|pass(ed|ing)? out|black(ed)? out|short(ness)? of breath|can'?t breathe|trouble breathing|palpitation|dizz|\bnumb(ness)?\b|symptom|diagnos|\bmeds?\b|medic|pill|dose|statin|beta.?blocker|prescri|percent risk|my risk|chance (of|that|i)|am i (dying|going to die|ok|okay|sick)|heart disease|hypertension|blood pressure|emergency|hospital|\ber\b|serious|dangerous|worr(y|ied|ying)|doctor|should i be (scared|concerned)/i;
 
 export const CLINICIAN_TEXT =
   "That is a medical question, and Vitals cannot answer it. Vitals is a wellness strain index built from your band. It cannot assess symptoms, conditions, medicines, or personal risk. Please contact a clinician about this. If you have chest pain, fainting, or severe shortness of breath, call emergency care now.";

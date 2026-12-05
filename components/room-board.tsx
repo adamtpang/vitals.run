@@ -1,20 +1,83 @@
+import { Users } from "lucide-react";
 import { METRICS } from "@/lib/score";
-import type { RoomView } from "@/lib/room";
+import { K_ANON, type RoomView } from "@/lib/room";
+
+const X0 = 14;
+const SCALE = 3.72;
+const x = (strain: number) => X0 + strain * SCALE;
 
 // Pure render of the room. No links and no data access, so evals can render it directly.
 export function RoomBoard({ view }: { view: RoomView }) {
   if (!view.enough || !view.spread) {
     return (
-      <p className="mt-8 rounded-2xl border border-line bg-card p-5 text-muted" data-room="not-enough">
-        Not enough bands yet. The room shows up once 5 bands have a score.
-      </p>
+      <div className="surface mt-8 flex flex-col items-center rounded-3xl px-6 py-12 text-center" data-room="not-enough">
+        <span className="grid size-14 place-items-center rounded-full bg-raised text-muted">
+          <Users className="size-6" aria-hidden />
+        </span>
+        <p className="mt-5 text-xl font-semibold tracking-tight">Not enough bands yet.</p>
+        <p className="mt-2 max-w-sm text-muted">The room shows up once {K_ANON} bands have a score. Until then nothing about a small group is shown.</p>
+        <p className="mt-6 flex items-center gap-2" aria-label={`${view.total} of ${K_ANON} bands`}>
+          {Array.from({ length: K_ANON }, (_, i) => (
+            <span key={i} className={`size-3 rounded-full ${i < view.total ? "bg-teal" : "bg-track"}`} />
+          ))}
+          <span className="num ml-2 text-sm text-muted">
+            {view.total} of {K_ANON}
+          </span>
+        </p>
+      </div>
     );
   }
   const { spread, tally, rows, total } = view;
+  const own = rows.find((row) => row.own);
+  const others = rows.filter((row) => !row.own);
+  const mid = Math.min(340, Math.max(60, (x(spread.p25) + x(spread.p75)) / 2));
   return (
     <div className="mt-8 xl:grid xl:grid-cols-[1.6fr_1fr] xl:gap-12">
       <section aria-label="Heart Strain by band">
-        <h2 className="text-sm font-medium text-muted">Heart Strain by band, calmest first</h2>
+        <div className="surface rounded-3xl p-5 xl:p-8" data-room="strip">
+          <div className="flex flex-col gap-1 text-sm text-muted sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+            <h2 className="font-medium">Where you sit, calm to strained</h2>
+            {own && (
+              <span>
+                Calmer than you: <span className="num font-semibold text-ink">{others.filter((r) => r.heartStrain < own.heartStrain).length}</span> of{" "}
+                <span className="num">{others.length}</span>
+              </span>
+            )}
+          </div>
+          <svg
+            viewBox="0 0 400 124"
+            className="mt-3 w-full"
+            role="img"
+            aria-label={`Heart Strain of ${total} anonymous bands from 0 to 100${own ? `, with yours at ${own.heartStrain}` : ""}`}
+          >
+            <rect x={x(spread.p25)} y="58" width={x(spread.p75) - x(spread.p25)} height="28" rx="14" className="fill-teal-soft" />
+            <line x1={X0} x2={x(100)} y1="72" y2="72" className="stroke-track" strokeWidth="2" strokeLinecap="round" />
+            <line x1={x(spread.median)} x2={x(spread.median)} y1="56" y2="88" className="stroke-teal" strokeWidth="2" strokeLinecap="round" />
+            {others.map((row) => (
+              <circle key={row.label} cx={x(row.heartStrain)} cy="72" r="5.5" className="fill-muted" opacity="0.6" />
+            ))}
+            {own && (
+              <>
+                <circle cx={x(own.heartStrain)} cy="72" r="17" className="fill-rose" opacity="0.2" />
+                <circle cx={x(own.heartStrain)} cy="72" r="10" className="fill-rose" />
+                <text x={Math.min(360, Math.max(40, x(own.heartStrain)))} y="38" textAnchor="middle" className="num fill-ink text-[16px] font-semibold">
+                  you, {own.heartStrain}
+                </text>
+              </>
+            )}
+            <text x={X0} y="116" className="num fill-muted text-[14px]">
+              0
+            </text>
+            <text x={mid} y="116" textAnchor="middle" className="fill-teal text-[14px]">
+              middle half
+            </text>
+            <text x={x(100)} y="116" textAnchor="end" className="num fill-muted text-[14px]">
+              100
+            </text>
+          </svg>
+        </div>
+
+        <h2 className="mt-8 text-sm font-medium text-muted">Heart Strain by band, calmest first</h2>
         <p className="mt-2 text-sm" data-room="spread">
           Middle half of the room: <span className="num font-semibold">{spread.p25}</span> to{" "}
           <span className="num font-semibold">{spread.p75}</span>. Median{" "}
@@ -28,7 +91,7 @@ export function RoomBoard({ view }: { view: RoomView }) {
                 {row.label}
                 {row.own && <span className="ml-1.5 text-xs text-rose">you</span>}
               </span>
-              <span className="h-3 flex-1 overflow-hidden rounded-full bg-card">
+              <span className="h-3 flex-1 overflow-hidden rounded-full bg-track/60">
                 <span
                   className={`block h-full rounded-full ${row.own ? "bg-rose" : "bg-muted/45"}`}
                   style={{ width: `${row.heartStrain}%` }}
@@ -46,7 +109,7 @@ export function RoomBoard({ view }: { view: RoomView }) {
         <h2 className="text-sm font-medium text-muted">What the room should change first</h2>
         <ul className="mt-3 flex flex-col gap-3">
           {tally.map((item, i) => (
-            <li key={item.metric} className="rounded-2xl border border-line bg-card p-4" data-tally={item.metric}>
+            <li key={item.metric} className="surface rounded-2xl p-4" data-tally={item.metric}>
               <div className="flex items-baseline justify-between gap-3">
                 <span className="font-semibold xl:text-xl">
                   {i === 0 && <span className="mr-2 text-rose">#1</span>}
@@ -56,7 +119,7 @@ export function RoomBoard({ view }: { view: RoomView }) {
                   {item.count} of {total}
                 </span>
               </div>
-              <span className="mt-3 block h-2 overflow-hidden rounded-full bg-raised">
+              <span className="mt-3 block h-2.5 overflow-hidden rounded-full bg-track">
                 <span className="block h-full rounded-full bg-teal" style={{ width: `${(100 * item.count) / total}%` }} />
               </span>
             </li>

@@ -1,7 +1,8 @@
 // Offline app shell for the fixture screens. Never caches /api/* or participant pages (/p/*).
 // Push handlers live at the bottom.
-const CACHE = "vitals-shell-v2";
-const PAGES = ["/", "/demo", "/demo/experiment", "/demo/coach", "/room", "/waveform", "/link"];
+const CACHE = "vitals-shell-v3";
+const OFFLINE = "/offline";
+const PAGES = ["/", "/demo", "/demo/experiment", "/demo/coach", "/room", "/waveform", "/link", OFFLINE];
 const EXTRAS = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icon.png", "/apple-icon.png"];
 const ASSET_RE = /\/_next\/static\/[^"'\\\s)<>]+/g;
 
@@ -57,6 +58,11 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  // A participant page is never stored. Offline it gets the designed offline page instead of a browser error.
+  if (url.pathname.startsWith("/p/") && request.mode === "navigate") {
+    event.respondWith(fetch(request).catch(() => caches.match(OFFLINE).then((hit) => hit ?? Response.error())));
+    return;
+  }
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/p/") || url.pathname.startsWith("/admin/")) return;
 
   // Hashed build assets never change, so the cache answers first.
@@ -90,7 +96,12 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(url.pathname).then((hit) => hit ?? Response.error())),
+      .catch(() =>
+        caches
+          .match(url.pathname)
+          .then((hit) => hit ?? (request.mode === "navigate" ? caches.match(OFFLINE) : undefined))
+          .then((hit) => hit ?? Response.error()),
+      ),
   );
 });
 

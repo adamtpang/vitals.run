@@ -23,7 +23,7 @@ export default function Room() {
         <Chip>Sample data</Chip>
       </header>
 
-      <h1 className="mt-8 text-3xl font-semibold tracking-tight xl:text-5xl">The room this morning</h1>
+      <h1 className="display mt-8 text-4xl xl:text-6xl">The room this morning</h1>
       <p className="mt-2 text-muted">
         <span className="num">{view.total}</span> anonymous bands. No names, no emails.{" "}
         <span className="text-ink">#HackTheWaveform</span>
@@ -33,7 +33,7 @@ export default function Room() {
 
       <Link
         href="/demo"
-        className="mt-10 inline-block rounded-full bg-rose px-6 py-3 font-semibold text-bg transition hover:brightness-110"
+        className="cta mt-10 inline-flex min-h-12 items-center rounded-full bg-rose px-6 py-3 font-semibold text-bg"
       >
         See your heart score
       </Link>
