@@ -104,7 +104,7 @@ export function AlertsButton({ token }: { token: string }) {
           type="button"
           onClick={turnOn}
           disabled={!canTap}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-line bg-white/[0.03] px-6 font-semibold text-ink hover:bg-white/[0.08] disabled:opacity-70"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-line bg-card px-6 font-semibold text-ink hover:bg-raised disabled:opacity-70"
         >
           <BellRing className="size-4" aria-hidden />
           {state === "working" ? "Turning on" : "Turn on strain alerts"}

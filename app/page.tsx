@@ -18,7 +18,7 @@ import { loopingPulse, tracePath } from "@/lib/waveform";
 const WRAP = "mx-auto w-full max-w-[75rem] px-5 sm:px-8";
 const BAND = "below-fold py-16 md:py-24";
 const PRIMARY = "cta inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-rose px-7 font-semibold text-bg hover:brightness-110";
-const GHOST = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line bg-white/[0.03] px-6 font-semibold text-ink hover:bg-white/[0.08]";
+const GHOST = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line bg-card px-6 font-semibold text-ink hover:bg-raised";
 const EYEBROW = "text-xs font-semibold tracking-[0.14em] text-teal uppercase";
 const H2 = "display mt-3 text-3xl leading-tight font-semibold sm:text-4xl lg:text-5xl";
 const SCIENCE_IDS = ["aune-2017", "jarczok-2022", "chaput-2025", "ding-2025"];
@@ -115,11 +115,17 @@ export default function Landing() {
     { value: 1, label: "change that matters tonight" },
   ];
   const steps = [
-    { n: 1, title: "Wear your band to sleep tonight", line: "No new hardware. The band you already have is enough.", art: <BandArt /> },
+    { n: 1, title: "Your band measures", line: "Resting heart rate, HRV, breathing, sleep and steps, every night. No new hardware.", art: <BandArt /> },
     {
       n: 2,
-      title: "Vitals ranks your levers by evidence",
-      line: "You against your own baseline, weighted by published effect size.",
+      title: "Vitals reads it from Sensor Bio",
+      line: "Daily summaries from the Sensor Bio platform, read-only. Each night is compared with that band's own recent normal.",
+      art: <Spark values={hrv} />,
+    },
+    {
+      n: 3,
+      title: "Published studies weigh it",
+      line: "Each signal counts by what large studies found. Out comes one Heart Strain score, 0 to 100, and the lever to work on first.",
       art: (
         <ol className="flex h-28 flex-col justify-center gap-1.5 text-left">
           {levers.map((lever, i) => (
@@ -131,7 +137,6 @@ export default function Landing() {
         </ol>
       ),
     },
-    { n: 3, title: "Run 48 hours, watch your heart", line: "Four small things a day, then your own numbers answer.", art: <Spark values={hrv} /> },
   ];
   const topTally = view.tally[0];
   const alertsOn = pushStatus().enabled;
@@ -176,7 +181,7 @@ export default function Landing() {
                 Heart disease is silent until it isn&apos;t.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-                Your band already hears it. Vitals tells you the one change that matters tonight.
+                Most people get no warning. Your Sensor Bio band already measures the signals large studies link to heart health. Vitals turns them into one Heart Strain score and the one change to make tonight.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <AppLink id="hero-cta" href="/demo" data-cta className={`${PRIMARY} min-h-14 px-8 text-lg`}>
@@ -242,7 +247,7 @@ export default function Landing() {
         <section id="how" data-section="how" className={BAND}>
           <div className={WRAP}>
             <p className={EYEBROW}>How it works</p>
-            <h2 className={H2}>Three steps. One weekend.</h2>
+            <h2 className={H2}>From your wrist to one number.</h2>
             <ol className="mt-10 grid gap-5 md:grid-cols-3">
               {steps.map((step) => (
                 <li key={step.n} className="reveal surface rounded-3xl p-6">

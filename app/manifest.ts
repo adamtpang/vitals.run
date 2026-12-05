@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     // The Home Screen icon opens the app, not the marketing page.
     start_url: "/demo",
     display: "standalone",
-    background_color: "#0a0c10",
-    theme_color: "#0a0c10",
+    background_color: "#f6f2ee",
+    theme_color: "#f6f2ee",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },

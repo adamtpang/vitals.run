@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Your band already measures the signals large studies tie to heart health. Vitals ranks the few changes that matter for you. A wellness strain index, not a medical device.",
   applicationName: "Vitals",
-  appleWebApp: { capable: true, title: "Vitals", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "Vitals", statusBarStyle: "default" },
   openGraph: {
     title: "Vitals",
     description: "Heart disease is silent until it isn't. See your heart score.",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0c10",
+  themeColor: "#f6f2ee",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
