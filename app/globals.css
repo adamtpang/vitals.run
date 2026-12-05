@@ -26,6 +26,18 @@ body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  /* Installed on a phone the page draws under the status bar. Zero in a normal browser tab. */
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Keeps scrolled content from showing through behind the clock and battery. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: env(safe-area-inset-top);
+  background: var(--color-bg);
+  z-index: 50;
 }
 
 .num {

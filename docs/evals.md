@@ -250,7 +250,7 @@ Checks, on `/`:
 - All 11 sections in `docs/design-brief.md` section 1 render, in that order: top bar, hero, proof strip, how it works, experiment, science, room, alerts, Sensor Bio, final CTA, footer.
 - At least 6 calls to action are visible.
 - At 390px, after the hero scrolls away, a sticky bottom bar with "See your heart score" is visible.
-- The hero shows a phone mockup of the score screen, and the waveform moves (a canvas or SVG path whose geometry changes across two frames). Reduced motion may freeze the motion. The elements must still be present.
+- The hero shows a phone mockup of the score screen, and the waveform moves (a canvas or SVG path whose geometry changes across two frames). Since Dec 5, with Adam's OK, the check first waits up to 5 seconds for the animation to start, because a freshly launched browser can take about a second to show its first frame. Reduced motion may freeze the motion. The elements must still be present.
 - No landing section is an empty band shorter than 40vh.
 - At 390px the page does not scroll sideways (`scrollWidth` equals `clientWidth`).
 

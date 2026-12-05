@@ -103,6 +103,18 @@ async function viewportChecks(browser: Browser, label: string, width: number, he
       ok: layout.mockup && /Heart Strain/.test(layout.mockupText),
       note: layout.mockup ? "mockup does not show the score screen" : "no visible phone mockup in the hero",
     });
+    // A freshly launched browser can take about a second to show its first frame, and a CSS animation
+    // does not start until then. Wait for the start, then sample. A wave that never moves still fails.
+    await page
+      .waitForFunction(
+        () =>
+          [...document.querySelectorAll('[data-section="hero"] [data-hero-wave], [data-section="hero"] [data-hero-wave] *')]
+            .flatMap((el) => el.getAnimations())
+            .every((animation) => !animation.pending),
+        undefined,
+        { timeout: 5000 },
+      )
+      .catch(() => {});
     const first = await waveGeometry(page);
     await page.waitForTimeout(450);
     const second = await waveGeometry(page);

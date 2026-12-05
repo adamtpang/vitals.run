@@ -114,7 +114,7 @@ export function CoachPanel({ levers, protocol }: { levers: MetricId[]; protocol:
               maxLength={240}
               autoComplete="off"
               placeholder="Ask about your levers"
-              className="min-h-12 flex-1 rounded-full border border-line bg-bg px-4 text-base placeholder:text-muted"
+              className="min-h-12 min-w-0 flex-1 rounded-full border border-line bg-bg px-4 text-base placeholder:text-muted"
             />
             <button
               type="submit"

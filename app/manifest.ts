@@ -5,7 +5,8 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Vitals",
     short_name: "Vitals",
     description: "A wellness strain index from your band. Not a medical device.",
-    start_url: "/",
+    // The Home Screen icon opens the app, not the marketing page.
+    start_url: "/demo",
     display: "standalone",
     background_color: "#0a0c10",
     theme_color: "#0a0c10",

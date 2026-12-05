@@ -61,7 +61,7 @@ export function WaveformPlayer({ path, width, height, seconds, bpm, beats }: Pro
         </p>
       </div>
 
-      <div className="relative mt-5 h-52 sm:h-64 xl:h-80">
+      <div className="relative mt-5 h-52 overflow-x-clip sm:h-64 xl:h-80">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           preserveAspectRatio="none"
@@ -119,7 +119,7 @@ export function WaveformPlayer({ path, width, height, seconds, bpm, beats }: Pro
               setT(Number(event.target.value));
             }}
             aria-valuetext={`${t.toFixed(1)} seconds`}
-            className="h-6 w-full accent-teal"
+            className="h-11 w-full accent-teal"
           />
         </label>
       </div>

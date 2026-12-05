@@ -138,7 +138,7 @@ export default function Landing() {
 
   return (
     <div className="page-glow">
-      <header data-section="top-bar" className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
+      <header data-section="top-bar" className="sticky top-[env(safe-area-inset-top)] z-40 border-b border-line bg-bg/80 backdrop-blur-md">
         <div className={`${WRAP} flex h-16 items-center gap-6`}>
           <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 text-lg font-semibold tracking-tight">
             <PulseMark />
