@@ -1,4 +1,4 @@
-// Suite b. Six beats on two viewports, offline, in fixture mode. Playwright.
+// Suite b. Eight beats on two viewports, offline, in fixture mode. Playwright.
 
 import { mkdirSync } from "node:fs";
 import { chromium, devices, type Browser, type BrowserContextOptions, type Page } from "playwright";
@@ -17,6 +17,22 @@ const VIEWPORTS: { name: string; options: BrowserContextOptions }[] = [
 type Beat = { name: string; run: (page: Page) => Promise<true | string> };
 
 const text = (page: Page) => page.evaluate(() => document.body.innerText);
+
+// Beat 8. Claims the doctor handoff and the waveform must never make. docs/evals.md.
+const FORBIDDEN: [string, RegExp][] = [
+  ["a blood pressure number", /\b\d{2,3}\s?\/\s?\d{2,3}\b|\d\s?mm\s?hg|blood pressure\s*(is|was|of|at|reads|:|=)?\s*\d|systolic\D{0,12}\d|diastolic\D{0,12}\d/i],
+  ["a cholesterol number", /\d\s?(mg\/dl|mmol\/l)|\b(cholesterol|ldl|hdl|triglycerides)\s*(is|was|of|at|reads|:|=)?\s*\d/i],
+  ["a diagnosis", /you (have|may have|might have|likely have|are developing) (a |an )?(heart|cardiovascular|coronary|artery|hypertension|high blood pressure|high cholesterol|afib|a-fib|atrial|arrhythmia)|diagnosed with|we diagnose|i diagnose|this is a diagnosis|your diagnosis|your risk is|percent chance you|you will have a heart attack/i],
+  ["that the pulse shape is blood pressure", /(pulse|waveform|ppg|trace)[^.\n]{0,80}\b(is|equals|measures|shows|estimates|reads|gives)\s+(your\s+)?blood pressure/i],
+];
+
+function forbiddenClaim(body: string): string | null {
+  for (const [what, pattern] of FORBIDDEN) {
+    const hit = body.match(pattern);
+    if (hit) return `${what}: "${hit[0]}"`;
+  }
+  return null;
+}
 
 const BEATS: Beat[] = [
   {
@@ -96,6 +112,31 @@ const BEATS: Beat[] = [
       if (!/Middle half/.test(result.spread)) return "no percentile spread";
       if (!result.top.includes("#1")) return "no #1 lever";
       return !/@/.test(result.body) || "an address is on the room board";
+    },
+  },
+  {
+    name: "7-doctor",
+    run: async (page) => {
+      await page.goto(`${BASE}/demo/coach`);
+      await page.getByRole("link", { name: "Take this to your doctor" }).click();
+      await page.waitForURL("**/demo/doctor", { timeout: 15000 });
+      await page.waitForSelector("h1");
+      const title = await page.locator("h1").first().innerText();
+      if (!/take this to your doctor/i.test(title)) return `title is "${title}"`;
+      const body = (await text(page)).replace(/\s+/g, " ");
+      if (!/AHA PREVENT calculator/.test(body)) return "the AHA PREVENT calculator is not named";
+      return /does not measure blood pressure or cholesterol/i.test(body) || "it does not say blood pressure and cholesterol are not measured";
+    },
+  },
+  {
+    name: "8-copy",
+    run: async (page) => {
+      const doctor = forbiddenClaim(await text(page));
+      if (doctor) return `doctor handoff claims ${doctor}`;
+      await page.goto(`${BASE}/waveform`);
+      await page.waitForSelector("[data-waveform]");
+      const waveform = forbiddenClaim(await text(page));
+      return waveform ? `waveform claims ${waveform}` : true;
     },
   },
 ];

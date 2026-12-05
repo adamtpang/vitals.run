@@ -1,8 +1,8 @@
 // Offline app shell for the fixture screens. Never caches /api/* or participant pages (/p/*).
 // Push handlers live at the bottom.
-const CACHE = "vitals-shell-v3";
+const CACHE = "vitals-shell-v4";
 const OFFLINE = "/offline";
-const PAGES = ["/", "/demo", "/demo/experiment", "/demo/coach", "/room", "/waveform", "/link", OFFLINE];
+const PAGES = ["/", "/demo", "/demo/experiment", "/demo/coach", "/demo/doctor", "/room", "/waveform", "/link", OFFLINE];
 const EXTRAS = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icon.png", "/apple-icon.png"];
 const ASSET_RE = /\/_next\/static\/[^"'\\\s)<>]+/g;
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Link2Off } from "lucide-react";
 import { CoachView } from "@/components/coach-view";
+import { DoctorView } from "@/components/doctor-view";
 import { ExperimentView } from "@/components/experiment-view";
 import { ScoreHome } from "@/components/score-home";
 import { getFixtureProfile } from "@/lib/profile";
@@ -23,12 +24,13 @@ function NotActive() {
 
 // Resolves the token inside a Suspense boundary. Live band data is not wired yet,
 // so an active link shows the sample profile, labeled as sample data.
-export async function Participant({ params, view }: { params: Promise<{ token: string }>; view: "home" | "experiment" | "coach" }) {
+export async function Participant({ params, view }: { params: Promise<{ token: string }>; view: "home" | "experiment" | "coach" | "doctor" }) {
   const { token } = await params;
   if (!isParticipantToken(token)) return <NotActive />;
   const profile = getFixtureProfile();
   const base = `/p/${token}`;
   if (view === "coach") return <CoachView profile={profile} base={base} demo={false} />;
+  if (view === "doctor") return <DoctorView profile={profile} base={base} demo={false} />;
   return view === "home" ? (
     <ScoreHome profile={profile} base={base} demo={false} />
   ) : (

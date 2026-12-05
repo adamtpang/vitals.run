@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Stethoscope } from "lucide-react";
 import { TabBar } from "@/components/tab-bar";
 import { Chip } from "@/components/chip";
 import { CoachPanel } from "@/components/coach-panel";
@@ -25,6 +26,19 @@ export function CoachView({ profile, base, demo }: { profile: Profile; base: str
       >
         Start the 48-hour experiment
       </Link>
+
+      <section className="surface mt-10 flex flex-col gap-4 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between xl:p-8" aria-labelledby="handoff-title">
+        <div>
+          <h2 id="handoff-title" className="text-xl font-semibold tracking-tight">
+            Seeing a clinician soon?
+          </h2>
+          <p className="mt-1 text-muted">One page of your trend, and what a band cannot measure.</p>
+        </div>
+        <Link href={`${base}/doctor`} className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full border border-line px-6 py-3 font-semibold hover:border-ink">
+          <Stethoscope className="size-4" aria-hidden />
+          Take this to your doctor
+        </Link>
+      </section>
     </main>
     <TabBar base={base} active="coach" />
     </>

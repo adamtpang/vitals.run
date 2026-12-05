@@ -16,7 +16,7 @@ export function TabBar({ base = "/demo", active }: { base?: string; active: Tab 
     <nav
       data-tabbar
       aria-label="App"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
+      className="fixed inset-x-0 bottom-0 z-40 border-t print:hidden border-line bg-bg/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
     >
       <ul className="mx-auto flex max-w-xl">
         {tabs.map(({ id, label, href, Icon }) => {
