@@ -4,7 +4,7 @@ import { CoachView } from "@/components/coach-view";
 import { DoctorView } from "@/components/doctor-view";
 import { ExperimentView } from "@/components/experiment-view";
 import { ScoreHome } from "@/components/score-home";
-import { getFixtureProfile } from "@/lib/profile";
+import { getProfile } from "@/lib/profile-source";
 import { isParticipantToken } from "@/lib/tokens";
 
 function NotActive() {
@@ -22,12 +22,12 @@ function NotActive() {
   );
 }
 
-// Resolves the token inside a Suspense boundary. Live band data is not wired yet,
-// so an active link shows the sample profile, labeled as sample data.
+// Resolves the token inside a Suspense boundary. Live mode reads one band (SENSORBIO_USER_ID),
+// so every active link shows that band's profile, labeled with its source.
 export async function Participant({ params, view }: { params: Promise<{ token: string }>; view: "home" | "experiment" | "coach" | "doctor" }) {
   const { token } = await params;
   if (!isParticipantToken(token)) return <NotActive />;
-  const profile = getFixtureProfile();
+  const profile = await getProfile();
   const base = `/p/${token}`;
   if (view === "coach") return <CoachView profile={profile} base={base} demo={false} />;
   if (view === "doctor") return <DoctorView profile={profile} base={base} demo={false} />;

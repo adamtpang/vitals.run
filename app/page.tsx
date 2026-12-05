@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import Link from "next/link";
 import { Activity, ArrowRight, BellRing, Check, Plug, SlidersHorizontal } from "lucide-react";
 import { TrendChart, type ChartPoint } from "@/components/experiment-chart";
@@ -23,6 +24,14 @@ const SCIENCE_IDS = ["aune-2017", "jarczok-2022", "chaput-2025", "ding-2025"];
 
 const TILE_W = 1200;
 const TILE_H = 150;
+
+/**
+ * A link from the landing page into the app. It is a full page load on purpose: the app opens on a clean
+ * document, and the long landing page is not kept mounted and hidden behind it.
+ */
+function AppLink(props: ComponentProps<"a">) {
+  return <a {...props} />;
+}
 
 function PulseMark() {
   return (
@@ -146,9 +155,9 @@ export default function Landing() {
           </nav>
           <AfterHero targetId="hero-cta">
             <span className="fade-up hidden md:block">
-              <Link href="/demo" data-cta className={`${PRIMARY} min-h-11 px-5 text-sm`}>
+              <AppLink href="/demo" data-cta className={`${PRIMARY} min-h-11 px-5 text-sm`}>
                 See your heart score
-              </Link>
+              </AppLink>
             </span>
           </AfterHero>
         </div>
@@ -168,10 +177,10 @@ export default function Landing() {
                 Your band already hears it. Vitals tells you the one change that matters tonight.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link id="hero-cta" href="/demo" data-cta className={`${PRIMARY} min-h-14 px-8 text-lg`}>
+                <AppLink id="hero-cta" href="/demo" data-cta className={`${PRIMARY} min-h-14 px-8 text-lg`}>
                   See your heart score
                   <ArrowRight className="size-5" />
-                </Link>
+                </AppLink>
                 <a href="#experiment" data-cta className={`${GHOST} min-h-14`}>
                   Watch the 48-hour experiment
                 </a>
@@ -242,10 +251,10 @@ export default function Landing() {
                 </li>
               ))}
             </ol>
-            <Link href="/demo" data-cta className={`${GHOST} mt-8`}>
+            <AppLink href="/demo" data-cta className={`${GHOST} mt-8`}>
               Open the real week
               <ArrowRight className="size-4" />
-            </Link>
+            </AppLink>
           </div>
         </section>
 
@@ -276,9 +285,9 @@ export default function Landing() {
                 Real nights from one band. {waiting && <>Faint rings: no sync yet. {waiting}. </>}Dotted line: the baseline.
               </p>
             </div>
-            <Link href="/demo/experiment" data-cta className={`${PRIMARY} mt-8`}>
+            <AppLink href="/demo/experiment" data-cta className={`${PRIMARY} mt-8`}>
               Start your 48 hours
-            </Link>
+            </AppLink>
           </div>
         </section>
 
@@ -306,9 +315,9 @@ export default function Landing() {
             <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted">
               These are ratios from studies of large groups. They rank what to work on. They are not your personal risk.
             </p>
-            <Link href="/demo/coach" data-cta className={`${GHOST} mt-6`}>
+            <AppLink href="/demo/coach" data-cta className={`${GHOST} mt-6`}>
               Ask the coach why
-            </Link>
+            </AppLink>
           </div>
         </section>
 
@@ -417,10 +426,10 @@ export default function Landing() {
             <h2 className="display max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">Find your one change tonight.</h2>
             <p className="mt-5 max-w-xl text-lg text-muted">One real week opens in one tap. Your own score needs a participant link.</p>
             <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
-              <Link href="/demo" data-cta className={`${PRIMARY} min-h-14 px-8 text-lg`}>
+              <AppLink href="/demo" data-cta className={`${PRIMARY} min-h-14 px-8 text-lg`}>
                 Find my one change
                 <ArrowRight className="size-5" />
-              </Link>
+              </AppLink>
               <InstallButton className={`${GHOST} min-h-14`} />
             </div>
           </div>
@@ -429,9 +438,9 @@ export default function Landing() {
 
       <AfterHero targetId="hero-cta">
       <div data-sticky-cta className="fade-up fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
-        <Link href="/demo" data-cta className={`${PRIMARY} flex w-full`}>
+        <AppLink href="/demo" data-cta className={`${PRIMARY} flex w-full`}>
           See your heart score
-        </Link>
+        </AppLink>
       </div>
       </AfterHero>
     </div>

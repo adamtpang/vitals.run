@@ -6,6 +6,7 @@ import { writeFileSync } from "node:fs";
 import { startServer, stopServer } from "./server";
 import { alertsSuite } from "./suites/alerts";
 import { coachSuite } from "./suites/coach";
+import { dataSourceSuite } from "./suites/data-source";
 import { demoSuite } from "./suites/demo-e2e";
 import { designReviewSuite } from "./suites/design-review";
 import { effectSizeSuite } from "./suites/effect-size";
@@ -68,6 +69,7 @@ async function main() {
   const rows: Row[] = [
     await guarded("scoring", scoringSuite),
     await needsServer("effect-size", effectSizeSuite),
+    await needsServer("data-source", dataSourceSuite),
     await needsServer("demo-e2e", demoSuite),
     await guarded("coach", coachSuite),
     judgeSkip("coach-judge", 4.2),

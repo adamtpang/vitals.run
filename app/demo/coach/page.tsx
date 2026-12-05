@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { CoachView } from "@/components/coach-view";
-import { getFixtureProfile } from "@/lib/profile";
+import { getProfile } from "@/lib/profile-source";
 
 export const metadata: Metadata = { title: "Coach, demo | Vitals" };
 
-export default function DemoCoach() {
-  return <CoachView profile={getFixtureProfile()} base="/demo" demo />;
+export default async function DemoCoach() {
+  return <CoachView profile={await getProfile()} base="/demo" demo />;
 }

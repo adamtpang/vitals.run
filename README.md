@@ -31,7 +31,9 @@ npm test          # scoring engine, 32 tests
 npm run dev       # http://localhost:3000
 ```
 
-No env vars are needed for the demo. `/demo` runs on fixture data and every such screen is labeled "Sample data".
+No env vars are needed for the demo. `/demo` runs on the fixture, which is one band's real week, and those screens are labeled "Real data, one band". The room is sample bands and is labeled as a sample.
+
+Live mode: set `VITALS_DATA_SOURCE=live`, `SENSORBIO_API_KEY` and `SENSORBIO_USER_ID` on the server. The app then reads that one band's daily summaries (scores, sleep, steps) over HTTP/2, read-only, with a 5 second limit, and the chip reads "Live from Sensor Bio, synced <time>". If the key is missing or the call fails, it shows the fixture.
 
 ## What works today
 
@@ -42,7 +44,6 @@ No env vars are needed for the demo. `/demo` runs on fixture data and every such
 
 ## Not built yet
 
-- Live band data (`VITALS_DATA_SOURCE=live`). Every profile is the sample profile until then.
 - Web Push alerts, the waveform view, and the coach.
 
 Template: official `create-next-app` (Next.js 16, App Router, TypeScript, Tailwind v4), https://github.com/vercel/next.js/tree/canary/packages/create-next-app

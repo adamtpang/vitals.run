@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { ScoreHome } from "@/components/score-home";
-import { getFixtureProfile } from "@/lib/profile";
+import { getProfile } from "@/lib/profile-source";
 
 export const metadata: Metadata = { title: "Demo heart score | Vitals" };
 
-export default function DemoHome() {
-  return <ScoreHome profile={getFixtureProfile()} base="/demo" demo />;
+export default async function DemoHome() {
+  return <ScoreHome profile={await getProfile()} base="/demo" demo />;
 }

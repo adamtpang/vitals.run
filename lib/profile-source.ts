@@ -1,0 +1,16 @@
+// The profile the app screens render. Cached for about a minute, so a live read is not repeated per visitor.
+// In fixture mode this resolves at build time and the screens stay static.
+
+import { cacheLife } from "next/cache";
+import { resolveProfile, type Profile } from "./profile";
+
+export async function getProfile(): Promise<Profile> {
+  "use cache";
+  cacheLife("minutes");
+  return resolveProfile({
+    VITALS_DATA_SOURCE: process.env.VITALS_DATA_SOURCE,
+    SENSORBIO_API_KEY: process.env.SENSORBIO_API_KEY,
+    SENSORBIO_USER_ID: process.env.SENSORBIO_USER_ID,
+    SENSORBIO_BASE_URL: process.env.SENSORBIO_BASE_URL,
+  });
+}

@@ -96,6 +96,18 @@ Effect size, row `effect-size`. Blocking once build-order step 8b has started. U
 - Fewer than two protocol days returns no label.
 - The experiment screen includes the exact note "One weekend, n=1." when a label is shown.
 
+Data source, row `data-source`. Added Dec 5 at Adam's request. Blocking. Threshold 100. The Sensor Bio transport is mocked, so no real call is made. Checks:
+
+- Fixture mode with no key builds the profile, makes no call, and still reads Heart Strain 72.
+- The live switch with no key, or no user id, stays on the fixture and makes no call.
+- Live mode sends only GET requests, only to `/v1/scores`, `/v1/sleep` and `/v1/step/details`. The key is never in a query string.
+- A live night replaces a pending day, and the worst night is found from the data.
+- A call that does not answer falls back to the fixture at the time limit (5 seconds in the app).
+- A 464 gives the exact message "The API refused HTTP/1.1. Retry over HTTP/2.", with no retry, and the fixture.
+- The client refuses any other path (org users, notifications, signals, biometrics, SDK token) before it reaches the network.
+- The client source holds no write method.
+- The running fixture build shows "Real data, one band" and never "Live from Sensor Bio".
+
 ## b. demo-e2e
 
 Blocking. Threshold 100. Score is the percent of beat x viewport checks that pass. Playwright. Fixture mode. No coach API key.

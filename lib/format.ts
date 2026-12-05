@@ -12,6 +12,11 @@ export function weekday(date: string): string {
   return new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "UTC" }).format(utcNoon(date));
 }
 
+/** A clock time in America/Chicago, for example "12:41 PM". */
+export function clockLabel(iso: string): string {
+  return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" }).format(new Date(iso));
+}
+
 /** "Waiting for Sunday's sync", or both days when two are pending. Empty when nothing is pending. */
 export function waitingLine(dates: readonly string[]): string {
   if (dates.length === 0) return "";
