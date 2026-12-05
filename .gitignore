@@ -52,3 +52,5 @@ __pycache__/
 .pytest_cache/
 
 .claude/
+
+evals/screens/

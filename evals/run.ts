@@ -1,0 +1,67 @@
+// npm run evals. The only gate. See docs/evals.md.
+// Exit 0 when every blocking row passes or is an allowed skip. Exit 2 when a blocking row fails.
+
+import { execSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
+import { alertsSuite } from "./suites/alerts";
+import { privacySuite } from "./suites/privacy";
+import { scoringSuite } from "./suites/scoring";
+import type { Row } from "./types";
+
+/** A suite that is not written yet. It fails at 0 once its build-order step has started. */
+function notBuilt(name: string, threshold: number, started: boolean): Row {
+  return started
+    ? { eval: name, score: 0, threshold, pass: "fail", blocking: true, details: "not-built" }
+    : { eval: name, score: null, threshold, pass: "skip", blocking: false, details: "not-built" };
+}
+
+function judgeSkip(name: string, threshold: number): Row {
+  return { eval: name, score: null, threshold, pass: "skip", blocking: false, details: "no coach API key" };
+}
+
+async function guarded(name: string, run: () => Row | Promise<Row>): Promise<Row> {
+  try {
+    return await run();
+  } catch (error) {
+    return { eval: name, score: 0, threshold: 100, pass: "fail", blocking: true, details: `suite crashed: ${String(error)}` };
+  }
+}
+
+async function main() {
+  // The privacy suite reads the built client bundle.
+  try {
+    execSync("npx next build", { stdio: "pipe" });
+  } catch (error) {
+    console.error("next build failed\n" + String((error as { stdout?: Buffer }).stdout ?? error));
+  }
+
+  const rows: Row[] = [
+    await guarded("scoring", scoringSuite),
+    // Screens and the PWA step have started, so these count until their suites exist.
+    notBuilt("demo-e2e", 100, true),
+    notBuilt("coach", 100, false),
+    judgeSkip("coach-judge", 4.2),
+    notBuilt("pwa-installable", 1, true),
+    notBuilt("pwa-performance", 90, true),
+    notBuilt("pwa-accessibility", 95, true),
+    notBuilt("pwa-lcp-landing", 1.5, true),
+    notBuilt("pwa-lcp-score", 1.5, true),
+    await guarded("privacy", privacySuite),
+    await guarded("alerts", alertsSuite),
+    judgeSkip("mock-judges.inventive", 8),
+    judgeSkip("mock-judges.innovative", 8),
+    judgeSkip("mock-judges.health", 8),
+  ];
+
+  writeFileSync("evals/scorecard.json", JSON.stringify({ generatedAt: new Date().toISOString(), rows }, null, 2) + "\n");
+  writeFileSync("evals/judge-feedback.md", "# Judge feedback\n\nskipped: no coach API key is set, so the mock judges did not run.\n");
+
+  const pad = (value: unknown, width: number) => String(value ?? "-").padEnd(width);
+  console.log(`${pad("eval", 24)}${pad("score", 8)}${pad("threshold", 12)}pass`);
+  for (const row of rows) console.log(`${pad(row.eval, 24)}${pad(row.score, 8)}${pad(row.threshold, 12)}${row.pass}`);
+  for (const row of rows.filter((r) => r.pass === "fail")) console.log(`\n${row.eval}: ${row.details}`);
+
+  process.exit(rows.some((r) => r.blocking && r.pass === "fail") ? 2 : 0);
+}
+
+main();

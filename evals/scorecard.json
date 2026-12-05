@@ -1,0 +1,117 @@
+{
+  "generatedAt": "2026-12-05T02:24:42.637Z",
+  "rows": [
+    {
+      "eval": "scoring",
+      "score": 100,
+      "threshold": 100,
+      "pass": "pass",
+      "blocking": true,
+      "details": "20 of 20 checks"
+    },
+    {
+      "eval": "demo-e2e",
+      "score": 0,
+      "threshold": 100,
+      "pass": "fail",
+      "blocking": true,
+      "details": "not-built"
+    },
+    {
+      "eval": "coach",
+      "score": null,
+      "threshold": 100,
+      "pass": "skip",
+      "blocking": false,
+      "details": "not-built"
+    },
+    {
+      "eval": "coach-judge",
+      "score": null,
+      "threshold": 4.2,
+      "pass": "skip",
+      "blocking": false,
+      "details": "no coach API key"
+    },
+    {
+      "eval": "pwa-installable",
+      "score": 0,
+      "threshold": 1,
+      "pass": "fail",
+      "blocking": true,
+      "details": "not-built"
+    },
+    {
+      "eval": "pwa-performance",
+      "score": 0,
+      "threshold": 90,
+      "pass": "fail",
+      "blocking": true,
+      "details": "not-built"
+    },
+    {
+      "eval": "pwa-accessibility",
+      "score": 0,
+      "threshold": 95,
+      "pass": "fail",
+      "blocking": true,
+      "details": "not-built"
+    },
+    {
+      "eval": "pwa-lcp-landing",
+      "score": 0,
+      "threshold": 1.5,
+      "pass": "fail",
+      "blocking": true,
+      "details": "not-built"
+    },
+    {
+      "eval": "pwa-lcp-score",
+      "score": 0,
+      "threshold": 1.5,
+      "pass": "fail",
+      "blocking": true,
+      "details": "not-built"
+    },
+    {
+      "eval": "privacy",
+      "score": 100,
+      "threshold": 100,
+      "pass": "pass",
+      "blocking": true,
+      "details": "15 of 15 checks"
+    },
+    {
+      "eval": "alerts",
+      "score": 100,
+      "threshold": 100,
+      "pass": "pass",
+      "blocking": true,
+      "details": "17 of 17 checks"
+    },
+    {
+      "eval": "mock-judges.inventive",
+      "score": null,
+      "threshold": 8,
+      "pass": "skip",
+      "blocking": false,
+      "details": "no coach API key"
+    },
+    {
+      "eval": "mock-judges.innovative",
+      "score": null,
+      "threshold": 8,
+      "pass": "skip",
+      "blocking": false,
+      "details": "no coach API key"
+    },
+    {
+      "eval": "mock-judges.health",
+      "score": null,
+      "threshold": 8,
+      "pass": "skip",
+      "blocking": false,
+      "details": "no coach API key"
+    }
+  ]
+}

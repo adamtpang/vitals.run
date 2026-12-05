@@ -1,0 +1,21 @@
+{
+  "note": "Two synthetic rooms for the k-anonymity checks. Band numbers only.",
+  "small": [
+    { "label": "Band 1", "heartStrain": 20, "topLever": "hrv" },
+    { "label": "Band 2", "heartStrain": 35, "topLever": "hrv" },
+    { "label": "Band 3", "heartStrain": 50, "topLever": "steps" },
+    { "label": "Band 4", "heartStrain": 65, "topLever": "rhr" }
+  ],
+  "full": [
+    { "label": "Band 1", "heartStrain": 11, "topLever": "hrv" },
+    { "label": "Band 2", "heartStrain": 19, "topLever": "hrv" },
+    { "label": "Band 3", "heartStrain": 27, "topLever": "hrv" },
+    { "label": "Band 4", "heartStrain": 34, "topLever": "hrv" },
+    { "label": "Band 5", "heartStrain": 42, "topLever": "hrv" },
+    { "label": "Band 6", "heartStrain": 48, "topLever": "steps" },
+    { "label": "Band 7", "heartStrain": 56, "topLever": "steps" },
+    { "label": "Band 8", "heartStrain": 63, "topLever": "steps" },
+    { "label": "Band 9", "heartStrain": 71, "topLever": "steps" },
+    { "label": "Band 10", "heartStrain": 88, "topLever": "rhr" }
+  ]
+}

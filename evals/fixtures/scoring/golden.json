@@ -1,0 +1,36 @@
+{
+  "note": "Expected numbers are written by hand from docs/product-spec.md section 6. Do not regenerate them from lib/score.ts.",
+  "baselines": {
+    "rhr": { "center": 60, "spread": 4, "d": 1 },
+    "hrv": { "centerMs": 50, "spreadLog": 0.2, "d": -1 },
+    "spo2": { "center": 2, "spread": 1, "d": 1 },
+    "resp": { "center": 14, "spread": 1, "d": 1 },
+    "sleepDuration": { "center": 450, "spread": 40, "d": -1 },
+    "sleepRegularity": { "center": 1380, "spread": 40, "d": 1 },
+    "steps": { "center": 8000, "spread": 2000, "d": -1 },
+    "hrDip": { "center": 0.2, "spread": 0.04, "d": -1 }
+  },
+  "zVectors": [
+    { "case": "calm", "z": 0, "heartScore": 100, "heartStrain": 0 },
+    { "case": "one-sd", "z": 1, "heartScore": 33, "heartStrain": 67 },
+    { "case": "strained-line", "z": 0.75, "heartScore": 50, "heartStrain": 50 },
+    { "case": "clipped", "z": 3, "heartScore": 0, "heartStrain": 100 }
+  ],
+  "pastCap": { "S": 1.5, "heartScore": 0, "heartStrain": 100 },
+  "weights": [
+    { "metric": "rhr", "hr": 1.15, "q": 1.0, "rounded": 0.081 },
+    { "metric": "hrv", "hr": 1.35, "q": 1.0, "rounded": 0.175 },
+    { "metric": "spo2", "hr": 1.34, "q": 0.5, "rounded": 0.085 },
+    { "metric": "resp", "hr": 1.57, "q": 0.5, "rounded": 0.132 },
+    { "metric": "sleepDuration", "hr": 1.16, "q": 1.0, "rounded": 0.087 },
+    { "metric": "sleepRegularity", "hr": 1.26, "q": 0.75, "rounded": 0.101 },
+    { "metric": "steps", "hr": 0.75, "q": 1.0, "rounded": 0.168 },
+    { "metric": "hrDip", "hr": 1.8, "q": 0.5, "rounded": 0.171 }
+  ],
+  "nightSeries": {
+    "priorNights": 14,
+    "night": { "rhr": 60, "hrv": 50, "resp": 14, "sleepDuration": 450, "steps": 8000 },
+    "heartScore": 100,
+    "heartStrain": 0
+  }
+}
