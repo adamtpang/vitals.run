@@ -1,9 +1,47 @@
-// App-shell cache only. Never caches /api/* or participant pages (/p/*).
-const CACHE = "vitals-shell-v1";
-const SHELL = ["/", "/demo", "/room", "/icons/icon-192.png", "/icons/icon-512.png"];
+// Offline app shell for the fixture screens. Never caches /api/* or participant pages (/p/*).
+// Push handlers live at the bottom.
+const CACHE = "vitals-shell-v2";
+const PAGES = ["/", "/demo", "/demo/experiment", "/demo/coach", "/room", "/waveform", "/link"];
+const EXTRAS = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icon.png", "/apple-icon.png"];
+const ASSET_RE = /\/_next\/static\/[^"'\\\s)<>]+/g;
+
+async function precache() {
+  const cache = await caches.open(CACHE);
+  const assets = new Set(EXTRAS);
+  for (const page of PAGES) {
+    try {
+      const res = await fetch(page, { cache: "no-store" });
+      if (!res.ok) continue;
+      const html = await res.clone().text();
+      await cache.put(page, res);
+      for (const url of html.match(ASSET_RE) ?? []) assets.add(url);
+    } catch {
+      // A page that fails to load is skipped. The rest of the shell still installs.
+    }
+  }
+  const fonts = new Set();
+  await Promise.all(
+    [...assets].map(async (url) => {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return;
+        if (url.includes(".css")) for (const font of (await res.clone().text()).match(ASSET_RE) ?? []) fonts.add(font);
+        await cache.put(url, res);
+      } catch {}
+    }),
+  );
+  await Promise.all(
+    [...fonts].map(async (url) => {
+      try {
+        const res = await fetch(url);
+        if (res.ok) await cache.put(url, res);
+      } catch {}
+    }),
+  );
+}
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(precache().then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
@@ -16,19 +54,57 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  const url = new URL(event.request.url);
-  if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/p/")) return;
-  // Network first, so a deploy shows up at once. The cache is the offline fallback.
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/p/") || url.pathname.startsWith("/admin/")) return;
+
+  // Hashed build assets never change, so the cache answers first.
+  if (url.pathname.startsWith("/_next/static/")) {
+    event.respondWith(
+      caches.match(request).then(
+        (hit) =>
+          hit ??
+          fetch(request).then((res) => {
+            if (res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE).then((cache) => cache.put(request, copy));
+            }
+            return res;
+          }),
+      ),
+    );
+    return;
+  }
+
+  // Route data requests go to the network only. Offline they fail and the app falls back to a full page load.
+  if (request.headers.get("rsc") || url.searchParams.has("_rsc")) return;
+
+  // Pages: network first so a deploy shows at once, cache when offline.
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response.ok && SHELL.includes(url.pathname)) {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+    fetch(request)
+      .then((res) => {
+        if (res.ok && PAGES.includes(url.pathname)) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(url.pathname, copy));
         }
-        return response;
+        return res;
       })
-      .catch(() => caches.match(event.request).then((hit) => hit ?? Response.error())),
+      .catch(() => caches.match(url.pathname).then((hit) => hit ?? Response.error())),
   );
+});
+
+self.addEventListener("push", (event) => {
+  let data = { title: "Vitals", body: "Hard night on the band. Your top lever is ready.", url: "/" };
+  try {
+    data = { ...data, ...event.data.json() };
+  } catch {}
+  event.waitUntil(
+    self.registration.showNotification(data.title, { body: data.body, icon: "/icons/icon-192.png", data: { url: data.url } }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(self.clients.openWindow(event.notification.data?.url ?? "/"));
 });

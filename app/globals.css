@@ -58,3 +58,23 @@ body {
     animation: none;
   }
 }
+
+@keyframes wave-sweep {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(800px);
+  }
+}
+
+.wave-sweep {
+  animation: wave-sweep 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-sweep {
+    animation: none;
+    display: none;
+  }
+}

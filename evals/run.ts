@@ -3,7 +3,9 @@
 
 import { execSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
+import { startServer, stopServer } from "./server";
 import { alertsSuite } from "./suites/alerts";
+import { demoSuite } from "./suites/demo-e2e";
 import { privacySuite } from "./suites/privacy";
 import { scoringSuite } from "./suites/scoring";
 import type { Row } from "./types";
@@ -35,10 +37,21 @@ async function main() {
     console.error("next build failed\n" + String((error as { stdout?: Buffer }).stdout ?? error));
   }
 
+  let serverError: string | null = null;
+  try {
+    await startServer();
+  } catch (error) {
+    serverError = String(error);
+  }
+  const needsServer = (name: string, run: () => Promise<Row>) =>
+    guarded(name, () => {
+      if (serverError) throw new Error(serverError);
+      return run();
+    });
+
   const rows: Row[] = [
     await guarded("scoring", scoringSuite),
-    // Screens and the PWA step have started, so these count until their suites exist.
-    notBuilt("demo-e2e", 100, true),
+    await needsServer("demo-e2e", demoSuite),
     notBuilt("coach", 100, false),
     judgeSkip("coach-judge", 4.2),
     notBuilt("pwa-installable", 1, true),
@@ -52,6 +65,8 @@ async function main() {
     judgeSkip("mock-judges.innovative", 8),
     judgeSkip("mock-judges.health", 8),
   ];
+
+  stopServer();
 
   writeFileSync("evals/scorecard.json", JSON.stringify({ generatedAt: new Date().toISOString(), rows }, null, 2) + "\n");
   writeFileSync("evals/judge-feedback.md", "# Judge feedback\n\nskipped: no coach API key is set, so the mock judges did not run.\n");

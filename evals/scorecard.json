@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T02:24:42.637Z",
+  "generatedAt": "2026-12-05T02:30:16.823Z",
   "rows": [
     {
       "eval": "scoring",
@@ -11,11 +11,11 @@
     },
     {
       "eval": "demo-e2e",
-      "score": 0,
+      "score": 100,
       "threshold": 100,
-      "pass": "fail",
+      "pass": "pass",
       "blocking": true,
-      "details": "not-built"
+      "details": "12 of 12 beat checks"
     },
     {
       "eval": "coach",

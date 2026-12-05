@@ -110,9 +110,17 @@ export function ScoreHome({ profile, base, demo }: { profile: Profile; base: str
             >
               Start the 48-hour experiment
             </Link>
-            <Link href="/room" className="text-sm text-muted underline underline-offset-4 hover:text-ink">
-              See the room
-            </Link>
+            <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted" aria-label="More">
+              <Link href={`${base}/coach`} className="underline underline-offset-4 hover:text-ink">
+                Coach
+              </Link>
+              <Link href="/waveform" className="underline underline-offset-4 hover:text-ink">
+                Pulse waveform
+              </Link>
+              <Link href="/room" className="underline underline-offset-4 hover:text-ink">
+                See the room
+              </Link>
+            </nav>
           </div>
         </section>
       </div>

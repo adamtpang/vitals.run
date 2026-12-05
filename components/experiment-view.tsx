@@ -35,7 +35,7 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
         <TrendChart title="Heart Score" points={series((d) => d.score?.heartScore)} min={0} max={100} height={220} main {...shared} />
         <div className="mt-8 grid gap-8 sm:grid-cols-3 xl:mt-0 xl:grid-cols-1 xl:gap-4">
           <TrendChart title="Resting heart rate, bpm" points={series((d) => d.rhr)} baseline={FIXTURE_BASELINE_DISPLAY.rhr} height={150} {...shared} />
-          <TrendChart title="Overnight HRV, ms" points={series((d) => d.hrv)} baseline={FIXTURE_BASELINE_DISPLAY.hrv} height={150} {...shared} />
+          <TrendChart title="HRV (RMSSD), ms" points={series((d) => d.hrv)} baseline={FIXTURE_BASELINE_DISPLAY.hrv} height={150} {...shared} />
           <TrendChart title="Sleep score" points={series((d) => d.sleepScore)} height={150} {...shared} />
         </div>
         {anyIllustrative && (
