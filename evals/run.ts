@@ -7,6 +7,7 @@ import { startServer, stopServer } from "./server";
 import { alertsSuite } from "./suites/alerts";
 import { demoSuite } from "./suites/demo-e2e";
 import { privacySuite } from "./suites/privacy";
+import { pwaSuite } from "./suites/pwa";
 import { scoringSuite } from "./suites/scoring";
 import type { Row } from "./types";
 
@@ -49,16 +50,21 @@ async function main() {
       return run();
     });
 
+  const PWA: [string, number][] = [["pwa-installable", 1], ["pwa-performance", 90], ["pwa-accessibility", 95], ["pwa-lcp-landing", 1.5], ["pwa-lcp-score", 1.5]];
+  let pwaRows: Row[];
+  try {
+    if (serverError) throw new Error(serverError);
+    pwaRows = await pwaSuite();
+  } catch (error) {
+    pwaRows = PWA.map(([name, threshold]) => ({ eval: name, score: 0, threshold, pass: "fail" as const, blocking: true, details: `suite crashed: ${String(error)}` }));
+  }
+
   const rows: Row[] = [
     await guarded("scoring", scoringSuite),
     await needsServer("demo-e2e", demoSuite),
     notBuilt("coach", 100, false),
     judgeSkip("coach-judge", 4.2),
-    notBuilt("pwa-installable", 1, true),
-    notBuilt("pwa-performance", 90, true),
-    notBuilt("pwa-accessibility", 95, true),
-    notBuilt("pwa-lcp-landing", 1.5, true),
-    notBuilt("pwa-lcp-score", 1.5, true),
+    ...pwaRows,
     await guarded("privacy", privacySuite),
     await guarded("alerts", alertsSuite),
     judgeSkip("mock-judges.inventive", 8),
