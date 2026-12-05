@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CloudOff } from "lucide-react";
+import { CloudCheck, CloudOff } from "lucide-react";
 import { dayLabel, shortWeekday, weekday } from "@/lib/format";
 import { adherencePercent, type Action } from "@/lib/protocol";
 
@@ -19,12 +19,13 @@ function readLocal(token: string): DoneMap {
 
 type Props = { token: string; demo: boolean; protocol: Action[]; days: readonly string[]; dayNotes: string[] };
 
-// Four checkboxes a day. Participants save to the server. The demo, and any device that
-// cannot reach a store, keeps check-ins on the phone and says so.
+// Four checkboxes a day. Participants save to the server store, and the label says "Saved" once it answers.
+// The demo is one public link shared by every visitor, so it keeps check-ins on the phone.
+// So does any device that cannot reach the store. Both say so.
 // On a phone the days are a swipeable row with day tabs. On a wide screen all three sit side by side.
 export function Checklist({ token, demo, protocol, days, dayNotes }: Props) {
   const [done, setDone] = useState<DoneMap>({});
-  const [localOnly, setLocalOnly] = useState(demo);
+  const [saved, setSaved] = useState<"server" | "phone" | null>(demo ? "phone" : null);
   const [active, setActive] = useState(0);
   const track = useRef<HTMLDivElement>(null);
 
@@ -37,11 +38,15 @@ export function Checklist({ token, demo, protocol, days, dayNotes }: Props) {
     }
     fetch(`/api/checkin?token=${token}&from=${days[0]}&to=${days[days.length - 1]}`)
       .then((res) => (res.ok ? (res.json() as Promise<{ days: DoneMap }>) : Promise.reject(new Error("no store"))))
-      .then((body) => live && setDone(body.days))
+      .then((body) => {
+        if (!live) return;
+        setDone(body.days);
+        setSaved("server");
+      })
       .catch(() => {
         if (!live) return;
         setDone(local);
-        setLocalOnly(true);
+        setSaved("phone");
       });
     return () => {
       live = false;
@@ -59,10 +64,8 @@ export function Checklist({ token, demo, protocol, days, dayNotes }: Props) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ token, date, itemId, done: value }),
     })
-      .then((res) => {
-        if (!res.ok) setLocalOnly(true);
-      })
-      .catch(() => setLocalOnly(true));
+      .then((res) => setSaved(res.ok ? "server" : "phone"))
+      .catch(() => setSaved("phone"));
   }
 
   function showDay(index: number) {
@@ -154,10 +157,10 @@ export function Checklist({ token, demo, protocol, days, dayNotes }: Props) {
           );
         })}
       </div>
-      {localOnly && (
-        <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs text-muted" role="status">
-          <CloudOff className="size-3.5" aria-hidden />
-          Saved on this phone only.
+      {saved && (
+        <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs text-muted" role="status" data-save-state={saved}>
+          {saved === "server" ? <CloudCheck className="size-3.5 text-teal" aria-hidden /> : <CloudOff className="size-3.5" aria-hidden />}
+          {saved === "server" ? "Saved" : "Saved on this phone only."}
         </p>
       )}
     </div>
