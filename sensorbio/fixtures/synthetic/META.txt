@@ -1,0 +1,4 @@
+SYNTHETIC FIXTURE
+Not a recording from a person or a Sensor Bio device.
+PPG is a sine wave. Accel is a gravity vector plus one shake.
+Do not present these numbers as biometric results.
