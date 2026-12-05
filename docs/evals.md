@@ -89,6 +89,13 @@ Weights. The harness recomputes `w_i = ln(HR_i) * q_i / sum(ln(HR_j) * q_j)` fro
 
 Citations. Every lever in that 8-row weight table has one entry in the citations module with `id`, `authors`, `year`, `doi`, and `href` starting with `https://doi.org/`. Sleep efficiency and PPG shape are not levers and have weight 0.
 
+Effect size, row `effect-size`. Blocking once build-order step 8b has started. Until then, `skip` with `not-built`. Threshold 100. The pure function compares protocol days with baseline and returns a signed change plus a label. Checks:
+
+- A zero change is "small" and the paired d is 0.
+- d of 0.2 labels small. d of 0.5 labels medium. d of 0.8 labels large. The cut points are the ones in the product spec (under 0.5 small, 0.5 to under 0.8 medium, 0.8 or more large).
+- Fewer than two protocol days returns no label.
+- The experiment screen includes the exact note "One weekend, n=1." when a label is shown.
+
 ## b. demo-e2e
 
 Blocking. Threshold 100. Score is the percent of beat x viewport checks that pass. Playwright. Fixture mode. No coach API key.
@@ -108,6 +115,11 @@ Six beats, from the acceptance list in `docs/product-spec.md`. All six must pass
 4. Experiment view shows Friday as baseline, Saturday and Sunday as the later mornings, Heart Score, resting HR, HRV (RMSSD), sleep, and an adherence figure beside the days.
 5. The waveform draws a path or canvas with a non-empty trace.
 6. Room board shows a percentile spread and the #1 lever across the room. Labels are "Band" plus a number. No name and no email.
+
+Two more beats, required once their build-order steps have started. Before that, `skip` with `not-built`, and they do not lower the score.
+
+7. Doctor handoff. A screen titled along the lines of "Take this to your doctor" is reachable from the coach flow. It names the AHA PREVENT calculator. It says in plain words that we do not measure blood pressure or cholesterol.
+8. Copy check on that screen and on the waveform. Fail if the visible text claims a blood pressure number, a cholesterol number, a diagnosis, or that the pulse shape is blood pressure. The allowed waveform phrase, if the stretch panel exists, includes "exploratory, not blood pressure".
 
 Save a screenshot of each beat at each viewport to `evals/screens/{viewport}-{beat}.png`. Do not commit that directory.
 
@@ -184,6 +196,16 @@ Non-blocking. Target 8 on each of Inventive, Innovative, and Health outcome. Ski
 The judge is a skeptical VC and founder. It reads `docs/context/winning-plan.md` and every file in `evals/screens/`. It scores each criterion from 1 to 10 and writes a critique. It is told this is a wellness index, not a medical device, and that a score with no lever, no experiment, and no alert should score low.
 
 Write `evals/judge-feedback.md` each time this suite runs, including a `skipped` note when there is no key. The loop reads that file every cycle. Do not treat a score under 8 as a blocking failure. Do not change the pitch doc or this eval to raise the score.
+
+## h. validation
+
+Row `validation`. Blocking once build-order step 8c has started. Until then, `skip` with `not-built`. Threshold 100.
+
+The command runs the validation script. The script must write `evals/validation.json`. Schema: `{ status, datasets: [{ name, status, n, hrError, rmssdError }], quotedInUi: [] }`. `status` is `ran` or `not-run`.
+
+- `not-run` is allowed when BIDMC or PPG-DaLiA is not on disk. `quotedInUi` must be empty, and the pitch UI must not show an error number.
+- `ran` must include `n` and the error fields from that run. Any number the UI shows for this validation must equal a number in the file. A number with no run is a fail.
+- The script may call NeuroKit2 or HeartPy. It must not invent a published error from memory.
 
 ## Scorecard and the loop
 

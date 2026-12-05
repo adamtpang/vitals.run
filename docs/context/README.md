@@ -20,6 +20,8 @@ Copied from [adamtpang/sensor](https://github.com/adamtpang/sensor) at commit `c
 - [winning-plan.md](winning-plan.md): the 3-minute demo and the judging checklist. This is the acceptance test. The phone buzz is specified in the product spec, because Signal Studio caps alerts at 2 per user.
 - [platform-data.md](platform-data.md): API results, export columns, raw PPG and beat-to-beat findings, granularity values, and the SDK token call. No participant names or emails.
 - [heart-evidence.md](heart-evidence.md): published effect sizes and the evidence-weighted strain model
+- [heart-landscape.md](heart-landscape.md): datasets, open code, products, and hackathon winners, plus the steal list
+- [reel-transcript.md](reel-transcript.md): transcript of the public "heart disease prediction" reel. The video file is not in this repo.
 - [competitor-gap-analysis.md](competitor-gap-analysis.md): what consumer wearables expose to developers, and the gap Vitals uses
 - [slides-outline.md](slides-outline.md): 3-minute pitch outline (the deck still says "Silent Strain"; the product name is Vitals)
 

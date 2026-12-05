@@ -28,6 +28,8 @@ Kickoff slide 3 also asks for a new use of the Sensor Bio SDK, data that is fun 
 | File | Use it for |
 | --- | --- |
 | `docs/context/heart-evidence.md` | Effect sizes, citations, and the strain model |
+| `docs/context/heart-landscape.md` | What already exists, and the steal list |
+| `docs/context/reel-transcript.md` | The generic clinic-form project the pitch contrasts with |
 | `docs/context/platform-data.md` | Live API results, export columns, raw PPG and IBI, SDK token flow, which granularity values work |
 | `docs/context/api-sdk.md` | Endpoint reference and source tags |
 | `docs/context/data-access.md` | What the kickoff materials promised about access |
@@ -74,11 +76,18 @@ Deadline: Sunday, December 6, 2026, 4:00 PM CT. Do the list in this order. The l
 4. Score home: three levers with citation chips, then the Heart Strain sentence (section 5).
 5. Four-item protocol, server-side check-ins, and the experiment chart (section 8). This is the pitch hero.
 6. PWA manifest, icons, service worker, dark layout, phone and 1280px layouts. Confirm airplane mode for the screens.
-7. P1: Web Push, the scheduled strain check, and the hidden demo trigger (section 10). Do this before the room board and the coach. The Sunday buzz depends on it.
-8. Room board, including the #1 lever tally (section 11).
-9. Waveform replay, then the secondary Signal Studio panel (sections 10 and 13).
-10. Coach chat. The protocol and the short explainer must already work with no API key (section 9).
-11. README env notes, token script, and a Vercel deploy to vitals.run only after this app is what `main` contains.
+7. P1: Web Push, the scheduled strain check, and the hidden demo trigger (section 10). Do this before the room board and the coach. The Sunday buzz depends on it. The steal list below does not move this step.
+8. Steal list, after the experiment view and still before the room board. Details in "Steal list (from heart-landscape.md)".
+   a. Resting HR context line versus the Apple Heart and Movement age and sex tables. Cite the source.
+   b. Pre/post effect size on the experiment screen, with plain-language small, medium, or large, and an honest "one weekend, n=1" note.
+   c. PPG validation against ECG on BIDMC and PPG-DaLiA. Quote numbers only from the run that wrote `evals/validation.json`.
+   d. "Take this to your doctor" handoff. Name the AHA PREVENT calculator. Say we do not measure blood pressure or cholesterol.
+   e. Recall-first alert framing. Replay the strain rule over the room's history and report how often it would have flagged a strained night.
+   Stretch, not this numbered list: a pulse-shape panel labeled "exploratory, not blood pressure", and an NHANES steps percentile.
+9. Room board, including the #1 lever tally (section 11).
+10. Waveform replay, then the secondary Signal Studio panel (sections 10 and 13).
+11. Coach chat. The protocol and the short explainer must already work with no API key (section 9).
+12. README env notes, token script, and a Vercel deploy to vitals.run only after this app is what `main` contains.
 
 The native iOS app in section 18 is a stretch. Do not start it until 1 through 7 work on a phone.
 
@@ -514,6 +523,24 @@ Show their rule, read-only, from `winning-plan.md`:
 
 The in-app streak copy still uses section 6. Label the model rule and the platform rule so a judge can tell them apart.
 
+## Steal list (from heart-landscape.md)
+
+Borrow these. Do not train a model on the Kaggle UCI heart table. Do not wait on credentialed datasets. Do not claim blood pressure, atrial fibrillation, or a diagnosis from PPG. The reel transcript in `reel-transcript.md` is the foil: a clinic form and a classifier. Our contrast is one line: "A form that guesses from a clinic visit, versus your own heart, measured every night."
+
+Web Push stays P1 (build order step 7). These items sit after the experiment view and before the room board.
+
+a. **Resting HR context line.** On the score home, under resting heart rate, one sentence: the person's resting HR compared with the published Apple Heart and Movement average for their age band and sex. Hardcode the small lookup from `heart-landscape.md` section 2 (men 65.5 bpm at 18 to 19, down to 57.8 at 80 to 89; women 66.8 at 18 to 19, 68.9 and 68.3 at 30 to 49, 61.6 at 80 to 89). Label it "Apple Watch wearers, n=207,609, Jan 2021 to Feb 2025" and link [the 2026 trends page](https://appleheartandmovementstudy.bwh.harvard.edu/heart-health-trends-2026/). If age or sex is missing, hide the line. Call it a rough yardstick, not a clinical reference. About an hour. Strengthens Innovative.
+
+b. **Pre/post effect size.** On the experiment screen, compare protocol days (Saturday and Sunday) with the baseline window. Show the change in plain units (bpm, milliseconds, sleep score or minutes) and a label: small, medium, or large. Use a paired difference divided by the baseline spread (Cohen's d style). Thresholds are a display choice, state them: absolute d under 0.5 is small, 0.5 to under 0.8 is medium, 0.8 or more is large. Always show the honest line "One weekend, n=1." If there are not two protocol days yet, say the effect size is not ready. About two hours. Strengthens Inventive and Health outcome.
+
+c. **Validation.** A script runs our PPG-to-heart-rate and RMSSD code, with NeuroKit2 or HeartPy as the cross-check, on PhysioNet BIDMC and PPG-DaLiA, against the ECG ground truth. It writes `evals/validation.json` with the dataset name, the count of recordings used, and the error numbers from that run. The pitch slide and the UI may quote a number only if it is in that file from a completed run. If the download is missing, the file says `not-run` and the UI shows no error number. ICU and lab recordings are not healthy baselines. Say that. About three hours. Strengthens Health outcome.
+
+d. **"Take this to your doctor."** A screen at the end of the coach flow. It summarizes the trend (Heart Strain, top lever, the experiment change). It names the AHA PREVENT calculator and says clinical calculators need blood pressure and cholesterol, which this band does not measure. Link the public AHA calculator or the PREVENT note in `heart-landscape.md`. No diagnosis. About 30 minutes. Strengthens Health outcome.
+
+e. **Recall-first alert framing.** Missing a strained night matters more than an extra flag. Replay the section 10.1 rule over the fixture room (and over live history when the switch is on) and show one line: how many nights were flagged, out of how many nights scored. Say the rule was chosen to be sensitive. Do not print names. About an hour. Strengthens Health outcome.
+
+f. **Stretch, only after a through e.** A pulse-shape panel on the waveform, labeled "exploratory, not blood pressure", with peak and notch only if the trace is clean enough. Otherwise the plain waveform stays. And, only if a through e are done, an NHANES steps percentile by age and sex from the 2011 to 2014 minute-level file. That download is about 3 GB. Skip it if time is gone.
+
 ## 11. Room board
 
 Route: `/room`. Public. Share line includes `#HackTheWaveform`.
@@ -572,6 +599,8 @@ Demo path, all reachable with fixtures and no key. This is the acceptance script
 6. Waveform. Room board with the #1 lever tally and `#HackTheWaveform`. Mention the sponsor panel only if a judge asks. The line is: "Their platform can alert too. It caps at 2, so this buzz is ours."
 
 The same path on a phone (stacked) and at 1280px (stage layout).
+
+Q&A, if a judge asks how this differs from Immortal (Anthropic x Maryland, April 2026) or WHOOP Healthspan. From `heart-landscape.md`: they score age or readiness in general. Vitals ranks heart levers by published cardiovascular effect sizes and proves one with a live 48-hour experiment on a real wearer, with a room-wide view and a live alert. Immortal's own page does not show a heart-specific effect-size ranking, a raw PPG waveform, an org-wide room, or platform alerting. WHOOP Healthspan uses about six months of data across nine metrics and turns mortality hazard ratios into an age impact. It does not run a two-day experiment. Say we could not verify those products beyond their own pages. Do not call either one a copy, and do not claim we measured blood pressure.
 
 ## 15. Design
 
