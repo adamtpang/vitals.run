@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TabBar } from "@/components/tab-bar";
 import { Chip } from "@/components/chip";
 import { RoomBoard } from "@/components/room-board";
 import { getFixtureProfile } from "@/lib/profile";
@@ -13,6 +14,7 @@ export default function Room() {
   const view = roomView(profile.room.bands, { heartStrain: score.heartStrain, topLever: score.levers[0].metric });
 
   return (
+    <>
     <main className="mx-auto max-w-2xl px-5 pt-8 pb-14 xl:max-w-7xl xl:px-10">
       <header className="flex flex-wrap items-center gap-2">
         <Link href="/" className="mr-auto inline-flex min-h-11 items-center text-sm font-semibold tracking-tight hover:text-rose">
@@ -36,5 +38,7 @@ export default function Room() {
         See your heart score
       </Link>
     </main>
+    <TabBar active="room" />
+    </>
   );
 }

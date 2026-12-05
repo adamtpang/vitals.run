@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TabBar } from "@/components/tab-bar";
 import { Chip } from "@/components/chip";
 import { CoachPanel } from "@/components/coach-panel";
 import type { Profile } from "@/lib/profile";
@@ -6,6 +7,7 @@ import type { Profile } from "@/lib/profile";
 export function CoachView({ profile, base, demo }: { profile: Profile; base: string; demo: boolean }) {
   const levers = profile.morning.score.levers.filter((l) => !l.nearBaseline).map((l) => l.metric);
   return (
+    <>
     <main className="mx-auto max-w-2xl px-5 pt-8 pb-14 xl:max-w-7xl xl:px-10">
       <header className="flex flex-wrap items-center gap-2">
         <Link href={base} className="mr-auto inline-flex min-h-11 items-center text-sm text-muted hover:text-ink">
@@ -24,5 +26,7 @@ export function CoachView({ profile, base, demo }: { profile: Profile; base: str
         Start the 48-hour experiment
       </Link>
     </main>
+    <TabBar base={base} active="coach" />
+    </>
   );
 }

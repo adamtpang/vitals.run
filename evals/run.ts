@@ -7,6 +7,8 @@ import { startServer, stopServer } from "./server";
 import { alertsSuite } from "./suites/alerts";
 import { coachSuite } from "./suites/coach";
 import { demoSuite } from "./suites/demo-e2e";
+import { designReviewSuite } from "./suites/design-review";
+import { landingSuite } from "./suites/landing-structure";
 import { privacySuite } from "./suites/privacy";
 import { pwaSuite } from "./suites/pwa";
 import { scoringSuite } from "./suites/scoring";
@@ -60,6 +62,15 @@ async function main() {
     pwaRows = PWA.map(([name, threshold]) => ({ eval: name, score: 0, threshold, pass: "fail" as const, blocking: true, details: `suite crashed: ${String(error)}` }));
   }
 
+  const DESIGN = ["hierarchy", "polish", "cta", "film"];
+  let designRows: Row[];
+  try {
+    if (serverError) throw new Error(serverError);
+    designRows = await designReviewSuite();
+  } catch (error) {
+    designRows = DESIGN.map((axis) => ({ eval: `design-review.${axis}`, score: 0, threshold: 8, pass: "fail" as const, blocking: true, details: `suite crashed: ${String(error)}` }));
+  }
+
   const rows: Row[] = [
     await guarded("scoring", scoringSuite),
     await needsServer("demo-e2e", demoSuite),
@@ -71,6 +82,8 @@ async function main() {
     judgeSkip("mock-judges.inventive", 8),
     judgeSkip("mock-judges.innovative", 8),
     judgeSkip("mock-judges.health", 8),
+    ...designRows,
+    await needsServer("landing-structure", landingSuite),
   ];
 
   stopServer();

@@ -3,9 +3,15 @@ import type { CSSProperties } from "react";
 const R = 84;
 const LENGTH = 2 * Math.PI * R;
 
-// Heart Strain as an arc. Rose when strain is high, teal when it is low.
+/** Calm is teal, the middle is amber, strained is coral. */
+export function strainTone(strain: number): "rose" | "amber" | "teal" {
+  return strain >= 67 ? "rose" : strain >= 34 ? "amber" : "teal";
+}
+
+const STROKE = { rose: "stroke-rose", amber: "stroke-amber", teal: "stroke-teal" } as const;
+
+// Heart Strain as an arc, coloured by strainTone.
 export function StrainRing({ strain, className = "" }: { strain: number; className?: string }) {
-  const high = strain >= 50;
   const offset = LENGTH * (1 - strain / 100);
   return (
     <svg
@@ -15,7 +21,7 @@ export function StrainRing({ strain, className = "" }: { strain: number; classNa
       className={className}
       style={{ "--ring-length": LENGTH } as CSSProperties}
     >
-      <circle cx="100" cy="100" r={R} fill="none" strokeWidth="14" className="stroke-line" />
+      <circle cx="100" cy="100" r={R} fill="none" strokeWidth="14" className="stroke-track" />
       <circle
         cx="100"
         cy="100"
@@ -26,7 +32,7 @@ export function StrainRing({ strain, className = "" }: { strain: number; classNa
         strokeDasharray={LENGTH}
         strokeDashoffset={offset}
         transform="rotate(-90 100 100)"
-        className={`ring-arc ${high ? "stroke-rose" : "stroke-teal"}`}
+        className={`ring-arc ${STROKE[strainTone(strain)]}`}
       />
       <text x="100" y="98" textAnchor="middle" className="num fill-ink text-[52px] font-semibold">
         {strain}

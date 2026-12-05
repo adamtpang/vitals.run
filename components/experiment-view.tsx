@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TabBar } from "@/components/tab-bar";
 import { Checklist } from "@/components/checklist";
 import { Chip } from "@/components/chip";
 import { TrendChart, type ChartPoint } from "@/components/experiment-chart";
@@ -15,6 +16,7 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
   const anyIllustrative = days.some((d) => d.illustrative);
 
   return (
+    <>
     <main className="mx-auto max-w-2xl px-5 pt-8 pb-14 xl:max-w-7xl xl:px-10">
       <header className="flex flex-wrap items-center gap-2">
         <Link href={base} className="mr-auto inline-flex min-h-11 items-center text-sm text-muted hover:text-ink">
@@ -45,5 +47,7 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
         )}
       </section>
     </main>
+    <TabBar base={base} active="experiment" />
+    </>
   );
 }

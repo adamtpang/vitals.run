@@ -30,7 +30,7 @@ export function RoomBoard({ view }: { view: RoomView }) {
               </span>
               <span className="h-3 flex-1 overflow-hidden rounded-full bg-card">
                 <span
-                  className={`block h-full rounded-full ${row.own ? "bg-rose" : "bg-line"}`}
+                  className={`block h-full rounded-full ${row.own ? "bg-rose" : "bg-muted/45"}`}
                   style={{ width: `${row.heartStrain}%` }}
                 />
               </span>

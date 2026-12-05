@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T03:06:02.720Z",
+  "generatedAt": "2026-12-05T06:34:35.189Z",
   "rows": [
     {
       "eval": "scoring",
@@ -43,11 +43,11 @@
     },
     {
       "eval": "pwa-performance",
-      "score": 98,
+      "score": 95,
       "threshold": 90,
       "pass": "pass",
       "blocking": true,
-      "details": "landing 98, score 98. landing: unused-javascript=0 | score: unused-javascript=0"
+      "details": "landing 95, score 97. landing: max-potential-fid=0.83, unused-javascript=0 | score: unused-javascript=0"
     },
     {
       "eval": "pwa-accessibility",
@@ -55,23 +55,23 @@
       "threshold": 95,
       "pass": "pass",
       "blocking": true,
-      "details": "landing 100, score 100. landing: unused-javascript=0 | score: unused-javascript=0"
+      "details": "landing 100, score 100. landing: max-potential-fid=0.83, unused-javascript=0 | score: unused-javascript=0"
     },
     {
       "eval": "pwa-lcp-landing",
-      "score": 2.34,
+      "score": 2.42,
       "threshold": 1.5,
       "pass": "fail",
       "blocking": true,
-      "details": "2.34 s simulated. Measured with applied throttling: landing 1.22 s, score 1.02 s."
+      "details": "2.42 s simulated. Measured with applied throttling: landing 1.03 s, score 0.95 s."
     },
     {
       "eval": "pwa-lcp-score",
-      "score": 2.33,
+      "score": 2.49,
       "threshold": 1.5,
       "pass": "fail",
       "blocking": true,
-      "details": "2.33 s simulated. Measured with applied throttling: landing 1.22 s, score 1.02 s."
+      "details": "2.49 s simulated. Measured with applied throttling: landing 1.03 s, score 0.95 s."
     },
     {
       "eval": "privacy",
@@ -112,6 +112,46 @@
       "pass": "skip",
       "blocking": false,
       "details": "no coach API key"
+    },
+    {
+      "eval": "design-review.hierarchy",
+      "score": null,
+      "threshold": 8,
+      "pass": "skip",
+      "blocking": false,
+      "details": "no judge key"
+    },
+    {
+      "eval": "design-review.polish",
+      "score": null,
+      "threshold": 8,
+      "pass": "skip",
+      "blocking": false,
+      "details": "no judge key"
+    },
+    {
+      "eval": "design-review.cta",
+      "score": null,
+      "threshold": 8,
+      "pass": "skip",
+      "blocking": false,
+      "details": "no judge key"
+    },
+    {
+      "eval": "design-review.film",
+      "score": null,
+      "threshold": 8,
+      "pass": "skip",
+      "blocking": false,
+      "details": "no judge key"
+    },
+    {
+      "eval": "landing-structure",
+      "score": 100,
+      "threshold": 100,
+      "pass": "pass",
+      "blocking": true,
+      "details": "13 of 13 checks"
     }
   ]
 }

@@ -33,3 +33,11 @@ export function tracePath(samples: number[], width: number, height: number): str
     })
     .join(" ");
 }
+
+/** A seamless tile of the synthetic pulse: a whole number of beats, and the last sample equals the first. */
+export function loopingPulse(beats = 6, perBeat = 36): number[] {
+  return Array.from({ length: beats * perBeat + 1 }, (_, i) => {
+    const phase = (i % perBeat) / perBeat;
+    return 0.12 + 0.78 * (bump(phase, 0.18, 0.07) + 0.38 * bump(phase, 0.46, 0.09));
+  });
+}

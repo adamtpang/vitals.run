@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TabBar } from "@/components/tab-bar";
 import { Chip } from "@/components/chip";
 import { SponsorPanel } from "@/components/sponsor-panel";
 import { citation, shortRef } from "@/lib/citations";
@@ -15,6 +16,7 @@ export default function Waveform() {
   const path = tracePath(syntheticPulse(), W, H);
 
   return (
+    <>
     <main className="mx-auto max-w-2xl px-5 pt-8 pb-14 xl:max-w-7xl xl:px-10">
       <header className="flex flex-wrap items-center gap-2">
         <Link href="/demo" className="mr-auto inline-flex min-h-11 items-center text-sm text-muted hover:text-ink">
@@ -53,5 +55,7 @@ export default function Waveform() {
 
       <SponsorPanel />
     </main>
+    <TabBar active="waveform" />
+    </>
   );
 }

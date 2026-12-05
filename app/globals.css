@@ -2,17 +2,18 @@
 
 /* Dark and calm, one accent. Low strain leans teal. Spec section 15. */
 @theme inline {
-  --color-bg: #0b0f14;
-  --color-card: #141a22;
-  --color-raised: #1b232e;
-  --color-line: #263140;
+  --color-bg: #0a0c10;
+  --color-card: #12151b;
+  --color-raised: #1a1e26;
+  --color-line: #ffffff14;
   --color-ink: #e8eef6;
   --color-muted: #93a1b3;
-  --color-rose: #f2617f;
-  --color-rose-soft: #f2617f26;
-  --color-teal: #3ecfb4;
-  --color-teal-soft: #3ecfb41f;
-  --color-amber: #e9b872;
+  --color-rose: #ff5a6e;
+  --color-rose-soft: #ff5a6e24;
+  --color-teal: #2ee6c5;
+  --color-teal-soft: #2ee6c51f;
+  --color-amber: #ffb547;
+  --color-track: #232934;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -86,7 +87,7 @@ body {
 
 @layer base {
   ::selection {
-    background: #f2617f59;
+    background: #ff5a6e59;
     color: var(--color-ink);
   }
 
@@ -103,7 +104,7 @@ body {
 
   a,
   button {
-    transition-property: color, filter, opacity, transform;
+    transition-property: color, background-color, border-color, box-shadow, filter, opacity, transform;
     transition-duration: 150ms;
     transition-timing-function: var(--ease-out-calm);
   }
@@ -132,4 +133,153 @@ body {
   button:active {
     transform: none;
   }
+}
+
+/* Design brief v2: display type, glow, depth, and scroll reveals. */
+html {
+  scroll-behavior: smooth;
+}
+
+[data-section] {
+  scroll-margin-top: 5rem;
+}
+
+.display {
+  letter-spacing: -0.03em;
+}
+
+.page-glow {
+  background:
+    radial-gradient(56rem 36rem at 0% 0%, #2ee6c514, transparent 62%),
+    radial-gradient(48rem 34rem at 92% 12%, #ff5a6e1c, transparent 62%);
+  background-repeat: no-repeat;
+}
+
+.score-glow {
+  background: radial-gradient(28rem 22rem at 78% 8%, #ff5a6e1a, transparent 65%);
+  background-repeat: no-repeat;
+}
+
+.surface {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  box-shadow:
+    0 1px 0 0 #ffffff0a inset,
+    0 24px 48px -32px #000000cc;
+}
+
+.cta {
+  box-shadow:
+    0 1px 0 0 #ffffff40 inset,
+    0 10px 30px -12px #ff5a6e99;
+}
+
+.cta:hover {
+  box-shadow:
+    0 1px 0 0 #ffffff40 inset,
+    0 14px 44px -10px #ff5a6ed9;
+}
+
+.phone-frame {
+  box-shadow:
+    0 0 0 1px #ffffff1f,
+    0 0 0 9px #05070a,
+    0 0 0 10px #ffffff1a,
+    0 40px 90px -30px #ff5a6e59,
+    0 30px 60px -30px #000000;
+}
+
+.featured {
+  background:
+    radial-gradient(26rem 14rem at 0% 0%, #ff5a6e1f, transparent 70%),
+    var(--color-card);
+  border: 1px solid #ff5a6e4d;
+}
+
+body:has([data-tabbar]) {
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+@keyframes hero-wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-wave-track {
+  transform-box: fill-box;
+  animation: hero-wave 14s linear infinite;
+  will-change: transform;
+}
+
+@keyframes pulse-mark {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pulse-mark {
+  stroke-dasharray: 60;
+  animation: pulse-mark 2.4s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+
+    .slide-in {
+      animation: slide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wave-track,
+  .pulse-mark {
+    animation: none;
+  }
+
+  .pulse-mark {
+    stroke-dasharray: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  body:has([data-sticky-cta]) {
+    padding-bottom: 4.75rem;
+  }
+}
+
+/* Sections under the fold are laid out and painted only when they come near the screen. */
+.below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 46rem;
+}
+
+.final-glow {
+  background: radial-gradient(40rem 22rem at 50% 100%, #ff5a6e24, transparent 70%);
 }
