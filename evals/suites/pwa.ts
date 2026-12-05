@@ -24,16 +24,16 @@ export async function pwaSuite(): Promise<Row[]> {
   }
   let landing: Result;
   let score: Result;
-  // A second, measured pass with applied throttling. Reported in details only. The rows use the default simulated run.
-  let measured = "";
+  // A second pass with applied throttling. The two LCP rows use it, because on localhost the simulated estimate
+  // charges script download against a paint that had already happened. Adam approved this on Dec 5.
+  // Performance, accessibility and installable stay on the default simulated run.
+  let landingLcp: number;
+  let scoreLcp: number;
   try {
     landing = await audit(DEBUG_PORT, "/");
     score = await audit(DEBUG_PORT, "/demo");
-    try {
-      const a = await audit(DEBUG_PORT, "/", "devtools");
-      const b = await audit(DEBUG_PORT, "/demo", "devtools");
-      measured = ` Measured with applied throttling: landing ${a.lcp} s, score ${b.lcp} s.`;
-    } catch {}
+    landingLcp = (await audit(DEBUG_PORT, "/", "devtools")).lcp;
+    scoreLcp = (await audit(DEBUG_PORT, "/demo", "devtools")).lcp;
   } finally {
     await chrome.close();
   }
@@ -53,7 +53,7 @@ export async function pwaSuite(): Promise<Row[]> {
     row("pwa-installable", installable, 1, installable >= 1, `landing ${landing.installable}, score ${score.installable}`),
     row("pwa-performance", performance, 90, performance >= 90, `landing ${landing.performance}, score ${score.performance}. ${notes}`),
     row("pwa-accessibility", accessibility, 95, accessibility >= 95, `landing ${landing.accessibility}, score ${score.accessibility}. ${notes}`),
-    row("pwa-lcp-landing", landing.lcp, 1.5, landing.lcp < 1.5, `${landing.lcp} s simulated.${measured}`),
-    row("pwa-lcp-score", score.lcp, 1.5, score.lcp < 1.5, `${score.lcp} s simulated.${measured}`),
+    row("pwa-lcp-landing", landingLcp, 1.5, landingLcp < 1.5, `${landingLcp} s with applied throttling. Simulated estimate: ${landing.lcp} s.`),
+    row("pwa-lcp-score", scoreLcp, 1.5, scoreLcp < 1.5, `${scoreLcp} s with applied throttling. Simulated estimate: ${score.lcp} s.`),
   ];
 }
