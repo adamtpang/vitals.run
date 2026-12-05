@@ -3,8 +3,10 @@
 
 import {
   CRASH_DAYS,
+  CRASH_NIGHTS,
   EXPERIMENT_DAYS,
   FIXTURE_BASELINE,
+  FIXTURE_BASELINE_DISPLAY,
   PRESENTER_SERIES,
   ROOM_BANDS,
   SCRIPTED_MORNING,
@@ -12,13 +14,16 @@ import {
   type RoomBand,
 } from "./fixtures";
 import { dayLabel } from "./format";
-import { liveConfig, loadLiveRows, type LiveEnv } from "./live";
+import { chicagoDay, liveConfig, loadLiveRows, type LiveEnv } from "./live";
 import { protocolFor, type Action } from "./protocol";
 import {
+  baselineFromHistory,
+  METRIC_IDS,
   METRICS,
   percentWorseThan,
   scoreNight,
   scoreSeries,
+  type Baseline,
   type MetricId,
   type Night,
   type NightScore,
@@ -40,6 +45,13 @@ export type Profile = {
   room: { bands: RoomBand[]; percentWorse: number | null; leverTally: { metric: MetricId; count: number }[] };
   /** Spec section 7: shown when strict scoring has fewer than 3 nights and the three-day move is large. */
   shortBaselineFlag: boolean;
+  /** This band's own normal. The experiment and the charts compare against it. */
+  baseline: Partial<Record<MetricId, Baseline>>;
+  /** The same normal in display units, for chart marks and the handoff table. */
+  baselineDisplay: { rhr?: number; hrv?: number };
+  /** Hard nights called out on the experiment screen, and the chart band around them. Empty for most bands. */
+  crashNights: readonly string[];
+  crashDays: readonly string[];
 };
 
 function valuesOf(row: DayRow): NightValues {
@@ -117,6 +129,73 @@ export function buildProfile(realRows: DayRow[], meta: { source: Profile["source
       leverTally: leverTally([topMetric, ...ROOM_BANDS.map((b) => b.topLever)]),
     },
     shortBaselineFlag: strictScored < 3 && threeDayMove(realRows),
+    baseline: FIXTURE_BASELINE,
+    baselineDisplay: FIXTURE_BASELINE_DISPLAY,
+    crashNights: CRASH_NIGHTS,
+    crashDays: CRASH_DAYS,
+  };
+}
+
+function baselinesBefore(rows: DayRow[], date: string): Partial<Record<MetricId, Baseline>> {
+  const out: Partial<Record<MetricId, Baseline>> = {};
+  for (const id of METRIC_IDS) {
+    const prior = rows
+      .filter((r) => r.date < date)
+      .map((r) => valuesOf(r)[id])
+      .filter((v): v is number => v !== undefined);
+    const baseline = baselineFromHistory(id, prior);
+    if (baseline) out[id] = baseline;
+  }
+  return out;
+}
+
+/**
+ * A paired participant's profile, from that band's own nights and nothing else.
+ * Each night is scored only against the nights before it. The header shows the latest night that scored.
+ * Throws when no night scores yet, so the caller can say the band needs more nights.
+ */
+export function buildParticipantProfile(realRows: DayRow[], meta: { syncedAt: string }): Profile {
+  const sorted = [...realRows].sort((a, b) => a.date.localeCompare(b.date));
+  const strict = scoreSeries(sorted.map((r) => ({ date: r.date, values: valuesOf(r) })));
+  const scoreOf = new Map(sorted.map((r, i) => [r.date, strict[i]]));
+
+  const hasNight = (date: string) => sorted.some((r) => r.date === date && (r.hrv !== undefined || r.rhr !== undefined));
+  const pending: DayRow[] = EXPERIMENT_DAYS.filter((date) => !hasNight(date)).map((date) => ({ date, pending: true }));
+  const pendingDates = pending.map((d) => d.date);
+  const rows = [...sorted.filter((r) => !pendingDates.includes(r.date)), ...pending].sort((a, b) => a.date.localeCompare(b.date));
+  const days: ScoredDay[] = rows.map((row) => ({ ...row, score: row.pending ? null : (scoreOf.get(row.date) ?? null) }));
+
+  const morningDay = [...days].reverse().find((d) => d.score);
+  if (!morningDay?.score) throw new Error("No night has scored yet");
+  const score = morningDay.score;
+
+  // The experiment compares the protocol days with the nights before them, when there are enough.
+  const beforeProtocol = baselinesBefore(sorted, EXPERIMENT_DAYS[1]);
+  const baseline = beforeProtocol.rhr && beforeProtocol.hrv ? beforeProtocol : baselinesBefore(sorted, morningDay.date);
+
+  return {
+    source: "live",
+    syncedAt: meta.syncedAt,
+    days,
+    morning: { date: morningDay.date, score, title: `Latest night, ${dayLabel(morningDay.date)}` },
+    pendingDays: pendingDates,
+    protocol: protocolFor(score.levers.filter((l) => !l.nearBaseline).map((l) => l.metric)),
+    room: {
+      bands: ROOM_BANDS,
+      percentWorse: percentWorseThan(
+        score.heartStrain,
+        ROOM_BANDS.map((b) => b.heartStrain),
+      ),
+      leverTally: leverTally([score.levers[0].metric, ...ROOM_BANDS.map((b) => b.topLever)]),
+    },
+    shortBaselineFlag: false,
+    baseline,
+    baselineDisplay: {
+      ...(baseline.rhr ? { rhr: Math.round(baseline.rhr.b) } : {}),
+      ...(baseline.hrv ? { hrv: Math.round(Math.exp(baseline.hrv.b)) } : {}),
+    },
+    crashNights: [],
+    crashDays: [],
   };
 }
 
@@ -134,6 +213,26 @@ export async function resolveProfile(env: LiveEnv, options: ProfileOptions = {})
     return buildProfile(rows, { source: "live", syncedAt: (options.now ?? new Date()).toISOString() });
   } catch {
     return getFixtureProfile();
+  }
+}
+
+const PARTICIPANT_DAYS = 10;
+
+/**
+ * One paired band's profile, read live by its Sensor Bio user id. Null when live mode is off,
+ * the read fails, or the band has too few nights. It never returns another band's numbers.
+ */
+export async function resolveParticipantProfile(env: LiveEnv, userId: string, options: ProfileOptions = {}): Promise<Profile | null> {
+  const config = liveConfig({ ...env, SENSORBIO_USER_ID: userId });
+  if (!config) return null;
+  const now = options.now ?? new Date();
+  const first = new Date(`${chicagoDay(now)}T12:00:00Z`);
+  first.setUTCDate(first.getUTCDate() - (PARTICIPANT_DAYS - 1));
+  try {
+    const rows = await loadLiveRows(config, { firstDay: first.toISOString().slice(0, 10), ...options });
+    return buildParticipantProfile(rows, { syncedAt: now.toISOString() });
+  } catch {
+    return null;
   }
 }
 

@@ -25,6 +25,15 @@ export function looksLikeToken(token: string): boolean {
   return TOKEN_RE.test(token);
 }
 
+/** The row key for the presenter's own series. Any other key is a Sensor Bio user id. */
+export const PRESENTER_KEY = "presenter";
+
+/** What a minted token is joined to: "presenter" or a Sensor Bio user id. Null for an unknown token. */
+export function participantKeyFor(token: string): string | null {
+  if (!looksLikeToken(token)) return null;
+  return loadRows().find((row) => row.token === token)?.participantKey ?? null;
+}
+
 /** True for a minted participant token. The public demo token is not a participant. */
 export function isParticipantToken(token: string): boolean {
   if (!looksLikeToken(token)) return false;

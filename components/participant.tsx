@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Link2Off } from "lucide-react";
+import { Link2Off, MoonStar } from "lucide-react";
 import { CoachView } from "@/components/coach-view";
 import { DoctorView } from "@/components/doctor-view";
 import { ExperimentView } from "@/components/experiment-view";
 import { ScoreHome } from "@/components/score-home";
-import { getProfile } from "@/lib/profile-source";
-import { isParticipantToken } from "@/lib/tokens";
+import { getParticipantProfile, getProfile } from "@/lib/profile-source";
+import { participantKeyFor, PRESENTER_KEY } from "@/lib/tokens";
 
 function NotActive() {
   return (
@@ -22,12 +22,32 @@ function NotActive() {
   );
 }
 
-// Resolves the token inside a Suspense boundary. Live mode reads one band (SENSORBIO_USER_ID),
-// so every active link shows that band's profile, labeled with its source.
+function NeedsNights() {
+  return (
+    <main className="mx-auto flex max-w-xl flex-col items-center px-5 pt-20 pb-16 text-center" data-empty="nights">
+      <span className="grid size-16 place-items-center rounded-full bg-raised text-muted">
+        <MoonStar className="size-7" aria-hidden />
+      </span>
+      <h1 className="display mt-8 text-4xl">Your score is not ready yet</h1>
+      <p className="mt-3 text-lg text-muted">
+        Vitals could not read enough nights from your band. It needs four synced nights to learn your own normal. Wear the band to sleep,
+        sync it in the Sensor Bio app, and open this link again.
+      </p>
+      <Link href="/demo" className="cta mt-8 inline-flex min-h-12 items-center rounded-full bg-rose px-6 py-3 font-semibold text-bg">
+        See the demo profile
+      </Link>
+    </main>
+  );
+}
+
+// Resolves the token inside a Suspense boundary. A link joined to a Sensor Bio user id shows that band's
+// own nights and nothing else. The presenter's link shows the presenter series.
 export async function Participant({ params, view }: { params: Promise<{ token: string }>; view: "home" | "experiment" | "coach" | "doctor" }) {
   const { token } = await params;
-  if (!isParticipantToken(token)) return <NotActive />;
-  const profile = await getProfile();
+  const key = participantKeyFor(token);
+  if (!key) return <NotActive />;
+  const profile = key === PRESENTER_KEY ? await getProfile() : await getParticipantProfile(key);
+  if (!profile) return <NeedsNights />;
   const base = `/p/${token}`;
   if (view === "coach") return <CoachView profile={profile} base={base} demo={false} />;
   if (view === "doctor") return <DoctorView profile={profile} base={base} demo={false} />;

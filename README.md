@@ -41,6 +41,7 @@ Live mode: set `VITALS_DATA_SOURCE=live`, `SENSORBIO_API_KEY` and `SENSORBIO_USE
 - The Heart Score engine in `lib/score.ts`, with every effect size in `lib/citations.ts`.
 - Participant links at `/p/<token>`. Tokens live in `data/tokens.json` (git-ignored) or the `VITALS_TOKENS_JSON` env var.
 - Web Push strain alerts. "Turn on strain alerts" on the score home saves the phone's subscription under its link token (KV, or `data/push/` locally, git-ignored). `/admin/cue` sends on cue with `VITALS_ADMIN_TOKEN`. `/api/cron/alerts` runs the strain rule every 15 minutes with `CRON_SECRET`, in live mode only, at most one push per link per day. Needs `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and a KV store. Without them the screens say "Alerts are off in this build."
+- A heart score per paired band. `node scripts/mint-tokens.mjs --live` reads the org user list (read-only) and mints one private link per band into `data/tokens.json`, git-ignored. A link shows only that band's own nights, scored against its own earlier nights. A band with fewer than four synced nights sees "Your score is not ready yet", never someone else's numbers. On Vercel the same list goes in `VITALS_TOKENS_JSON`.
 - Check-ins save to Vercel KV when `KV_REST_API_URL` and `KV_REST_API_TOKEN` are set. Without them they stay on the phone, and the screen says so.
 
 ## Not built yet

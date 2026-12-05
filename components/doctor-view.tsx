@@ -8,7 +8,6 @@ import { EFFECT_NOTE, EFFECT_NOT_READY } from "@/lib/effect-size";
 import { DataChip } from "@/components/data-chip";
 import { effectRows } from "@/lib/experiment-effects";
 import { waitingLine } from "@/lib/format";
-import { FIXTURE_BASELINE_DISPLAY } from "@/lib/fixtures";
 import { dayLabel, shortWeekday } from "@/lib/format";
 import type { Profile } from "@/lib/profile";
 import { METRICS } from "@/lib/score";
@@ -30,7 +29,7 @@ export function DoctorView({ profile, base, demo }: { profile: Profile; base: st
   const source = citation(METRICS[top.metric].citationId);
   const nights = profile.days.filter((d) => d.rhr !== undefined || d.hrv !== undefined);
   const scoredDays = profile.days.filter((d) => d.score);
-  const effects = effectRows(scoredDays);
+  const effects = effectRows(scoredDays, profile);
   const waiting = waitingLine(profile.pendingDays);
 
   return (
@@ -122,8 +121,8 @@ export function DoctorView({ profile, base, demo }: { profile: Profile; base: st
                 ))}
                 <tr className="border-t border-line text-muted">
                   <th scope="row" className="py-2.5 pr-3 font-medium whitespace-nowrap">Baseline</th>
-                  <td className="py-2.5 pr-3 text-right">{FIXTURE_BASELINE_DISPLAY.rhr}</td>
-                  <td className="py-2.5 pr-3 text-right">{FIXTURE_BASELINE_DISPLAY.hrv}</td>
+                  <td className="py-2.5 pr-3 text-right">{profile.baselineDisplay.rhr ?? "-"}</td>
+                  <td className="py-2.5 pr-3 text-right">{profile.baselineDisplay.hrv ?? "-"}</td>
                   <td className="py-2.5 text-right">-</td>
                 </tr>
               </tbody>
