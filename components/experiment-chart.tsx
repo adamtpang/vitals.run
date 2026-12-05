@@ -52,17 +52,17 @@ export function TrendChart({ title, points, crash, experiment, height = 200, min
         {crashBand && <rect x={crashBand.x} y={top - 10} width={crashBand.w} height={bottom - top + 20} className="fill-rose-soft" />}
         {trialBand && <rect x={trialBand.x} y={top - 10} width={trialBand.w} height={bottom - top + 20} className="fill-teal-soft" />}
         {main && crashBand && (
-          <text x={crashBand.x + crashBand.w / 2} y={12} textAnchor="middle" className="fill-rose text-[10px]">
+          <text x={crashBand.x + crashBand.w / 2} y={13} textAnchor="middle" className="fill-rose text-[13px]">
             Crash
           </text>
         )}
         {main && baselineDay && (
-          <text x={baselineDay.x + baselineDay.w / 2} y={12} textAnchor="middle" className="fill-muted text-[10px]">
+          <text x={baselineDay.x + baselineDay.w / 2} y={13} textAnchor="middle" className="fill-muted text-[13px]">
             Baseline
           </text>
         )}
         {main && trialBand && (
-          <text x={trialBand.x + trialBand.w / 2} y={12} textAnchor="middle" className="fill-teal text-[10px]">
+          <text x={trialBand.x + trialBand.w / 2} y={13} textAnchor="middle" className="fill-teal text-[13px]">
             Experiment
           </text>
         )}
@@ -91,13 +91,13 @@ export function TrendChart({ title, points, crash, experiment, height = 200, min
               strokeWidth="2"
               className={p.illustrative ? "fill-bg stroke-ink" : "fill-ink stroke-ink"}
             />
-            <text x={xAt(p.i, n)} y={yAt(p.value as number) - 10} textAnchor="middle" className="num fill-ink text-[10px]">
+            <text x={xAt(p.i, n)} y={yAt(p.value as number) - 10} textAnchor="middle" className="num fill-ink text-[13px]">
               {p.value}
             </text>
           </g>
         ))}
         {points.map((p, i) => (
-          <text key={p.date} x={xAt(i, n)} y={height - 8} textAnchor="middle" className="fill-muted text-[10px]">
+          <text key={p.date} x={xAt(i, n)} y={height - 8} textAnchor="middle" className="fill-muted text-[13px]">
             {shortWeekday(p.date)} {Number(p.date.slice(8))}
           </text>
         ))}

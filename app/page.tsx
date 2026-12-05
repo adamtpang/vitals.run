@@ -42,7 +42,7 @@ function HeroWave() {
       aria-hidden="true"
       viewBox={`0 0 ${TILE_W} ${TILE_H}`}
       preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-x-0 bottom-[12%] h-36 w-full opacity-30 md:h-48"
+      className="pointer-events-none absolute inset-x-0 bottom-[12%] h-36 w-full overflow-visible opacity-30 [contain:paint] md:h-48"
     >
       <g className="hero-wave-track">
         <path d={d} fill="none" strokeWidth="2" vectorEffect="non-scaling-stroke" className="stroke-teal" />
@@ -155,7 +155,7 @@ export default function Landing() {
       </header>
 
       <main>
-        <section data-section="hero" className="relative overflow-hidden">
+        <section data-section="hero" className="relative">
           <HeroWave />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-bg),transparent_20%,transparent_80%,var(--color-bg))]" />
           <div className={`${WRAP} relative grid min-h-[calc(100svh-4rem)] items-center gap-14 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:py-10`}>
@@ -343,8 +343,8 @@ export default function Landing() {
                 <text x={10 + score.heartStrain * 3.8} y="44" textAnchor="middle" className="num fill-ink text-[15px] font-semibold">
                   you, {score.heartStrain}
                 </text>
-                <text x="10" y="102" className="fill-muted text-[11px]">0</text>
-                <text x="390" y="102" textAnchor="end" className="fill-muted text-[11px]">100</text>
+                <text x="10" y="102" className="fill-muted text-[12px]">0</text>
+                <text x="390" y="102" textAnchor="end" className="fill-muted text-[12px]">100</text>
               </svg>
             </div>
           </div>

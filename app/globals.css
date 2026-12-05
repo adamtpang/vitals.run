@@ -46,7 +46,7 @@ body {
 }
 
 .ring-arc {
-  animation: ring-draw 900ms ease-out both;
+  animation: ring-draw 400ms ease-out both;
 }
 
 .fade-up {
