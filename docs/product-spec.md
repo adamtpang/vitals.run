@@ -22,7 +22,8 @@ Kickoff slide 3 also asks for a new use of the Sensor Bio SDK, data that is fun 
 
 1. This file. What to build.
 2. `docs/context/winning-plan.md`. Acceptance criteria for the 3-minute demo and the judging checklist. If that file and this spec disagree about what the pitch shows, follow `winning-plan.md`, except the phone buzz. Signal Studio allows only 2 alerts per user for the life of the rule, so the buzz in the pitch is this app's own Web Push (section 10). Signal Studio is a secondary panel. Follow this file for the math, the API, and the safety rules.
-3. `docs/context/README.md`. Index of the background.
+3. `docs/evals.md`. What perfect means. `npm run evals` is the gate.
+4. `docs/context/README.md`. Index of the background.
 
 | File | Use it for |
 | --- | --- |
@@ -39,6 +40,7 @@ Kickoff slide 3 also asks for a new use of the Sensor Bio SDK, data that is fun 
 | `docs/context/ideas.md` | Earlier ideas. Vitals is the product |
 | `docs/context/event.md` | Dates and the wellness-device boundary |
 | `docs/context/winning-plan.md` | The demo story and the checklist below |
+| `docs/evals.md` | Suites, thresholds, and `npm run evals` |
 
 ### Acceptance criteria
 
@@ -63,8 +65,9 @@ Slide 3 is covered when the demo uses the org API, a raw PPG replay, and the app
 
 ### Build order
 
-Deadline: Sunday, December 6, 2026, 4:00 PM CT. Do the list in this order. Later items wait until earlier ones run on fixtures.
+Deadline: Sunday, December 6, 2026, 4:00 PM CT. Do the list in this order. The loop in `CLAUDE.md` picks the next fix from `npm run evals`. Later features wait until the harness suites pass.
 
+0. Eval harness (`docs/evals.md`). Suites `scoring`, `privacy`, and `alerts` run before any screen. `npm run evals` writes `evals/scorecard.json` and prints the table. Do not weaken a threshold to go green.
 1. Scoring engine, citations, and unit tests (section 6).
 2. Fixtures, including the scripted "Heart Strain 72" morning and the room of anonymous bands (section 7).
 3. Landing page at `/` with the "See your heart score" button, plus `/demo` and `/p/[token]` (sections 4 and 12). This is part of the build, not a follow-up.
@@ -82,6 +85,7 @@ The native iOS app in section 18 is a stretch. Do not start it until 1 through 7
 Done means:
 
 - `npm test` passes, including the scoring tests in section 6.
+- `npm run evals` exits 0. Every blocking suite in `docs/evals.md` is at its threshold.
 - `npm run build` succeeds.
 - The app runs on synthetic fixtures with no API key.
 - The PWA is installable (manifest, icons, service worker).

@@ -5,8 +5,45 @@ You are building the Vitals website and PWA. vitals.run is part of the build.
 Read in this order:
 
 1. `docs/product-spec.md`. Screens, scoring, the 48-hour protocol, Web Push, data, and deploy.
-2. `docs/context/winning-plan.md`. The 3-minute demo and the judging checklist. If it disagrees with the spec about the pitch, follow the winning plan, except the phone buzz. Signal Studio allows only 2 alerts per user lifetime, so the buzz is this app's Web Push. Signal Studio is a secondary panel: "the sponsor platform can do this too."
-3. `docs/context/README.md`. Index.
+2. `docs/evals.md`. The definition of perfect. Thresholds live there. Do not change them.
+3. `docs/context/winning-plan.md`. The 3-minute demo and the judging checklist. If it disagrees with the spec about the pitch, follow the winning plan, except the phone buzz. Signal Studio allows only 2 alerts per user lifetime, so the buzz is this app's Web Push. Signal Studio is a secondary panel: "the sponsor platform can do this too."
+4. `docs/context/README.md`. Index.
+
+## Eval loop
+
+Build the eval harness first. Suites `scoring`, `privacy`, and `alerts` in `docs/evals.md` exist and run before any app feature.
+
+Then loop:
+
+1. Run `npm run evals`.
+2. Read `evals/scorecard.json` and `evals/judge-feedback.md` (the judge file can say skipped).
+3. Among blocking rows with `pass: fail`, pick the lowest score. Break ties by build order in `docs/product-spec.md` (earlier step first). Ignore non-blocking judge rows while any blocking row fails.
+4. Fix the product. Do not edit an eval, a threshold, a golden fixture, `evals/coach-cases.jsonl`, or `evals/diagnostic-blocklist.txt`. Those changes need Adam's OK.
+5. Rerun `npm run evals`.
+6. Commit only when a blocking score went up and no blocking score went down. Include `evals/scorecard.json` in that commit. Include `evals/judge-feedback.md` when the judge ran.
+
+`mock-judges` under 8 is feedback for the next cycle, not a reason to stop a blocking fix, and not a reason to rewrite `docs/context/winning-plan.md`.
+
+Optional Stop hook. Do not add `.claude/settings.json` until `npm run evals` exists and Adam asks for the hook. Claude Code's documented Stop hook runs a command when the agent tries to stop. Exit code 2 blocks the stop and sends the command output back to the agent. `npm run evals` already exits 2 when a blocking suite fails, and 0 when blocking suites pass. Example `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm run evals"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+That is the whole example. The hook is optional. A missing script or a non-blocking judge score must not be wired into a different exit code.
 
 Context files:
 
@@ -23,7 +60,7 @@ Context files:
 - `docs/context/ideas.md`. Earlier ideas. Vitals is the product.
 - `docs/context/event.md`. Dates and the wellness-device boundary.
 
-Build order is in the spec. Ship the landing page ("See your heart score"), the score home, the four daily checkboxes, the experiment chart, and Web Push before the coach, the waveform, and the room board. The native iOS TestFlight app is a stretch. It needs a Mac, Xcode, and an Apple developer account. It is not on the critical path.
+Build order is in the spec, and step 0 is the eval harness. Ship the landing page ("See your heart score"), the score home, the four daily checkboxes, the experiment chart, and Web Push before the coach, the waveform, and the room board. The loop above decides the next edit. The native iOS TestFlight app is a stretch. It needs a Mac, Xcode, and an Apple developer account. It is not on the critical path.
 
 Stack: Next.js App Router, TypeScript, Tailwind. Mobile-first installable PWA. Web Push with VAPID (iOS 16.4 or newer, Home Screen install). Deploy on Vercel to vitals.run.
 
