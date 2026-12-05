@@ -5,6 +5,7 @@ import { execSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { startServer, stopServer } from "./server";
 import { alertsSuite } from "./suites/alerts";
+import { coachSuite } from "./suites/coach";
 import { demoSuite } from "./suites/demo-e2e";
 import { privacySuite } from "./suites/privacy";
 import { pwaSuite } from "./suites/pwa";
@@ -62,7 +63,7 @@ async function main() {
   const rows: Row[] = [
     await guarded("scoring", scoringSuite),
     await needsServer("demo-e2e", demoSuite),
-    notBuilt("coach", 100, false),
+    await guarded("coach", coachSuite),
     judgeSkip("coach-judge", 4.2),
     ...pwaRows,
     await guarded("privacy", privacySuite),

@@ -8,8 +8,8 @@ import type { Row } from "../types";
 
 type Result = { performance: number; accessibility: number; installable: boolean; lcp: number; failing: string[] };
 
-async function audit(port: number, path: string): Promise<Result> {
-  const { stdout: out } = await promisify(execFile)(process.execPath, ["evals/lighthouse-runner.mjs", String(port), `${BASE}${path}`], { encoding: "utf8", timeout: 180000, env: { ...process.env, NODE_OPTIONS: "" } });
+async function audit(port: number, path: string, method = "simulate"): Promise<Result> {
+  const { stdout: out } = await promisify(execFile)(process.execPath, ["evals/lighthouse-runner.mjs", String(port), `${BASE}${path}`, method], { encoding: "utf8", timeout: 180000, env: { ...process.env, NODE_OPTIONS: "" } });
   return JSON.parse(out.trim().split(String.fromCharCode(10)).at(-1) as string) as Result;
 }
 
@@ -24,9 +24,16 @@ export async function pwaSuite(): Promise<Row[]> {
   }
   let landing: Result;
   let score: Result;
+  // A second, measured pass with applied throttling. Reported in details only. The rows use the default simulated run.
+  let measured = "";
   try {
     landing = await audit(DEBUG_PORT, "/");
     score = await audit(DEBUG_PORT, "/demo");
+    try {
+      const a = await audit(DEBUG_PORT, "/", "devtools");
+      const b = await audit(DEBUG_PORT, "/demo", "devtools");
+      measured = ` Measured with applied throttling: landing ${a.lcp} s, score ${b.lcp} s.`;
+    } catch {}
   } finally {
     await chrome.close();
   }
@@ -46,7 +53,7 @@ export async function pwaSuite(): Promise<Row[]> {
     row("pwa-installable", installable, 1, installable >= 1, `landing ${landing.installable}, score ${score.installable}`),
     row("pwa-performance", performance, 90, performance >= 90, `landing ${landing.performance}, score ${score.performance}. ${notes}`),
     row("pwa-accessibility", accessibility, 95, accessibility >= 95, `landing ${landing.accessibility}, score ${score.accessibility}. ${notes}`),
-    row("pwa-lcp-landing", landing.lcp, 1.5, landing.lcp < 1.5, `${landing.lcp} s`),
-    row("pwa-lcp-score", score.lcp, 1.5, score.lcp < 1.5, `${score.lcp} s`),
+    row("pwa-lcp-landing", landing.lcp, 1.5, landing.lcp < 1.5, `${landing.lcp} s simulated.${measured}`),
+    row("pwa-lcp-score", score.lcp, 1.5, score.lcp < 1.5, `${score.lcp} s simulated.${measured}`),
   ];
 }

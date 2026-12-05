@@ -16,9 +16,9 @@ function LeverCard({ lever, rank }: { lever: Lever; rank: number }) {
     <li className="rounded-2xl border border-line bg-card p-5 xl:p-7">
       <div className="flex items-baseline gap-3">
         <span className="num text-sm text-muted">{rank}</span>
-        <h3 className={`font-semibold tracking-tight ${first ? "text-2xl xl:text-5xl" : "text-xl xl:text-2xl"}`}>
+        <h2 className={`font-semibold tracking-tight ${first ? "text-2xl xl:text-5xl" : "text-xl xl:text-2xl"}`}>
           {def.label}
-        </h3>
+        </h2>
       </div>
       <p className={`mt-3 leading-relaxed text-muted ${first ? "xl:text-xl" : ""}`}>
         {lever.nearBaseline ? NEAR_BASELINE_WHY : LEVER_WHY[lever.metric]}
