@@ -161,6 +161,8 @@ Blocking once the PWA build-order step has started. Lighthouse, mobile emulation
 
 Installable means a manifest, a service worker that controls the page, and icons. A warning-only PWA audit is not a pass.
 
+Do not lower these thresholds for the landing redesign in `docs/design-brief.md`. Lazy-load everything below the fold and keep the hero waveform light so performance stays at least 90 and LCP stays under 1.5 seconds.
+
 ## e. privacy
 
 Blocking. Threshold 100. Score is the percent of checks that pass.
@@ -207,8 +209,34 @@ The command runs the validation script. The script must write `evals/validation.
 - `ran` must include `n` and the error fields from that run. Any number the UI shows for this validation must equal a number in the file. A number with no run is a fail.
 - The script may call NeuroKit2 or HeartPy. It must not invent a published error from memory.
 
+## i. design-review
+
+Rows `design-review.hierarchy`, `design-review.polish`, `design-review.cta`, `design-review.film`. Blocking once the landing redesign in `docs/design-brief.md` has started. Until then, `skip` with `not-built`. Each threshold is 8. Pass when `score >= 8`. Skip the four rows when no judge key is set (`pass: skip`, details `no judge key`). A skip does not count as an 8.
+
+The judge reads screenshots of the landing page and the app screens (score home, experiment, coach, room, waveform), mobile and desktop, from `evals/screens/`. It scores each of these from 1 to 10:
+
+- visual hierarchy
+- polish
+- CTA clarity
+- "would a VC film this"
+
+Write the scores and the critique to `evals/design-feedback.md` every time this suite runs, including a skipped note when there is no key. The loop keeps fixing the landing page and the score home until each score is at least 8. Do not edit this threshold to get there.
+
+## j. landing-structure
+
+Row `landing-structure`. Blocking once the landing redesign has started. Until then, `skip` with `not-built`. Threshold 100. Score is the percent of checks that pass. Playwright. No judge key.
+
+Checks, on `/`:
+
+- All 11 sections in `docs/design-brief.md` section 1 render, in that order: top bar, hero, proof strip, how it works, experiment, science, room, alerts, Sensor Bio, final CTA, footer.
+- At least 6 calls to action are visible.
+- At 390px, after the hero scrolls away, a sticky bottom bar with "See your heart score" is visible.
+- The hero shows a phone mockup of the score screen, and the waveform moves (a canvas or SVG path whose geometry changes across two frames). Reduced motion may freeze the motion. The elements must still be present.
+- No landing section is an empty band shorter than 40vh.
+- At 390px the page does not scroll sideways (`scrollWidth` equals `clientWidth`).
+
 ## Scorecard and the loop
 
-Commit `evals/scorecard.json` and, when the judge ran, `evals/judge-feedback.md`, only as part of a loop commit that improved a blocking score and regressed nothing. Do not commit `evals/screens/`.
+Commit `evals/scorecard.json` and, when a judge ran, `evals/judge-feedback.md` and `evals/design-feedback.md`, only as part of a loop commit that improved a blocking score and regressed nothing. Do not commit `evals/screens/`.
 
 `npm run evals` is the only gate. A green `npm test` does not replace it.

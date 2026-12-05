@@ -1,6 +1,6 @@
 # Event context
 
-Context for Vitals at the SHP x Sensor Bio "Hack the Waveform" hackathon. The build spec is [../product-spec.md](../product-spec.md). The eval gate is [../evals.md](../evals.md). This folder is background, not the spec.
+Context for Vitals at the SHP x Sensor Bio "Hack the Waveform" hackathon. The build spec is [../product-spec.md](../product-spec.md). The eval gate is [../evals.md](../evals.md). The visual target is [../design-brief.md](../design-brief.md). This folder is background, not the spec.
 
 Copied from [adamtpang/sensor](https://github.com/adamtpang/sensor) at commit `c02538a049dd746843434b78bf094ed41b52f8f9`, plus the memos below. `team-and-data.md` is not here. It names teammates and must stay out of this repo.
 

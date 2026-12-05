@@ -2,6 +2,8 @@
 
 You are building the Vitals website and PWA. vitals.run is part of the build.
 
+Design bar: read docs/design-brief.md; the redesign of the landing page and score home is now the top priority after keeping existing evals green.
+
 Read in this order:
 
 1. `docs/product-spec.md`. Screens, scoring, the 48-hour protocol, Web Push, data, and deploy.
@@ -16,7 +18,7 @@ Build the eval harness first. Suites `scoring`, `privacy`, and `alerts` in `docs
 Then loop:
 
 1. Run `npm run evals`.
-2. Read `evals/scorecard.json` and `evals/judge-feedback.md` (the judge file can say skipped).
+2. Read `evals/scorecard.json`, `evals/judge-feedback.md`, and `evals/design-feedback.md` (a judge file can say skipped).
 3. Among blocking rows with `pass: fail`, pick the lowest score. Break ties by build order in `docs/product-spec.md` (earlier step first). Ignore non-blocking judge rows while any blocking row fails.
 4. Fix the product. Do not edit an eval, a threshold, a golden fixture, `evals/coach-cases.jsonl`, or `evals/diagnostic-blocklist.txt`. Those changes need Adam's OK.
 5. Rerun `npm run evals`.
