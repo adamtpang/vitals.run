@@ -16,9 +16,7 @@ tagged:
 | **ow** | Observed by the third-party connector [the-momentum/open-wearables](https://github.com/the-momentum/open-wearables) (`backend/app/schemas/providers/sensorbio/models.py`, `data_247.py`). Not vendor docs |
 | **unverified** | Named in a task brief or inferred, and not found on the pages above |
 
-The team key page is login-gated. Do not scrape it. Copy the key by hand:
-
-<https://platform.sensorbio.com/developers/408aadaa-90ad-4c75-b535-7acba00c865e/sdk-keys>
+The team key page is login-gated. Do not scrape it. Copy the key by hand from the signed-in developer page. The org URL is not copied here.
 
 Put it in `SENSORBIO_API_KEY`. Never commit it.
 

@@ -69,9 +69,9 @@ White-label style settings for the mobile app dashboard and tabs, web dashboard 
 
 In Developer Tools, open the API or SDK tab, click "create key," enter a key name and an optional expiration date. "The process is the same for both API keys and SDK keys." Support email given in the video: support@sensorbio.com.
 
-## The RPM platform URL Adam sent
+## The RPM platform
 
-https://platform.sensorbio.com/organizations/408aadaa-90ad-4c75-b535-7acba00c865e/rpm
+The builder opened the signed-in Remote Monitoring page for this org. The URL is login-gated and is not copied here.
 
 The organization id in that path matches the id in the earlier developer/SDK-keys URL. A fetch of this page on December 4, 2026 returned only a public marketing/sign-in wall, including: "Sensor Bio HQ - One Hub. Total Control"; "Protect the signal."; "WE ARE A CLINICAL PLATFORM FOR HUMAN BIOMETRICS"; "Truth is the prerequisite for prevention."; "This is not a dashboard. This is infrastructure."; "Sensor Bio reveals the body's truth across time. Sign in to your account to continue."
 

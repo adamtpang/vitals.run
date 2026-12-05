@@ -2,7 +2,7 @@
 
 Context for Vitals at the SHP x Sensor Bio "Hack the Waveform" hackathon. The build spec is [../product-spec.md](../product-spec.md). This folder is background, not the spec.
 
-Copied from [adamtpang/sensor](https://github.com/adamtpang/sensor) at commit `c02538a049dd746843434b78bf094ed41b52f8f9`, plus four memos written December 4, 2026. `team-and-data.md` is not here. It names teammates and must stay out of this repo.
+Copied from [adamtpang/sensor](https://github.com/adamtpang/sensor) at commit `c02538a049dd746843434b78bf094ed41b52f8f9`, plus the memos below. `team-and-data.md` is not here. It names teammates and must stay out of this repo.
 
 ## From the sensor repo
 
@@ -17,7 +17,8 @@ Copied from [adamtpang/sensor](https://github.com/adamtpang/sensor) at commit `c
 
 ## Memos added for Vitals
 
-- [platform-data.md](platform-data.md): what the hackathon org actually returned from the dashboard and the read API on December 4
+- [winning-plan.md](winning-plan.md): the 3-minute demo and the judging checklist. This is the acceptance test. The phone buzz is specified in the product spec, because Signal Studio caps alerts at 2 per user.
+- [platform-data.md](platform-data.md): API results, export columns, raw PPG and beat-to-beat findings, granularity values, and the SDK token call. No participant names or emails.
 - [heart-evidence.md](heart-evidence.md): published effect sizes and the evidence-weighted strain model
 - [competitor-gap-analysis.md](competitor-gap-analysis.md): what consumer wearables expose to developers, and the gap Vitals uses
 - [slides-outline.md](slides-outline.md): 3-minute pitch outline (the deck still says "Silent Strain"; the product name is Vitals)
