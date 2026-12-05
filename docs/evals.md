@@ -203,6 +203,13 @@ Fixtures:
 
 `POST /api/alerts/demo` with no admin secret, a wrong secret, or the secret in the query string returns 404 and the mock push is not called. The same request with `Authorization: Bearer` equal to `VITALS_ADMIN_TOKEN` calls the mock push once. The public pages do not link to `/admin/cue`.
 
+Web Push, added Dec 5 at Adam's request. Same row, same threshold. The subscription store is in memory, the last hop to the push service is mocked, and Sensor Bio is mocked. Checks:
+
+- Subscribe (`POST /api/push`): a link that is not active, or no token, is a 404 and nothing is stored. With no VAPID keys the answer is `alerts-off` and nothing is stored. A real push endpoint is stored once, with only its endpoint and keys. An address that is not a browser push service is refused.
+- Send: the cue reaches every phone subscribed from the demo profile once, with the wellness sentence and the `/demo` link. With no keys, or no phone, nothing is sent and the reason says which. A phone the push service no longer knows is dropped.
+- Strain check (`GET /api/cron/alerts`): no secret, a wrong secret, or the secret in the query string is a 404 with no Sensor Bio read and no push. Fixture mode never pushes. In live mode a hard night pushes once per link and not again the same day. A calm night does not push.
+- `vercel.json` schedules that route every 15 minutes.
+
 ## g. mock-judges
 
 Non-blocking. Target 8 on each of Inventive, Innovative, and Health outcome. Skip when no coach API key is set.

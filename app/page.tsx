@@ -5,6 +5,7 @@ import { TrendChart, type ChartPoint } from "@/components/experiment-chart";
 import { AfterHero, CountUp, InstallButton } from "@/components/landing-client";
 import { StrainRing } from "@/components/strain-ring";
 import { ALERT_COPY } from "@/lib/alerts";
+import { pushStatus } from "@/lib/push";
 import { CITATIONS, citation, shortRef } from "@/lib/citations";
 import { FIXTURE_BASELINE_DISPLAY, REAL_BEAT_INTERVALS, REAL_DATA_CHIP } from "@/lib/fixtures";
 import { dayLabel, waitingLine, weekday } from "@/lib/format";
@@ -133,6 +134,7 @@ export default function Landing() {
     { n: 3, title: "Run 48 hours, watch your heart", line: "Four small things a day, then your own numbers answer.", art: <Spark values={hrv} /> },
   ];
   const topTally = view.tally[0];
+  const alertsOn = pushStatus().enabled;
 
   return (
     <div className="page-glow">
@@ -387,7 +389,11 @@ export default function Landing() {
               <p className="mt-4 text-lg leading-relaxed text-muted">
                 One calm nudge when resting heart rate runs more than 15% over your baseline, HRV drops more than 30%, or sleep falls under 6.5 hours.
               </p>
-              <p className="mt-3 text-sm text-muted">Preview of the rule. Push delivery is not switched on in this build.</p>
+              <p className="mt-3 text-sm text-muted" data-alerts-build={alertsOn ? "on" : "off"}>
+                {alertsOn
+                  ? "Open your score and tap Turn on strain alerts. On iPhone, add Vitals to your Home Screen first."
+                  : "Preview of the rule. Alerts are off in this build."}
+              </p>
               <Link href="/link" data-cta className={`${GHOST} mt-8`}>
                 Use my participant link
               </Link>

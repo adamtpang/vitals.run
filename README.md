@@ -40,10 +40,11 @@ Live mode: set `VITALS_DATA_SOURCE=live`, `SENSORBIO_API_KEY` and `SENSORBIO_USE
 - Landing page, `/demo` score home, the 48-hour experiment with check-ins and charts, and the room board.
 - The Heart Score engine in `lib/score.ts`, with every effect size in `lib/citations.ts`.
 - Participant links at `/p/<token>`. Tokens live in `data/tokens.json` (git-ignored) or the `VITALS_TOKENS_JSON` env var.
+- Web Push strain alerts. "Turn on strain alerts" on the score home saves the phone's subscription under its link token (KV, or `data/push/` locally, git-ignored). `/admin/cue` sends on cue with `VITALS_ADMIN_TOKEN`. `/api/cron/alerts` runs the strain rule every 15 minutes with `CRON_SECRET`, in live mode only, at most one push per link per day. Needs `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and a KV store. Without them the screens say "Alerts are off in this build."
 - Check-ins save to Vercel KV when `KV_REST_API_URL` and `KV_REST_API_TOKEN` are set. Without them they stay on the phone, and the screen says so.
 
 ## Not built yet
 
-- Web Push alerts, the waveform view, and the coach.
+- A real PPG excerpt. The trace on `/waveform` is synthetic and labeled so.
 
 Template: official `create-next-app` (Next.js 16, App Router, TypeScript, Tailwind v4), https://github.com/vercel/next.js/tree/canary/packages/create-next-app

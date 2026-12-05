@@ -4,6 +4,13 @@ import { useState } from "react";
 
 const KEY = "vitals:admin";
 
+const WHY: Record<string, string> = {
+  "alerts-off": "Alerts are off in this build. The VAPID keys are not set.",
+  "no-store": "There is nowhere to keep subscriptions. The KV store is not set.",
+  "no-subscription": "No phone has turned on strain alerts from the demo profile yet.",
+  "push-failed": "The push service did not accept it.",
+};
+
 // The presenter's on-cue control. The admin token stays in sessionStorage only.
 export function CueButton() {
   const [token, setToken] = useState("");
@@ -23,8 +30,9 @@ export function CueButton() {
         setStatus("Not sent.");
         return;
       }
-      const body = (await res.json()) as { sent: boolean; reason?: string };
-      setStatus(body.sent ? "Sent." : `Not sent: ${body.reason ?? "unknown"}.`);
+      const body = (await res.json()) as { sent: boolean; reason?: string; delivered?: number };
+      if (body.sent) setStatus(`Sent to ${body.delivered ?? 1} ${body.delivered === 1 || body.delivered === undefined ? "phone" : "phones"}.`);
+      else setStatus(`Not sent. ${WHY[body.reason ?? ""] ?? "The push service did not accept it."}`);
     } catch {
       setStatus("Not sent.");
     }

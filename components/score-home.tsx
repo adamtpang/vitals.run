@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AlertsButton } from "@/components/alerts-button";
 import { Chip } from "@/components/chip";
 import { DataChip } from "@/components/data-chip";
 import { ProtocolButton } from "@/components/landing-client";
@@ -9,6 +10,7 @@ import { LEVER_WHY, NEAR_BASELINE_WHY } from "@/lib/lever-copy";
 import type { Profile } from "@/lib/profile";
 import { actionForLever } from "@/lib/protocol";
 import { METRICS, STREAK_COPY, streakStates, type Lever } from "@/lib/score";
+import { DEMO_TOKEN } from "@/lib/tokens";
 
 const TONE_TEXT = { rose: "text-rose", amber: "text-amber", teal: "text-teal" } as const;
 
@@ -156,6 +158,7 @@ export function ScoreHome({ profile, base, demo }: { profile: Profile; base: str
             >
               Start the 48-hour experiment
             </Link>
+            <AlertsButton token={demo ? DEMO_TOKEN : base.slice("/p/".length)} />
           </section>
         </div>
       </main>

@@ -60,13 +60,15 @@ const tenth = (value: unknown): number | undefined => {
 };
 
 /** `GET /v1/scores`: recovery, sleep and activity scores for one day. */
-export function scoresFields(body: unknown): Pick<DayRow, "recovery" | "sleepScore" | "activity"> {
+export function scoresFields(body: unknown): Pick<DayRow, "recovery" | "sleepScore" | "activity" | "sleepMinutes"> {
   const root = obj(body);
   const sleep = obj(root.sleep);
+  const seconds = positive(sleep.duration_secs);
   return {
     recovery: whole(obj(root.recovery).value),
-    sleepScore: positive(sleep.duration_secs) === undefined ? undefined : whole(sleep.value),
+    sleepScore: seconds === undefined ? undefined : whole(sleep.value),
     activity: whole(obj(root.activity).value),
+    sleepMinutes: seconds === undefined ? undefined : Math.round(seconds / 60),
   };
 }
 

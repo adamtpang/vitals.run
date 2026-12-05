@@ -35,13 +35,15 @@ describe("mappers", () => {
       recovery: 28,
       sleepScore: 74,
       activity: 20,
+      sleepMinutes: 344,
     });
     expect(scoresFields({ activity: { value: 7 }, recovery: { value: 0 }, sleep: { value: 0, duration_secs: 0 } })).toEqual({
       recovery: undefined,
       sleepScore: undefined,
       activity: 7,
+      sleepMinutes: undefined,
     });
-    expect(scoresFields(null)).toEqual({ recovery: undefined, sleepScore: undefined, activity: undefined });
+    expect(scoresFields(null)).toEqual({ recovery: undefined, sleepScore: undefined, activity: undefined, sleepMinutes: undefined });
   });
 
   it("reads the longest sleep and treats zero as not measured", () => {

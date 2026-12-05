@@ -23,6 +23,7 @@ export type DayRow = {
   hrv?: number; // RMSSD, ms
   rhr?: number; // bpm
   resp?: number; // breaths per minute
+  sleepMinutes?: number; // live rows only
   /** A calendar day with no sync yet. It carries no values. */
   pending?: boolean;
 };
