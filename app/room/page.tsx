@@ -20,7 +20,7 @@ export default function Room() {
         <Link href="/" className="mr-auto inline-flex min-h-11 items-center text-sm font-semibold tracking-tight hover:text-rose">
           Vitals
         </Link>
-        <Chip>Sample data</Chip>
+        <Chip>Sample room</Chip>
       </header>
 
       <h1 className="display mt-8 text-4xl xl:text-6xl">The room this morning</h1>

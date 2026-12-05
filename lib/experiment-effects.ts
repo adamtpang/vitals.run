@@ -1,7 +1,7 @@
 // The experiment change, as rows the screens can print. Shared by the experiment and doctor handoff screens.
 
 import { effectSize, type Effect } from "./effect-size";
-import { EXPERIMENT_DAYS, FIXTURE_BASELINE, FIXTURE_BASELINE_DISPLAY } from "./fixtures";
+import { CRASH_NIGHTS, EXPERIMENT_DAYS, FIXTURE_BASELINE, FIXTURE_BASELINE_DISPLAY } from "./fixtures";
 import type { ScoredDay } from "./profile";
 
 export const PROTOCOL_DAYS: readonly string[] = EXPERIMENT_DAYS.slice(1);
@@ -13,7 +13,16 @@ export type EffectRow = { title: string; effect: Effect; change: string };
 
 /** Protocol days (Saturday and Sunday) against the baseline window. HRV is compared in log units, shown in ms. */
 export function effectRows(days: ScoredDay[]): EffectRow[] {
-  const protocolDays = days.filter((d) => PROTOCOL_DAYS.includes(d.date));
+  return rowsFor(days, PROTOCOL_DAYS);
+}
+
+/** The two hard nights against the same baseline. Real nights, so this reads before the experiment has synced. */
+export function crashRows(days: ScoredDay[]): EffectRow[] {
+  return rowsFor(days, CRASH_NIGHTS);
+}
+
+function rowsFor(days: ScoredDay[], dates: readonly string[]): EffectRow[] {
+  const protocolDays = days.filter((d) => dates.includes(d.date));
   const rows: EffectRow[] = [];
   const rhr = protocolDays.map((d) => d.rhr).filter((v): v is number => v !== undefined);
   const hrv = protocolDays.map((d) => d.hrv).filter((v): v is number => v !== undefined);
@@ -24,9 +33,4 @@ export function effectRows(days: ScoredDay[]): EffectRow[] {
   if (rhrEffect) rows.push({ title: "Resting heart rate", effect: rhrEffect, change: `${signed(rhrEffect.change, 1)} bpm` });
   if (hrvEffect) rows.push({ title: "HRV (RMSSD)", effect: hrvEffect, change: `${signed(mean(hrv) - FIXTURE_BASELINE_DISPLAY.hrv, 0)} ms` });
   return rows;
-}
-
-/** True when any protocol day in the list is illustrative, not a sync from a band. */
-export function effectIsIllustrative(days: ScoredDay[]): boolean {
-  return days.some((d) => d.illustrative && PROTOCOL_DAYS.includes(d.date));
 }

@@ -29,7 +29,7 @@ export function CountUp({ value }: { value: number }) {
         const start = performance.now();
         const tick = (now: number) => {
           const t = Math.min(1, (now - start) / 900);
-          el.textContent = String(Math.round(value * (1 - (1 - t) ** 3)));
+          el.textContent = Math.round(value * (1 - (1 - t) ** 3)).toLocaleString("en-US");
           if (t < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
@@ -40,12 +40,12 @@ export function CountUp({ value }: { value: number }) {
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
-      el.textContent = String(value);
+      el.textContent = value.toLocaleString("en-US");
     };
   }, [value]);
   return (
     <span ref={ref} className="num">
-      {value}
+      {value.toLocaleString("en-US")}
     </span>
   );
 }

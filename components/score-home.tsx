@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Chip } from "@/components/chip";
+import { DataChip } from "@/components/data-chip";
 import { ProtocolButton } from "@/components/landing-client";
 import { StrainRing, strainTone } from "@/components/strain-ring";
 import { TabBar } from "@/components/tab-bar";
 import { citation, shortRef } from "@/lib/citations";
-import { dayLabel, weekday } from "@/lib/format";
 import { LEVER_WHY, NEAR_BASELINE_WHY } from "@/lib/lever-copy";
 import type { Profile } from "@/lib/profile";
 import { actionForLever } from "@/lib/protocol";
@@ -89,7 +89,7 @@ export function ScoreHome({ profile, base, demo }: { profile: Profile; base: str
             Vitals
           </Link>
           {demo && <Chip tone="amber">Demo profile</Chip>}
-          {profile.source === "fixture" && <Chip>Sample data</Chip>}
+          <DataChip profile={profile} />
         </header>
 
         {/* The verdict, in words and one number. The ring comes after the levers on a phone. */}
@@ -98,8 +98,8 @@ export function ScoreHome({ profile, base, demo }: { profile: Profile; base: str
             {score.heartStrain}
           </p>
           <div>
-            <p className="text-sm text-muted">
-              {weekday(date)}, {dayLabel(date)}
+            <p className="text-sm text-muted" data-morning-title>
+              {profile.morning.title}
             </p>
             <h1 className="display mt-1 text-2xl leading-tight font-semibold xl:text-5xl">
               Heart Strain <span className={`num ${tone}`}>{score.heartStrain}</span>
@@ -140,6 +140,11 @@ export function ScoreHome({ profile, base, demo }: { profile: Profile; base: str
                 </span>
               )}
             </p>
+            {profile.room.percentWorse !== null && (
+              <p className="mt-3 text-xs leading-relaxed text-muted" data-room-note>
+                Your numbers are real. The room is {profile.room.bands.length} sample bands for now.
+              </p>
+            )}
             {profile.shortBaselineFlag && (
               <p className="mt-3 text-xs leading-relaxed text-muted">
                 Short baseline: this flag follows the three-day move in these numbers, not a 14-night median.

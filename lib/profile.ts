@@ -1,17 +1,17 @@
-// Builds what the screens need from the data source. Fixture only for now.
-// The live source (VITALS_DATA_SOURCE=live) is not built yet, so every profile is labeled sample data.
+// Builds what the screens need from the data source. The fixture is the builder's real band series.
 
 import {
   CRASH_DAYS,
   EXPERIMENT_DAYS,
   FIXTURE_BASELINE,
-  ILLUSTRATIVE_DAYS,
+  PENDING_DAYS,
   PRESENTER_SERIES,
   ROOM_BANDS,
   SCRIPTED_MORNING,
   type DayRow,
   type RoomBand,
 } from "./fixtures";
+import { dayLabel } from "./format";
 import { protocolFor, type Action } from "./protocol";
 import {
   METRICS,
@@ -29,7 +29,10 @@ export type ScoredDay = DayRow & { score: NightScore | null };
 export type Profile = {
   source: "fixture";
   days: ScoredDay[];
-  morning: { date: string; score: NightScore };
+  /** title is what the score header says above the verdict, for example "Worst night, Dec 3". */
+  morning: { date: string; score: NightScore; title: string };
+  /** Experiment days with no sync yet, oldest first. */
+  pendingDays: string[];
   protocol: Action[];
   room: { bands: RoomBand[]; percentWorse: number | null; leverTally: { metric: MetricId; count: number }[] };
   /** Spec section 7: shown when strict scoring has fewer than 3 nights and the three-day move is large. */
@@ -65,7 +68,7 @@ export function leverTally(topLevers: MetricId[]): { metric: MetricId; count: nu
 }
 
 export function getFixtureProfile(): Profile {
-  const rows = [...PRESENTER_SERIES, ...ILLUSTRATIVE_DAYS];
+  const rows = [...PRESENTER_SERIES, ...PENDING_DAYS];
   const days: ScoredDay[] = rows.map((row) => ({ ...row, score: scoreNight(valuesOf(row), FIXTURE_BASELINE) }));
 
   const morningDay = days.find((d) => d.date === SCRIPTED_MORNING);
@@ -79,7 +82,8 @@ export function getFixtureProfile(): Profile {
   return {
     source: "fixture",
     days,
-    morning: { date: SCRIPTED_MORNING, score },
+    morning: { date: SCRIPTED_MORNING, score, title: `Worst night, ${dayLabel(SCRIPTED_MORNING)}` },
+    pendingDays: PENDING_DAYS.map((d) => d.date),
     protocol: protocolFor(score.levers.filter((l) => !l.nearBaseline).map((l) => l.metric)),
     room: {
       bands: ROOM_BANDS,

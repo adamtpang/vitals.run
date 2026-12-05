@@ -12,6 +12,13 @@ export function weekday(date: string): string {
   return new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "UTC" }).format(utcNoon(date));
 }
 
+/** "Waiting for Sunday's sync", or both days when two are pending. Empty when nothing is pending. */
+export function waitingLine(dates: readonly string[]): string {
+  if (dates.length === 0) return "";
+  const names = dates.map((d) => `${weekday(d)}'s`);
+  return `Waiting for ${names.join(" and ")} sync`;
+}
+
 export function shortWeekday(date: string): string {
   return new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" }).format(utcNoon(date));
 }

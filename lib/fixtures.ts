@@ -1,8 +1,10 @@
-// Fixture data. No network. Every screen built from this file shows a "Sample data" chip.
+// Fixture data. No network. The band series is real, so screens built on it say "Real data, one band".
+// The room is sample bands and is labeled as a sample wherever it is drawn.
 //
 // 1. The presenter series is real: the builder's own daily aggregates as printed in
 //    docs/context/platform-data.md. It carries no name and no email.
-// 2. Dec 5 and Dec 6 are illustrative, used only until live rows exist for those dates.
+// 2. Dec 5 and Dec 6 have no row yet. They are listed as pending days and drawn as faint markers
+//    with no value. A real morning replaces a pending day. Nothing here is projected or made up.
 // 3. The fixture baseline uses the real medians of the nights before Dec 3 as its centers.
 //    Three prior nights are too few for a stable spread, so the spreads below are sample
 //    values. With them, the real engine in lib/score.ts scores the Dec 3 morning as
@@ -21,7 +23,8 @@ export type DayRow = {
   hrv?: number; // RMSSD, ms
   rhr?: number; // bpm
   resp?: number; // breaths per minute
-  illustrative?: boolean;
+  /** A calendar day with no sync yet. It carries no values. */
+  pending?: boolean;
 };
 
 export const PRESENTER_SERIES: DayRow[] = [
@@ -33,21 +36,26 @@ export const PRESENTER_SERIES: DayRow[] = [
   { date: "2026-12-04", recovery: 70, sleepScore: 95, activity: 12, steps: 1474, calories: 45, hrv: 30, rhr: 62, resp: 13.4 },
 ];
 
-// Halfway from the Dec 3 values back toward Dec 1, then the rest of the way.
-// Steps are the protocol target. None of this is a sync from a band.
-export const ILLUSTRATIVE_DAYS: DayRow[] = [
-  { date: "2026-12-05", sleepScore: 83, hrv: 38, rhr: 66, resp: 14.5, steps: 7000, illustrative: true },
-  { date: "2026-12-06", sleepScore: 90, hrv: 44, rhr: 63, resp: 14.1, steps: 7000, illustrative: true },
+// The experiment days that have not synced. Move a day into PRESENTER_SERIES when its real morning arrives.
+export const PENDING_DAYS: DayRow[] = [
+  { date: "2026-12-05", pending: true },
+  { date: "2026-12-06", pending: true },
 ];
 
-export const ILLUSTRATIVE_CAPTION = "Illustrative, not a live sync.";
+/** Shown on every screen built from the real band series. */
+export const REAL_DATA_CHIP = "Real data, one band";
 
-/** The morning the fixture score home opens on: the Dec 3 crash. */
+/** Official beat-to-beat intervals in the builder's own raw export, Nov 29 to Dec 4. docs/context/platform-data.md. */
+export const REAL_BEAT_INTERVALS = 110284;
+
+/** The morning the fixture score home opens on: the Dec 3 crash, the worst night in the series. */
 export const SCRIPTED_MORNING = "2026-12-03";
 
 /** The three days of the experiment. Friday is the baseline. */
 export const EXPERIMENT_DAYS = ["2026-12-04", "2026-12-05", "2026-12-06"] as const;
 export const CRASH_DAYS = ["2026-12-01", "2026-12-02", "2026-12-03"] as const;
+/** The two hard nights, used for the measured crash on the experiment screen. */
+export const CRASH_NIGHTS = ["2026-12-02", "2026-12-03"] as const;
 
 // Centers: medians of the real nights before Dec 3 (HRV is in log units). Spreads: sample values.
 export const FIXTURE_BASELINE: Partial<Record<MetricId, Baseline>> = {

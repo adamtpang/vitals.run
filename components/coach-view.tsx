@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Stethoscope } from "lucide-react";
 import { TabBar } from "@/components/tab-bar";
 import { Chip } from "@/components/chip";
+import { DataChip } from "@/components/data-chip";
 import { CoachPanel } from "@/components/coach-panel";
 import type { Profile } from "@/lib/profile";
 
@@ -15,7 +16,7 @@ export function CoachView({ profile, base, demo }: { profile: Profile; base: str
           Back to your levers
         </Link>
         {demo && <Chip tone="amber">Demo profile</Chip>}
-        {profile.source === "fixture" && <Chip>Sample data</Chip>}
+        <DataChip profile={profile} />
       </header>
       <h1 className="display mt-8 text-4xl xl:text-6xl">Coach</h1>
       <p className="mt-2 text-muted">A plan from your levers, and plain answers about them. Wellness only.</p>

@@ -1,6 +1,6 @@
 import { shortWeekday } from "@/lib/format";
 
-export type ChartPoint = { date: string; value: number | undefined; illustrative?: boolean };
+export type ChartPoint = { date: string; value: number | undefined; pending?: boolean };
 
 const W = 360;
 const PAD_X = 26;
@@ -21,7 +21,7 @@ type Props = {
   main?: boolean;
 };
 
-// One line over the same days. Illustrative days are drawn dashed with hollow dots.
+// One line over the same days. A day with no sync yet gets a faint ring and no value.
 export function TrendChart({ title, points, crash, experiment, height = 200, min, max, baseline, main }: Props) {
   const values = points.map((p) => p.value).filter((v): v is number => v !== undefined);
   const lo = min ?? Math.min(...values, baseline ?? Infinity);
@@ -44,6 +44,8 @@ export function TrendChart({ title, points, crash, experiment, height = 200, min
 
   const drawn = points.map((p, i) => ({ ...p, i })).filter((p) => p.value !== undefined);
   const segments = drawn.slice(1).map((p, k) => ({ a: drawn[k], b: p }));
+  const ghosts = points.map((p, i) => ({ ...p, i })).filter((p) => p.pending && p.value === undefined);
+  const ghostY = baseline !== undefined ? yAt(baseline) : (top + bottom) / 2;
 
   return (
     <figure>
@@ -78,7 +80,6 @@ export function TrendChart({ title, points, crash, experiment, height = 200, min
             y2={yAt(b.value as number)}
             strokeWidth={main ? 3 : 2}
             strokeLinecap="round"
-            strokeDasharray={b.illustrative ? "5 6" : undefined}
             className="stroke-ink"
           />
         ))}
@@ -89,12 +90,15 @@ export function TrendChart({ title, points, crash, experiment, height = 200, min
               cy={yAt(p.value as number)}
               r={main ? 5 : 4}
               strokeWidth="2"
-              className={p.illustrative ? "fill-bg stroke-ink" : "fill-ink stroke-ink"}
+              className="fill-ink stroke-ink"
             />
             <text x={xAt(p.i, n)} y={yAt(p.value as number) - 10} textAnchor="middle" className="num fill-ink text-[13px]">
               {p.value}
             </text>
           </g>
+        ))}
+        {ghosts.map((p) => (
+          <circle key={p.date} data-ghost cx={xAt(p.i, n)} cy={ghostY} r={main ? 6 : 5} fill="none" strokeWidth="1.5" strokeDasharray="2 4" className="stroke-muted" opacity="0.8" />
         ))}
         {points.map((p, i) => (
           <text key={p.date} x={xAt(i, n)} y={height - 8} textAnchor="middle" className="fill-muted text-[13px]">

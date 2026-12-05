@@ -5,7 +5,9 @@ import { PrintButton } from "@/components/print-button";
 import { TabBar } from "@/components/tab-bar";
 import { citation, shortRef } from "@/lib/citations";
 import { EFFECT_NOTE, EFFECT_NOT_READY } from "@/lib/effect-size";
-import { effectIsIllustrative, effectRows } from "@/lib/experiment-effects";
+import { DataChip } from "@/components/data-chip";
+import { effectRows } from "@/lib/experiment-effects";
+import { waitingLine } from "@/lib/format";
 import { FIXTURE_BASELINE_DISPLAY } from "@/lib/fixtures";
 import { dayLabel, shortWeekday } from "@/lib/format";
 import type { Profile } from "@/lib/profile";
@@ -26,10 +28,10 @@ export function DoctorView({ profile, base, demo }: { profile: Profile; base: st
   const { score, date } = profile.morning;
   const top = score.levers[0];
   const source = citation(METRICS[top.metric].citationId);
-  const nights = profile.days.filter((d) => !d.illustrative && (d.rhr !== undefined || d.hrv !== undefined));
+  const nights = profile.days.filter((d) => d.rhr !== undefined || d.hrv !== undefined);
   const scoredDays = profile.days.filter((d) => d.score);
   const effects = effectRows(scoredDays);
-  const illustrative = effectIsIllustrative(scoredDays);
+  const waiting = waitingLine(profile.pendingDays);
 
   return (
     <>
@@ -39,7 +41,7 @@ export function DoctorView({ profile, base, demo }: { profile: Profile; base: st
             Back to the coach
           </Link>
           {demo && <Chip tone="amber">Demo profile</Chip>}
-          {profile.source === "fixture" && <Chip>Sample data</Chip>}
+          <DataChip profile={profile} />
         </header>
 
         <p className="mt-8 flex items-center gap-2 text-sm font-semibold tracking-wide text-teal uppercase">
@@ -73,10 +75,12 @@ export function DoctorView({ profile, base, demo }: { profile: Profile; base: st
             <div className="rounded-2xl border border-line bg-raised p-4">
               <dt className="flex flex-wrap items-center gap-2 text-sm text-muted">
                 48-hour experiment
-                {effects.length > 0 && illustrative && <Chip tone="amber">Illustrative days</Chip>}
               </dt>
               {effects.length === 0 ? (
-                <dd className="mt-2 text-sm text-muted">{EFFECT_NOT_READY}</dd>
+                <dd className="mt-2 text-sm text-muted">
+                  {waiting ? `${waiting}. ` : ""}
+                  {EFFECT_NOT_READY}
+                </dd>
               ) : (
                 <>
                   {effects.map((row) => (

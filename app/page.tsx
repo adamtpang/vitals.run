@@ -5,12 +5,12 @@ import { AfterHero, CountUp, InstallButton } from "@/components/landing-client";
 import { StrainRing } from "@/components/strain-ring";
 import { ALERT_COPY } from "@/lib/alerts";
 import { CITATIONS, citation, shortRef } from "@/lib/citations";
-import { FIXTURE_BASELINE_DISPLAY, ILLUSTRATIVE_CAPTION } from "@/lib/fixtures";
-import { dayLabel, weekday } from "@/lib/format";
+import { FIXTURE_BASELINE_DISPLAY, REAL_BEAT_INTERVALS, REAL_DATA_CHIP } from "@/lib/fixtures";
+import { dayLabel, waitingLine, weekday } from "@/lib/format";
 import { CRASH_DAYS, EXPERIMENT_DAYS, getFixtureProfile, type ScoredDay } from "@/lib/profile";
 import { actionForLever } from "@/lib/protocol";
 import { roomView } from "@/lib/room";
-import { METRIC_IDS, METRICS } from "@/lib/score";
+import { METRICS } from "@/lib/score";
 import { loopingPulse, tracePath } from "@/lib/waveform";
 
 const WRAP = "mx-auto w-full max-w-[75rem] px-5 sm:px-8";
@@ -86,8 +86,10 @@ export default function Landing() {
   const topSource = citation(METRICS[top.metric].citationId);
   const view = roomView(profile.room.bands, { heartStrain: score.heartStrain, topLever: top.metric });
   const days = profile.days.filter((d) => d.score);
+  const charted = profile.days.filter((d) => d.score || d.pending);
   const series = (pick: (d: ScoredDay) => number | undefined): ChartPoint[] =>
-    days.map((d) => ({ date: d.date, value: pick(d), illustrative: d.illustrative }));
+    charted.map((d) => ({ date: d.date, value: pick(d), pending: d.pending }));
+  const waiting = waitingLine(profile.pendingDays);
   const shared = { crash: CRASH_DAYS, experiment: EXPERIMENT_DAYS };
   const hrv = days.map((d) => d.hrv).filter((v): v is number => v !== undefined);
   const sentence = (
@@ -97,9 +99,9 @@ export default function Landing() {
     </>
   );
   const proof = [
-    { value: view.total, label: "sample bands in this room" },
+    { value: hrv.length, label: "real nights from one band" },
+    { value: REAL_BEAT_INTERVALS, label: "heartbeats timed by that band" },
     { value: CITATIONS.length, label: "published studies cited" },
-    { value: METRIC_IDS.length, label: "signals weighed from one band" },
     { value: 1, label: "change that matters tonight" },
   ];
   const steps = [
@@ -175,7 +177,7 @@ export default function Landing() {
                 </a>
               </div>
               <p className="mt-5 text-sm text-muted">
-                Opens a sample profile. No sign-up.{" "}
+                Opens one real week from one band. No sign-up.{" "}
                 <Link href="/link" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink">
                   I have a participant link
                 </Link>
@@ -184,10 +186,8 @@ export default function Landing() {
 
             <figure data-phone-mock className="phone-frame mx-auto w-[17.5rem] rounded-[2.4rem] bg-bg p-4 pb-5 xl:w-[19.5rem] xl:p-5">
               <div className="flex items-center justify-between text-xs text-muted">
-                <span>
-                  {weekday(date)}, {dayLabel(date)}
-                </span>
-                <span className="rounded-full border border-line px-2 py-0.5">Sample data</span>
+                <span>{profile.morning.title}</span>
+                <span className="rounded-full border border-teal/40 px-2 py-0.5 text-teal">{REAL_DATA_CHIP}</span>
               </div>
               <StrainRing strain={score.heartStrain} className="mx-auto mt-3 w-40 xl:w-44" />
               <p className="mt-2 text-center text-sm leading-snug font-semibold">{sentence}</p>
@@ -210,7 +210,7 @@ export default function Landing() {
                   </li>
                 ))}
               </ul>
-              <figcaption className="sr-only">The Vitals score screen, shown on sample data.</figcaption>
+              <figcaption className="sr-only">The Vitals score screen, showing one real week from one band.</figcaption>
             </figure>
           </div>
         </section>
@@ -220,7 +220,7 @@ export default function Landing() {
             {proof.map((item) => (
               <div key={item.label} className="flex flex-col-reverse gap-1">
                 <dt className="text-sm text-muted">{item.label}</dt>
-                <dd className="display text-5xl font-semibold lg:text-6xl">
+                <dd className="display text-4xl font-semibold sm:text-5xl lg:text-6xl">
                   <CountUp value={item.value} />
                 </dd>
               </div>
@@ -243,7 +243,7 @@ export default function Landing() {
               ))}
             </ol>
             <Link href="/demo" data-cta className={`${GHOST} mt-8`}>
-              Try the sample profile
+              Open the real week
               <ArrowRight className="size-4" />
             </Link>
           </div>
@@ -273,7 +273,7 @@ export default function Landing() {
                 </ul>
               </div>
               <p className="text-xs text-muted lg:col-span-3">
-                Sample profile. Dashed lines and hollow dots: {ILLUSTRATIVE_CAPTION} Dotted line: the baseline.
+                Real nights from one band. {waiting && <>Faint rings: no sync yet. {waiting}. </>}Dotted line: the baseline.
               </p>
             </div>
             <Link href="/demo/experiment" data-cta className={`${PRIMARY} mt-8`}>
@@ -392,7 +392,7 @@ export default function Landing() {
             <h2 className={H2}>One band, three ways in.</h2>
             <ul className="mt-10 grid gap-5 md:grid-cols-3">
               {[
-                { Icon: Plug, title: "API", line: "Daily summaries, read-only. Vitals never writes to the platform. This demo runs on sample data." },
+                { Icon: Plug, title: "API", line: "Daily summaries, read-only. Vitals never writes to the platform. This demo shows one band's real daily summaries, saved in the app." },
                 { Icon: Activity, title: "Raw PPG waveform", line: "The light signal behind every number, shown for signal quality and nothing more." },
                 { Icon: SlidersHorizontal, title: "Signal Studio", line: "The same strain rule, written as a platform rule and shown read-only." },
               ].map(({ Icon, title, line }) => (
@@ -415,7 +415,7 @@ export default function Landing() {
         <section data-section="final-cta" className="final-glow border-t border-line">
           <div className={`${WRAP} flex flex-col items-center py-20 text-center md:py-28`}>
             <h2 className="display max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">Find your one change tonight.</h2>
-            <p className="mt-5 max-w-xl text-lg text-muted">A sample profile opens in one tap. Your own score needs a participant link.</p>
+            <p className="mt-5 max-w-xl text-lg text-muted">One real week opens in one tap. Your own score needs a participant link.</p>
             <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
               <Link href="/demo" data-cta className={`${PRIMARY} min-h-14 px-8 text-lg`}>
                 Find my one change
