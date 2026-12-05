@@ -207,24 +207,24 @@ body:has([data-tabbar]) {
 }
 
 .hero-wave-track {
-  transform-box: fill-box;
   animation: hero-wave 14s linear infinite;
   will-change: transform;
 }
 
+/* Opacity only, so the logo pulse runs on the compositor and never repaints. */
 @keyframes pulse-mark {
-  0% {
-    stroke-dashoffset: 60;
-  }
-  60%,
+  0%,
   100% {
-    stroke-dashoffset: 0;
+    opacity: 0.45;
+  }
+  40% {
+    opacity: 1;
   }
 }
 
 .pulse-mark {
-  stroke-dasharray: 60;
   animation: pulse-mark 2.4s ease-in-out infinite;
+  will-change: opacity;
 }
 
 @keyframes rise {
@@ -261,10 +261,6 @@ body:has([data-tabbar]) {
   .hero-wave-track,
   .pulse-mark {
     animation: none;
-  }
-
-  .pulse-mark {
-    stroke-dasharray: none;
   }
 }
 

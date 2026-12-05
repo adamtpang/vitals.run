@@ -26,29 +26,27 @@ const TILE_H = 150;
 
 function PulseMark() {
   return (
-    <svg viewBox="0 0 28 28" className="size-7" aria-hidden="true">
-      <rect width="28" height="28" rx="8" className="fill-rose-soft" />
-      <path d="M4 15h5l2.5-7 4 12 2.5-5H24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="pulse-mark stroke-rose" />
-    </svg>
+    <span className="grid size-7 place-items-center rounded-lg bg-rose-soft" aria-hidden="true">
+      <svg viewBox="0 0 28 28" className="pulse-mark size-7">
+        <path d="M4 15h5l2.5-7 4 12 2.5-5H24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="stroke-rose" />
+      </svg>
+    </span>
   );
 }
 
-/** The synthetic pulse, tiled twice and slid one tile to the left on a loop. No script. */
+/** The synthetic pulse, drawn twice side by side. The wrapper slides one tile to the left on a loop, on the compositor. No script. */
 function HeroWave() {
   const d = tracePath(loopingPulse(), TILE_W, TILE_H);
   return (
-    <svg
-      data-hero-wave
-      aria-hidden="true"
-      viewBox={`0 0 ${TILE_W} ${TILE_H}`}
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-x-0 bottom-[12%] h-36 w-full overflow-visible opacity-30 [contain:paint] md:h-48"
-    >
-      <g className="hero-wave-track">
-        <path d={d} fill="none" strokeWidth="2" vectorEffect="non-scaling-stroke" className="stroke-teal" />
-        <path d={d} transform={`translate(${TILE_W} 0)`} fill="none" strokeWidth="2" vectorEffect="non-scaling-stroke" className="stroke-teal" />
-      </g>
-    </svg>
+    <div data-hero-wave aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[12%] h-36 opacity-30 [contain:paint] md:h-48">
+      <div className="hero-wave-track flex h-full w-[200%]">
+        {[0, 1].map((tile) => (
+          <svg key={tile} viewBox={`0 0 ${TILE_W} ${TILE_H}`} preserveAspectRatio="none" className="h-full w-1/2">
+            <path d={d} fill="none" strokeWidth="2" vectorEffect="non-scaling-stroke" className="stroke-teal" />
+          </svg>
+        ))}
+      </div>
+    </div>
   );
 }
 
