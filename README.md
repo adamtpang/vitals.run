@@ -16,7 +16,33 @@ docs/context/             event, platform, evidence, and pitch notes
 sensorbio/                Python read client and synthetic fixtures
 tests/                    client tests
 pyproject.toml            Python package metadata
-.env.example              empty SENSORBIO_API_KEY placeholder
+.env.example              env var names, all empty
+app/                      Next.js routes: /, /link, /demo, /p/[token], /room, /api/checkin
+components/               screens and charts
+lib/                      scoring engine, citations, protocol, fixtures, tests
+public/                   service worker and icons
 ```
 
-The app is not in this tree yet. Build it from `docs/product-spec.md`. Env vars, the live-data switch, Vercel, and token links are specified there.
+## Run it
+
+```
+npm install
+npm test          # scoring engine, 32 tests
+npm run dev       # http://localhost:3000
+```
+
+No env vars are needed for the demo. `/demo` runs on fixture data and every such screen is labeled "Sample data".
+
+## What works today
+
+- Landing page, `/demo` score home, the 48-hour experiment with check-ins and charts, and the room board.
+- The Heart Score engine in `lib/score.ts`, with every effect size in `lib/citations.ts`.
+- Participant links at `/p/<token>`. Tokens live in `data/tokens.json` (git-ignored) or the `VITALS_TOKENS_JSON` env var.
+- Check-ins save to Vercel KV when `KV_REST_API_URL` and `KV_REST_API_TOKEN` are set. Without them they stay on the phone, and the screen says so.
+
+## Not built yet
+
+- Live band data (`VITALS_DATA_SOURCE=live`). Every profile is the sample profile until then.
+- Web Push alerts, the waveform view, and the coach.
+
+Template: official `create-next-app` (Next.js 16, App Router, TypeScript, Tailwind v4), https://github.com/vercel/next.js/tree/canary/packages/create-next-app

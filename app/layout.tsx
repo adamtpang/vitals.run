@@ -1,0 +1,42 @@
+import type { Metadata, Viewport } from "next";
+import { Geist } from "next/font/google";
+import "./globals.css";
+import { Disclaimer } from "@/components/disclaimer";
+import { SwRegister } from "@/components/sw-register";
+
+const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://vitals.run"),
+  title: "Vitals: see your heart score",
+  description:
+    "Your band already measures the signals large studies tie to heart health. Vitals ranks the few changes that matter for you. A wellness strain index, not a medical device.",
+  applicationName: "Vitals",
+  appleWebApp: { capable: true, title: "Vitals", statusBarStyle: "black-translucent" },
+  openGraph: {
+    title: "Vitals",
+    description: "Heart disease is silent until it isn't. See your heart score.",
+    url: "/",
+    siteName: "Vitals",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0b0f14",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${geist.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col font-sans">
+        <div className="flex-1">{children}</div>
+        <Disclaimer />
+        <SwRegister />
+      </body>
+    </html>
+  );
+}

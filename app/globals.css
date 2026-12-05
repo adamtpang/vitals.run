@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Dark and calm, one accent. Low strain leans teal. Spec section 15. */
+@theme inline {
+  --color-bg: #0b0f14;
+  --color-card: #141a22;
+  --color-raised: #1b232e;
+  --color-line: #263140;
+  --color-ink: #e8eef6;
+  --color-muted: #93a1b3;
+  --color-rose: #f2617f;
+  --color-rose-soft: #f2617f26;
+  --color-teal: #3ecfb4;
+  --color-teal-soft: #3ecfb41f;
+  --color-amber: #e9b872;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-bg);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: var(--ring-length);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.ring-arc {
+  animation: ring-draw 900ms ease-out both;
+}
+
+.fade-up {
+  animation: fade-up 400ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-arc,
+  .fade-up {
+    animation: none;
+  }
+}
