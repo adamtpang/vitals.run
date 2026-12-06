@@ -449,6 +449,11 @@ body:has([data-tabbar]) {
 .sheet[open] {
   transform: translateY(0);
 }
+/* The coach sheet is paper, not carbon. */
+.sheet.sheet-paper {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
 @starting-style {
   .sheet[open] {
     transform: translateY(100%);

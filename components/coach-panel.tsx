@@ -5,19 +5,20 @@ import { ArrowUp, HeartPulse, Stethoscope } from "lucide-react";
 import { Chip } from "@/components/chip";
 import { citation, shortRef } from "@/lib/citations";
 import { localCoachReply, type CoachReply } from "@/lib/coach";
+import type { CoachContext } from "@/lib/forecast";
 import { HEART_BASICS_SHORT } from "@/lib/heart-basics";
 import type { Action } from "@/lib/protocol";
 import type { MetricId } from "@/lib/score";
 
-const PROMPTS = ["Why is this my top lever?", "What should I do tonight?", "Which studies is this based on?", "Is this serious?"];
+const PROMPTS = ["Why did I get this number?", "What if I fix my top lever?", "What should I do tonight?", "Which studies is this based on?", "Is this serious?"];
 
-const SCRIPTED_NOTE = "Scripted answers, written from your levers and the cited studies. No AI model runs in this build.";
+const SCRIPTED_NOTE = "Scripted answers, worked out from your own numbers and the cited studies. No AI model runs in this build.";
 
 type Turn = { id: number; question: string; reply: CoachReply };
 
 // The deterministic coach as a chat. Every answer comes from lib/coach.ts on the device, with no model call.
 // Medical questions get the clinician handoff.
-export function CoachPanel({ levers, protocol }: { levers: MetricId[]; protocol: Action[] }) {
+export function CoachPanel({ levers, protocol, context, chatOnly = false }: { levers: MetricId[]; protocol: Action[]; context?: CoachContext; chatOnly?: boolean }) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const end = useRef<HTMLDivElement>(null);
@@ -29,7 +30,7 @@ export function CoachPanel({ levers, protocol }: { levers: MetricId[]; protocol:
   function ask(question: string) {
     const text = question.trim().slice(0, 240);
     if (!text) return;
-    setTurns((all) => [...all, { id: all.length, question: text, reply: localCoachReply(text, levers) }]);
+    setTurns((all) => [...all, { id: all.length, question: text, reply: localCoachReply(text, levers, context) }]);
     setDraft("");
   }
 
@@ -41,8 +42,8 @@ export function CoachPanel({ levers, protocol }: { levers: MetricId[]; protocol:
   const used = new Set(turns.map((t) => t.question));
 
   return (
-    <div className="mt-8 flex flex-col gap-6 xl:grid xl:grid-cols-[1fr_1.15fr] xl:items-start xl:gap-10">
-      <section className="surface rounded-3xl p-5 xl:sticky xl:top-8 xl:p-8">
+    <div className={chatOnly ? "mt-5 flex flex-col gap-5" : "mt-8 flex flex-col gap-6 xl:grid xl:grid-cols-[1fr_1.15fr] xl:items-start xl:gap-10"}>
+      <section className={chatOnly ? "border-t border-line pt-5" : "surface rounded-3xl p-5 xl:sticky xl:top-8 xl:p-8"}>
         <h2 className="text-sm font-medium text-muted">Your 48-hour protocol</h2>
         <ol className="mt-4 flex flex-col gap-3 text-lg font-medium xl:text-xl">
           {protocol.map((action, i) => (
@@ -55,11 +56,11 @@ export function CoachPanel({ levers, protocol }: { levers: MetricId[]; protocol:
         <p className="mt-6 text-sm leading-relaxed text-muted">{HEART_BASICS_SHORT}</p>
       </section>
 
-      <section className="surface order-first flex flex-col rounded-3xl xl:order-none" aria-label="Coach chat">
-        <div className="flex flex-col gap-4 p-5 xl:p-6" role="log" aria-live="polite">
+      <section className={chatOnly ? "order-first flex flex-col" : "surface order-first flex flex-col rounded-3xl xl:order-none"} aria-label="Coach chat">
+        <div className={chatOnly ? "flex flex-col gap-4 pb-5" : "flex flex-col gap-4 p-5 xl:p-6"} role="log" aria-live="polite">
           <Bubble>
             <p className="leading-relaxed">
-              I can explain your levers, tonight&apos;s plan and the studies behind them. Pick a question, or type your own.
+              I can explain your number, what would move it, tonight&apos;s plan and the studies behind them. Pick a question, or type your own.
             </p>
           </Bubble>
 
@@ -88,7 +89,7 @@ export function CoachPanel({ levers, protocol }: { levers: MetricId[]; protocol:
           <div ref={end} />
         </div>
 
-        <div className="border-t border-line p-4 xl:p-5">
+        <div className={chatOnly ? "border-t border-line pt-4" : "border-t border-line p-4 xl:p-5"}>
           <div className="flex flex-wrap gap-2">
             {PROMPTS.map((prompt) => (
               <button
@@ -105,7 +106,7 @@ export function CoachPanel({ levers, protocol }: { levers: MetricId[]; protocol:
           </div>
           <form onSubmit={submit} className="mt-3 flex items-center gap-2">
             <label htmlFor="coach-question" className="sr-only">
-              Ask about your levers
+              Ask about your number
             </label>
             <input
               id="coach-question"
@@ -113,7 +114,7 @@ export function CoachPanel({ levers, protocol }: { levers: MetricId[]; protocol:
               onChange={(event) => setDraft(event.target.value)}
               maxLength={240}
               autoComplete="off"
-              placeholder="Ask about your levers"
+              placeholder="Ask about your number"
               className="min-h-12 min-w-0 flex-1 rounded-full border border-line bg-bg px-4 text-base placeholder:text-muted"
             />
             <button

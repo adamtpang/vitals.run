@@ -2,12 +2,15 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AlertsButton } from "@/components/alerts-button";
 import { Chip } from "@/components/chip";
+import { CoachDrawer } from "@/components/coach-drawer";
+import { CoachPanel } from "@/components/coach-panel";
 import { DataChip } from "@/components/data-chip";
 import { HowDrawer } from "@/components/how-drawer";
 import { HowMade } from "@/components/how-made";
 import { StrainRing, strainTone } from "@/components/strain-ring";
 import { TabBar } from "@/components/tab-bar";
 import { citation, shortRef } from "@/lib/citations";
+import { coachContext, strainIfNormal } from "@/lib/forecast";
 import { LEVER_WHY, NEAR_BASELINE_WHY } from "@/lib/lever-copy";
 import type { Profile } from "@/lib/profile";
 import { actionForLever } from "@/lib/protocol";
@@ -29,7 +32,7 @@ function CitationChip({ lever }: { lever: Lever }) {
 }
 
 /** Lever one: the one thing, why it matters, and the one action. */
-function FirstLever({ lever, base }: { lever: Lever; base: string }) {
+function FirstLever({ lever, base, from, to }: { lever: Lever; base: string; from: number; to: number }) {
   return (
     <li className="featured rounded-3xl p-5 sm:p-7" data-lever="first">
       <p className="text-xs font-semibold tracking-[0.08em] text-rose uppercase">Change this first</p>
@@ -39,6 +42,13 @@ function FirstLever({ lever, base }: { lever: Lever; base: string }) {
         <p className="mt-4 rounded-2xl border border-line bg-bg/55 p-4">
           <span className="block text-xs font-medium text-muted">Try tonight</span>
           <span className="mt-0.5 block text-lg font-semibold">{actionForLever(lever.metric).line}</span>
+        </p>
+      )}
+      {!lever.nearBaseline && to < from && (
+        <p className="mt-3 text-sm leading-relaxed" data-forecast="first">
+          If it returns to your normal, Heart Strain goes from <span className="num font-semibold">{from}</span> to{" "}
+          <span className="num font-semibold text-teal">{to}</span>.{" "}
+          <span className="text-muted">Arithmetic on this night, not a promise.</span>
         </p>
       )}
       <Link
@@ -55,13 +65,18 @@ function FirstLever({ lever, base }: { lever: Lever; base: string }) {
   );
 }
 
-function NextLever({ lever, rank }: { lever: Lever; rank: number }) {
+function NextLever({ lever, rank, from, to }: { lever: Lever; rank: number; from: number; to: number }) {
   return (
     <li className="surface flex flex-wrap items-center gap-x-3 rounded-2xl px-4 py-1.5" data-lever="next">
       <span className="num text-xs font-semibold text-muted">{rank}</span>
       <h3 className="mr-auto font-semibold">
         {METRICS[lever.metric].label}
         {lever.nearBaseline && <span className="ml-2 text-sm font-normal text-muted">near your normal</span>}
+        {!lever.nearBaseline && to < from && (
+          <span className="num ml-2 text-sm font-normal text-muted" data-forecast="next">
+            {from} to {to} at your normal
+          </span>
+        )}
       </h3>
       <CitationChip lever={lever} />
     </li>
@@ -75,6 +90,8 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
   const streak = streakStates(profile.days.map((d) => d.score))[index];
   const tone = TONE_TEXT[strainTone(score.heartStrain)];
   const others = room.view.total - 1;
+  const from = score.heartStrain;
+  const adverse = score.levers.filter((l) => !l.nearBaseline).map((l) => l.metric);
 
   return (
     <>
@@ -121,7 +138,11 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
             </h2>
             <ol className="flex flex-col gap-3">
               {score.levers.map((lever, i) =>
-                i === 0 ? <FirstLever key={lever.metric} lever={lever} base={base} /> : <NextLever key={lever.metric} lever={lever} rank={i + 1} />,
+                i === 0 ? (
+                  <FirstLever key={lever.metric} lever={lever} base={base} from={from} to={strainIfNormal(score, [lever.metric])} />
+                ) : (
+                  <NextLever key={lever.metric} lever={lever} rank={i + 1} from={from} to={strainIfNormal(score, [lever.metric])} />
+                ),
               )}
             </ol>
 
@@ -139,6 +160,9 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
                 Short baseline: this flag follows the three-day move in these numbers, not a 14-night median.
               </p>
             )}
+            <CoachDrawer>
+              <CoachPanel levers={adverse} protocol={profile.protocol} context={coachContext(profile)} chatOnly />
+            </CoachDrawer>
             <AlertsButton token={demo ? DEMO_TOKEN : base.slice("/p/".length)} />
           </section>
         </div>

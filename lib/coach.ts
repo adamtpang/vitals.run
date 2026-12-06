@@ -2,6 +2,7 @@
 // It explains levers from lib/citations.ts and hands every medical question to a clinician.
 
 import { citation, shortRef } from "./citations";
+import type { CoachContext } from "./forecast";
 import { LEVER_WHY } from "./lever-copy";
 import { protocolFor, type Action } from "./protocol";
 import { METRICS, type MetricId } from "./score";
@@ -24,7 +25,29 @@ export function isMedicalQuestion(prompt: string): boolean {
   return MEDICAL.test(prompt);
 }
 
-export function localCoachReply(prompt: string, topLevers: MetricId[]): CoachReply {
+const WHAT_IF = /what if|if i |predict|forecast|get (me|it|my)|how (low|much|far)|improve|lower (my|the|it)|bring (it|my)|drop|move (my|the|it)/;
+const WHY_NUMBER = /why (did|do|is|am|was).*(number|score|strain|\d)|how (is|was|did).*(made|calculated|worked out|scored|work)|rubric|weight|formula|break ?down|explain (my|the|this) (number|score)/;
+
+/** "Heart Strain 72 is a weighted sum..." in plain words, from the signals that went into it. */
+function whyNumber(context: CoachContext): string {
+  const moved = context.signals.filter((s) => s.z > 0);
+  const parts = moved.slice(0, 3).map((s) => {
+    const reading = s.value && s.normal ? ` was ${s.value} against your normal of ${s.normal}` : " sat on the wrong side of your normal";
+    return `${s.label}${reading}, ${s.z.toFixed(1)} times your usual night-to-night swing, and it counts ${s.weightPct}%.`;
+  });
+  const lead = `Heart Strain ${context.strain} is a weighted sum of how far each signal sat from your own normal.`;
+  if (parts.length === 0) return `${lead} Nothing sat on the wrong side of your normal that night.`;
+  return `${lead} ${parts.join(" ")} Each weight comes from a published study. 0 means every signal sat at your normal. The scale is ours, not a published risk score.`;
+}
+
+/** The what-if, read off the same arithmetic as the number. */
+function whatIf(context: CoachContext): string {
+  if (context.forecast.length === 0) return `Heart Strain is ${context.strain} and nothing sat on the wrong side of your normal, so there is no single signal to move.`;
+  const lines = context.forecast.slice(0, 3).map((f) => `If ${f.label.toLowerCase().replace("hrv", "HRV")} returns to your normal, Heart Strain goes from ${context.strain} to ${f.to}.`);
+  return `${lines.join(" ")} This is arithmetic on your own night, not a promise. Vitals does not know how fast your body responds, which is what the 48-hour experiment is for.`;
+}
+
+export function localCoachReply(prompt: string, topLevers: MetricId[], context?: CoachContext): CoachReply {
   const protocol = protocolFor(topLevers);
   if (isMedicalQuestion(prompt)) return { text: CLINICIAN_TEXT, protocol, citationIds: [], clinician: true };
 
@@ -33,7 +56,11 @@ export function localCoachReply(prompt: string, topLevers: MetricId[]): CoachRep
   const first = topLevers[0];
   let text: string;
 
-  if (topLevers.length === 0) {
+  if (context && WHY_NUMBER.test(q)) {
+    text = whyNumber(context);
+  } else if (context && WHAT_IF.test(q)) {
+    text = `${whatIf(context)} The four items below are the plan.`;
+  } else if (topLevers.length === 0) {
     text = "Nothing moved away from your recent normal. Keep the four basics below for the next 48 hours and check the trend again.";
   } else if (/stud|cit|source|paper|evidence|research|proof|doi|where.*from/.test(q)) {
     text = `These are the studies behind your levers. ${topLevers.map(leverSentence).join(" ")} They describe large groups of people, not you personally.`;

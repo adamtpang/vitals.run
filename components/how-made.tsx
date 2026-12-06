@@ -1,15 +1,8 @@
 import { citation, shortRef } from "@/lib/citations";
 import { clockLabel, dayLabel } from "@/lib/format";
 import type { Profile } from "@/lib/profile";
+import { SIGNAL_UNIT as UNIT, showSignal as show } from "@/lib/forecast";
 import { METRICS, type MetricId } from "@/lib/score";
-
-const UNIT: Partial<Record<MetricId, string>> = { rhr: "bpm", hrv: "ms", resp: "breaths a min", steps: "steps" };
-
-function show(metric: MetricId, value: number): string {
-  if (metric === "steps") return Math.round(value).toLocaleString("en-US");
-  if (metric === "resp") return value.toFixed(1);
-  return String(Math.round(value));
-}
 
 /**
  * What is inside the sheet behind the number: every signal that went into it, this band's own normal,
