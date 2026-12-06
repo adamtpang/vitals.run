@@ -22,7 +22,7 @@ type Props = {
   max?: number;
   baseline?: number;
   main?: boolean;
-  /** The values are Recovery (100 minus strain), so each dot takes its band's colour. */
+  /** The values are Heart Recovery (100 minus strain), so each dot takes its band's colour. */
   status?: boolean;
 };
 

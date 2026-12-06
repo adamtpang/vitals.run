@@ -132,7 +132,7 @@ async function viewportChecks(browser: Browser, label: string, width: number, he
     checks.push(bandCheck(`${label}-no-empty-band`, layout));
     checks.push({
       name: `${label}-hero-mockup`,
-      ok: layout.mockup && /Recovery/.test(layout.mockupText),
+      ok: layout.mockup && /Heart Recovery/.test(layout.mockupText),
       note: layout.mockup ? "mockup does not show the score screen" : "no visible phone mockup in the hero",
     });
     // A freshly launched browser can take about a second to show its first frame, and a CSS animation

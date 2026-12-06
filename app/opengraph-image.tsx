@@ -3,7 +3,7 @@ import { getFixtureProfile } from "@/lib/profile";
 import { SCORE_NAME, shownScore, shownWord, strainWord } from "@/lib/strain-bands";
 
 // The picture a pasted vitals.run link shows. The number is the saved real night the demo opens on, never typed in.
-export const alt = "Vitals: heart disease takes years, start tonight. A Recovery gauge from one real night on a Sensor Bio band.";
+export const alt = "Vitals: heart disease takes years, start tonight. A Heart Recovery gauge from one real night on a Sensor Bio band.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

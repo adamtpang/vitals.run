@@ -35,7 +35,7 @@ describe("coach with context", () => {
   it("explains the number from the signals", () => {
     const reply = localCoachReply("Why did I get this number?", levers, context);
     expect(reply.clinician).toBe(false);
-    expect(reply.text).toContain(`Recovery ${100 - score.heartStrain}`);
+    expect(reply.text).toContain(`Heart Recovery ${100 - score.heartStrain}`);
     expect(reply.text).toContain(context.signals[0].label);
   });
 

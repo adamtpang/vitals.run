@@ -28,22 +28,22 @@ export function isMedicalQuestion(prompt: string): boolean {
 const WHAT_IF = /what if|if i |predict|forecast|get (me|it|my)|how (low|high|much|far)|improve|raise (my|the|it)|lower (my|the|it)|bring (it|my)|drop|move (my|the|it)/;
 const WHY_NUMBER = /why (did|do|is|am|was).*(number|score|strain|\d)|how (is|was|did).*(made|calculated|worked out|scored|work)|rubric|weight|formula|break ?down|explain (my|the|this) (number|score)/;
 
-/** "Recovery 28 is 100 minus a weighted sum..." in plain words, from the signals that went into it. */
+/** "Heart Recovery 28 is 100 minus a weighted sum..." in plain words, from the signals that went into it. */
 function whyNumber(context: CoachContext): string {
   const moved = context.signals.filter((s) => s.z > 0);
   const parts = moved.slice(0, 3).map((s) => {
     const reading = s.value && s.normal ? ` was ${s.value} against your normal of ${s.normal}` : " sat on the wrong side of your normal";
     return `${s.label}${reading}, ${s.z.toFixed(1)} times your usual night-to-night swing, and it counts ${s.weightPct}%.`;
   });
-  const lead = `Recovery ${100 - context.strain} is 100 minus a weighted sum of how far each signal sat from your own normal.`;
+  const lead = `Heart Recovery ${100 - context.strain} is 100 minus a weighted sum of how far each signal sat from your own normal.`;
   if (parts.length === 0) return `${lead} Nothing sat on the wrong side of your normal that night.`;
   return `${lead} ${parts.join(" ")} Each weight comes from a published study. 100 means every signal sat at your normal or better. The scale is ours, not a published risk score.`;
 }
 
 /** The what-if, read off the same arithmetic as the number. */
 function whatIf(context: CoachContext): string {
-  if (context.forecast.length === 0) return `Recovery is ${100 - context.strain} and nothing sat on the wrong side of your normal, so there is no single signal to move.`;
-  const lines = context.forecast.slice(0, 3).map((f) => `If ${f.label.toLowerCase().replace("hrv", "HRV")} returns to your normal, Recovery goes from ${100 - context.strain} to ${100 - f.to}.`);
+  if (context.forecast.length === 0) return `Heart Recovery is ${100 - context.strain} and nothing sat on the wrong side of your normal, so there is no single signal to move.`;
+  const lines = context.forecast.slice(0, 3).map((f) => `If ${f.label.toLowerCase().replace("hrv", "HRV")} returns to your normal, Heart Recovery goes from ${100 - context.strain} to ${100 - f.to}.`);
   return `${lines.join(" ")} This is arithmetic on your own night, not a promise. Vitals does not know how fast your body responds, which is what the game plan and your own nights are for.`;
 }
 

@@ -8,7 +8,7 @@ export type StrainWord = "Strained" | "Raised" | "Steady";
  * bands, so the word and the colour can never disagree. It describes the night, not a condition.
  */
 /** The name of the number on screen. Vitals' own, not the band maker's score of the same name. */
-export const SCORE_NAME = "Recovery";
+export const SCORE_NAME = "Heart Recovery";
 
 /** The number people see: 100 minus strain, so higher is better. */
 export function shownScore(heartStrain: number): number {

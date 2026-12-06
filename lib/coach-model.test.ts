@@ -10,7 +10,7 @@ const facts = coachFacts(coachContext(profile), levers, profile.protocol);
 
 describe("what the model coach is told", () => {
   it("carries the number, the what-if and the plan", () => {
-    expect(facts).toContain(`Recovery for this night: ${100 - profile.morning.score.heartStrain}`);
+    expect(facts).toContain(`Heart Recovery for this night: ${100 - profile.morning.score.heartStrain}`);
     expect(facts).toMatch(/becomes \d+/);
     expect(facts).toContain(profile.protocol[0].line);
   });
