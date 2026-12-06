@@ -5,7 +5,7 @@
    "teal" is the navy and means calm. The accent is their deep orange (#b84a1f), not the brighter #e5622f,
    so text on it and text in it pass contrast. Values measured from their site on Dec 5. Type: Manrope for
    headings, DM Sans for everything else, the two main faces they use. */
-@theme inline {
+@theme {
   --color-bg: #f7f3f0;
   --color-card: #ffffff9e;
   --color-raised: #ffffffd6;
@@ -24,6 +24,9 @@
   --color-carbon: #1c1b1a;
   --color-ivory: #f7f3f0;
   --color-ember: #ff7140;
+}
+
+@theme inline {
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
