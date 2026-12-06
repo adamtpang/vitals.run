@@ -788,3 +788,10 @@ body:has([data-tabbar]) {
     transition: none;
   }
 }
+
+/* Dark mode: on your own row the status chip sits on two tints, so its text is one step lighter to stay readable. */
+@media (prefers-color-scheme: dark) {
+  [data-own] .text-bad {
+    color: #ff8f86;
+  }
+}

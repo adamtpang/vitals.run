@@ -12,7 +12,7 @@ export type Effect = {
   label: EffectLabel;
 };
 
-export const EFFECT_NOTE = "One weekend, n=1.";
+export const EFFECT_NOTE = "One person, a few nights. Not proof.";
 export const EFFECT_NOT_READY = "The effect size is not ready. It needs two protocol days.";
 export const EFFECT_CUTS = "Small is under 0.5 baseline spreads, medium is 0.5 to under 0.8, large is 0.8 or more.";
 

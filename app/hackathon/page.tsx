@@ -45,7 +45,7 @@ const JUDGING = [
     name: "Health outcome",
     question: "Could it improve or save lives?",
     answer:
-      "Every signal links to the study behind it, and there is a page to take to a doctor. One weekend on one person is not proof, and the app says so.",
+      "Every signal links to the study behind it, and there is a page to take to a doctor. A few nights on one person is not proof, and the app says so.",
     where: "The Plan screen",
   },
 ];

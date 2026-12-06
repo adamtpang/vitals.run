@@ -4,7 +4,7 @@ import { effectSize } from "../../lib/effect-size";
 import { BASE } from "../server";
 import { check, percentRow, type Row } from "../types";
 
-const NOTE = "One weekend, n=1.";
+const NOTE = "One person, a few nights. Not proof.";
 const baseline = { center: 60, spread: 5 };
 const at = (d: number) => effectSize([60 + d * 5, 60 + d * 5], baseline);
 
