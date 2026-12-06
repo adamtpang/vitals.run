@@ -10,7 +10,9 @@ The script is in [slides-outline.md](slides-outline.md). The builder is the pati
 4. **Others.** Real anonymous bands from the org, read live, with the one change most of them should make first.
 5. **Polish.** Installable, fast, opens offline from the last saved copy.
 
-Cut on Dec 5 at Adam's call: the AI coach screen and the waveform screen. The phone alert still works but is not in the 3-minute script.
+Added on the evening of Dec 5: a what-if forecast on each lever ("72 to 32 if HRV returns to your normal", arithmetic, not a promise), and the coach back as a sheet opened from the Number screen. The coach is scripted from the band's numbers and the studies. No AI model runs.
+
+Cut on Dec 5 at Adam's call: the coach as its own screen, and the waveform screen. The phone alert still works but is not in the 3-minute script.
 
 ## Judging checklist (kickoff slide 7, unweighted, majority vote; 3 min pitch + 2 min Q&A)
 | Criterion | Why Vitals checks it |

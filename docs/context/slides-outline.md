@@ -4,7 +4,7 @@ Rewritten Dec 5, 2026 for the three-screen app. The earlier outline ("Silent Str
 
 Format: 3 minute pitch, 2 minute Q&A, majority vote. Judged on Inventive ("Is it something new?"), Innovative ("Does it solve a real user problem?"), Health outcome ("Could it improve or save lives?").
 
-The script is about 400 words. At a normal speaking pace that leaves around 20 seconds for taps and pauses. Say it out loud with a timer before Sunday.
+The script is about 420 words. At a normal speaking pace that leaves around 10 to 15 seconds for taps and pauses, so it is tight. If you run long, cut the forecast line in section 3 first. Say it out loud with a timer before Sunday.
 
 ## The one sentence
 
@@ -31,6 +31,8 @@ And it matters, because heart disease is the number one cause of death and it bu
 [Open vitals.run. Tap "See your heart score".]
 
 So I built Vitals on the Sensor Bio band. One number, Heart Strain 72. One thing to change first, my overnight HRV. One action, lights out by 10.
+
+And it tells me what that's worth. If my HRV gets back to my normal, 72 becomes 32.
 
 [Tap the number.]
 
@@ -80,6 +82,8 @@ It's live at vitals.run. Heart disease is silent until it isn't.
 - **Why not the raw waveform, AFib or blood pressure?** The band has no ECG and no cuff, and we would not claim what we can't measure. We built on the signals that have outcome studies behind them.
 - **How is the comparison private?** Each band is stored as a strain number under a salted hash. No user id, name or email. Nothing shows until five bands have a score.
 - **Only 15 of 50 bands?** A band needs four synced nights before it can be scored against its own normal. The rest show up as they sync.
+- **Is 72 to 32 a prediction?** No. It's arithmetic. It's what the number would be if that one signal sat at my normal. Whether lights out by 10 gets me there is what the 48-hour experiment tests.
+- **Is the coach AI?** No. *[Tap "Ask the coach", then "Why did I get this number?"]* The answers are worked out from my own numbers and the cited studies, with no model behind them, so it can't make things up. Medical questions go straight to "contact a clinician".
 - **What if the experiment shows nothing?** Then it says so. The screen labels the effect small, medium or large and says one weekend is not proof.
 - **What's next?** Live streaming from the SDK, alerts to someone you choose, and a longer baseline than one week.
 
@@ -91,6 +95,8 @@ These are Adam's to confirm. None of them is checked by the app.
 - "Some of you are on this list" is only true if judges or the audience wear paired bands. Drop it otherwise.
 - "Number one cause of death" is not sourced anywhere in these notes. Find the source (the WHO cardiovascular disease fact sheet is the usual one) and check it before you say it.
 - The Proof numbers do not exist yet. Sunday's night has to sync first. Open the Proof screen Sunday morning and pick the matching version of section 4.
+- "72 becomes 32" is the demo week. Read the two numbers off the screen under "Change this first".
+- The coach is not in the 3 minutes. It is a Q&A move. Do not call it an AI coach on stage: the app itself says no AI model runs.
 - The live count on the Others screen may not be 15 on Sunday. Read the number off the screen.
 
 ## Backup if the Wi-Fi dies
