@@ -9,6 +9,9 @@ export function Disclaimer() {
         <a href="https://github.com/adamtpang/vitals.run" target="_blank" rel="noreferrer" className={link}>
           GitHub
         </a>
+        <Link href="/why" className={link}>
+          Why
+        </Link>
         <Link href="/#how" className={link}>
           How it works
         </Link>

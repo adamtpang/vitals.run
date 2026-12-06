@@ -100,7 +100,7 @@ These are Adam's to confirm. None of them is checked by the app.
 
 - "I had no idea what to do about it" is your own experience. Change it if the Sensor Bio app did give you advice.
 - "Some of you are on this list" is only true if judges or the audience wear paired bands. Drop it otherwise.
-- "Number one cause of death" is not sourced anywhere in these notes. Find the source (the WHO cardiovascular disease fact sheet is the usual one) and check it before you say it.
+- "Number one cause of death" is sourced as of Dec 5: the WHO cardiovascular diseases fact sheet says CVDs are the leading cause of death globally, an estimated 19.8 million deaths in 2022, about 32% of all deaths. The /why page links to it. Say "cardiovascular disease" or "heart disease and stroke" if you quote the number, because 19.8 million covers both.
 - The Proof numbers do not exist yet. Sunday's night has to sync first. Open the Proof screen Sunday morning and pick the matching version of section 4.
 - "72 becomes 32" is the demo week. The card now shows "would be 32" on the switch row, and the full "72 becomes 32" line appears under the ring once the switch is on.
 - The "At my normal" switch is new on December 5 (spec 002). Flipping it shows the same arithmetic as the sentence, on the big number. Tapping the number to open the sheet turns every switch off, so flip first, then tap. If the switch has not been tried on your phone on the live site, skip the flip and just say the line.
