@@ -62,7 +62,7 @@ Hard deadline to treat as binding, based on these slides: Sunday 4:00 PM for sub
 
 ## Submission requirements
 
-The deck only says "Submit your project by 4:00 PM." It does not say where to submit, or whether a repo, writeup, video, slide, or form is required. That is a gap. Ask organizers tonight if it is not already in Slack or a handout.
+The deck only says "Submit your project by 4:00 PM." Submission is on Devpost. See "Devpost rubric and rules" below for where and what.
 
 ## Prizes
 
@@ -90,11 +90,62 @@ The deck does not spell out consent, identifiability, or whether "everyone’s d
 - The kickoff materials do not state a "wellness only, no diagnostic claims" rule. That limit still matters because this is a wearable wellness/clinical-platform product, and "Health outcome: Could it improve or save lives?" can tempt over-claiming. Do not present the project as diagnosing or treating disease unless organizers explicitly allow it.
 - The platform overview video is a product tour, not a rules document.
 
-## What is not in these sources
+## Devpost rubric and rules (added December 5, 2026)
 
-- Numeric rubric or point weights
-- Judge names or affiliations
-- Formal tracks
-- Submission portal or required artifacts
-- Printed timezone
-- A written code of conduct, IP policy, or eligibility rule (if one exists, it is not in this 10-slide deck or this video)
+Read from https://hackthewaveform.devpost.com/ and its Rules page on the evening of December 5. Lines marked "relayed" came from Adam's notes on the event Slack, emails and consent form, and were not read directly by an agent.
+
+### There are two rubrics, and they do not match
+
+The kickoff deck (slide 7) says: Inventive, Innovative, Health outcome, "Winners chosen by majority vote of the judges."
+
+Devpost says, quoted from the Rules page:
+
+- Creativity: 35 points
+- SDK and biometric data: 25 points
+- Working demo: 20 points
+- Polish: 20 points
+
+"Each of three judges rates each criterion from 1 to 5, and the rating is scaled to that criterion's points. The three judges' scores are averaged. Ties go to the higher Creativity score."
+
+Devpost also says, twice: "Using the Sensor Bio SDK/API is part of the judging." It does not define "SDK and biometric data" any further.
+
+Which rubric the judges will actually score with is not stated anywhere. Devpost is the written rulebook with numbers, so treat it as the score sheet, and treat the three slide 7 questions as what the judges were told to look for. Ask an organizer if there is a chance.
+
+Relayed: an organizer wrote in Slack on December 3, "The best projects will probably use data from more than one person."
+
+### Submission
+
+- Where: Devpost, https://hackthewaveform.devpost.com/
+- Deadline: Sunday, December 6, 2026, 4:00 PM Central Time. Devpost says "All times are Central Time (Austin)." The project can be edited until then (relayed).
+- Required: a Devpost project with a description of what was built, the team number, and a link to the GitHub repository. Then the live 3 minute pitch and 2 minute Q&A.
+- Not required anywhere found: a live URL, a video, slides, a length limit.
+
+### Judges
+
+Three judges. Devpost says "Judges to be announced", from "Sensor Bio and Silicon Hills Project". Relayed from the consent form: demo data is seen by "Judges, Sensor Bio staff and invited investors."
+
+### Data handling (Devpost Rules, quoted)
+
+- "Use the data only for your project."
+- "Never post raw files publicly."
+- "Remove names and emails when sharing outside your team."
+- "Delete downloaded data by Dec 13, 2026."
+- "Devices are returned the week of Dec 7."
+
+Relayed: the consent form suggests labels like "Team 9 wearer". Raw sensor data (PPG waveform, accelerometer, skin temperature, interbeat intervals) can be exported from the dashboard under Remote Monitoring, Download, choosing "Raw sensor data", 7 days at a time, as a ZIP from the Data Download Jobs page.
+
+### Other rules
+
+- Code of conduct: the Hack Code of Conduct, https://hackcodeofconduct.org
+- Eligibility on Devpost: invited teams, "Teams are exactly 3 people."
+- Relayed from the consent form: the promo release "covers promotion only, not ownership of your project."
+- Devpost prize wording differs slightly from the deck: 1st is "$2,500 and summer paid internships with Sensor Bio", 2nd and 3rd are "startup mentorship from GarageBio".
+
+## What is still not known
+
+- Which of the two rubrics the judges score with
+- Judge names
+- Demo order, how to present (own laptop, HDMI, phone mirroring), whether slides are allowed, whether 3 minutes is a hard stop
+- Whether judges or the audience wear paired bands
+- Rules on pre-built code, AI tools or outside APIs
+- Anything said only out loud at the live kickoff
