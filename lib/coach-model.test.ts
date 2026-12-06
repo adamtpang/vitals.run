@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { isMedicalQuestion } from "./coach";
 import { cleanHistory, coachFacts, coachSystemPrompt, violatesRules } from "./coach-model";
 import { coachContext } from "./forecast";
 import { getFixtureProfile } from "./profile";
@@ -37,6 +38,15 @@ describe("checks on what the model says", () => {
       "Your risk is about 30 percent.",
     ]) {
       expect(violatesRules(line), line).toBe(true);
+    }
+  });
+
+  it("sends more medical questions to a clinician before any model call", () => {
+    for (const q of ["Do I have sleep apnea?", "Is this a heart condition?", "Should I take a magnesium supplement?"]) {
+      expect(isMedicalQuestion(q), q).toBe(true);
+    }
+    for (const q of ["Why did I get this number?", "What if I fix my top lever?", "What should I do tonight?"]) {
+      expect(isMedicalQuestion(q), q).toBe(false);
     }
   });
 

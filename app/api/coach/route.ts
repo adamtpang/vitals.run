@@ -65,9 +65,8 @@ export async function POST(request: Request): Promise<Response> {
   const context = coachContext(profile);
   const scripted = (): Answer => ({ ...localCoachReply(question, levers, context), model: false });
 
-  if (isMedicalQuestion(question)) {
-    return Response.json({ text: CLINICIAN_TEXT, protocol: profile.protocol, citationIds: [], clinician: true, model: false } satisfies Answer);
-  }
+  const clinician: Answer = { text: CLINICIAN_TEXT, protocol: profile.protocol, citationIds: [], clinician: true, model: false };
+  if (isMedicalQuestion(question)) return Response.json(clinician);
   if (!process.env.ANTHROPIC_API_KEY || !(await underDailyCap())) return Response.json(scripted());
 
   try {
@@ -77,7 +76,7 @@ export async function POST(request: Request): Promise<Response> {
       model: COACH_MODEL,
       max_tokens: 1500,
       output_config: { effort: "low" },
-      system: coachSystemPrompt(coachFacts(context, levers, profile.protocol)),
+      system: coachSystemPrompt(coachFacts(context, levers, profile.protocol, profile.morning.title)),
       messages: [
         ...history.flatMap((turn) => [
           { role: "user" as const, content: turn.question },
@@ -86,6 +85,7 @@ export async function POST(request: Request): Promise<Response> {
         { role: "user" as const, content: question },
       ],
     });
+    if (response.stop_reason === "refusal") return Response.json(clinician);
     if (response.stop_reason !== "end_turn") return Response.json(scripted());
     const text = response.content
       .flatMap((block) => (block.type === "text" ? [block.text] : []))
@@ -93,7 +93,9 @@ export async function POST(request: Request): Promise<Response> {
       .replace(/\s+/g, " ")
       .replace(/\s*—\s*/g, ", ")
       .trim();
-    if (!text || violatesRules(text)) return Response.json(scripted());
+    if (!text) return Response.json(scripted());
+    // A reply that breaks a wording rule means the question was medical after all.
+    if (violatesRules(text)) return Response.json(clinician);
     return Response.json({
       text,
       protocol: profile.protocol,

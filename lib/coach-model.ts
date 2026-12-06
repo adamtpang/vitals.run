@@ -24,7 +24,7 @@ export function violatesRules(text: string): boolean {
 }
 
 /** The facts the model may use, as plain lines. Nothing here names a person, an account or a device id. */
-export function coachFacts(context: CoachContext, levers: MetricId[], protocol: Action[]): string {
+export function coachFacts(context: CoachContext, levers: MetricId[], protocol: Action[], night?: string): string {
   const signals = context.signals.map((s) => {
     const reading = s.value && s.normal ? `${s.value}, this person's normal ${s.normal}` : "value not shown";
     const off = s.z > 0 ? `${s.z.toFixed(1)}x their usual night-to-night swing on the wrong side` : "at or better than their normal";
@@ -36,6 +36,7 @@ export function coachFacts(context: CoachContext, levers: MetricId[], protocol: 
     return `- ${METRICS[metric].label}: ${shortRef(source)}, ${source.hrLabel}. ${source.population}. Caveat: ${source.caveat}`;
   });
   return [
+    ...(night ? [`The night being shown: ${night}. It may not be last night, so say "that night", never "last night" or "today".`] : []),
     `Heart Strain for this night: ${context.strain} out of 100 (0 is calm, every signal at this person's own normal).`,
     "Signals that went into it:",
     ...signals,
@@ -58,7 +59,7 @@ Everything you know about this person is below. Use only these numbers. Never in
 ${facts}
 
 How to answer:
-- Plain text only, no markdown, no lists, no headings. Under 90 words. Short sentences. No em dashes.
+- Plain text only, no markdown, no lists, no headings. Under 80 words. Short sentences. No em dashes.
 - Talk to them as "you". Be warm and direct, like a good trainer, not a brochure.
 - When you give a what-if number, say it is arithmetic on this night, not a promise.
 - Studies describe large groups, not this person. Say so when you cite one.
