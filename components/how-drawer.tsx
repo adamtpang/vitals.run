@@ -7,7 +7,7 @@ import { X } from "lucide-react";
  * The number is the button. It opens a bottom sheet that shows how the number was made.
  * A native dialog: focus is trapped, Escape closes it, and a tap on the dimmed page closes it.
  */
-export function HowDrawer({ label, trigger, children }: { label: string; trigger: ReactNode; children: ReactNode }) {
+export function HowDrawer({ label, trigger, children, onOpen }: { label: string; trigger: ReactNode; children: ReactNode; onOpen?: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   return (
     <>
@@ -17,7 +17,10 @@ export function HowDrawer({ label, trigger, children }: { label: string; trigger
         aria-haspopup="dialog"
         aria-label={label}
         className="number-button rounded-full"
-        onClick={() => ref.current?.showModal()}
+        onClick={() => {
+          onOpen?.();
+          ref.current?.showModal();
+        }}
       >
         {trigger}
       </button>

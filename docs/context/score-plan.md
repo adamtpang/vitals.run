@@ -53,7 +53,9 @@ nothing breaks or is faked.
 A 5: it looks finished, it is fast, there are no rough edges, and the pitch lands inside 3 minutes
 without rushing.
 
-- Today, about 4: design evals pass, installable, fast.
+- Today, about 4: design evals pass, installable, fast. Spec 002 (built on its branch Dec 5, not yet
+  merged or deployed) adds a bigger ring with one state word, what-if switches on the levers, and a
+  tidier lower half.
 - What holds it back: the pitch has not been timed out loud. There is no Devpost page yet. One commit
   on main is not deployed.
 - What a 5 needs: the pitch timed twice, the Devpost description written to the four criteria, one

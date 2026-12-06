@@ -5,17 +5,17 @@ import { Chip } from "@/components/chip";
 import { CoachDrawer } from "@/components/coach-drawer";
 import { CoachPanel } from "@/components/coach-panel";
 import { DataChip } from "@/components/data-chip";
-import { HowDrawer } from "@/components/how-drawer";
 import { HowMade } from "@/components/how-made";
-import { StrainRing, strainTone } from "@/components/strain-ring";
+import { strainTone } from "@/components/strain-ring";
 import { TabBar } from "@/components/tab-bar";
+import { WhatIfNumber, WhatIfProvider, WhatIfSwitch } from "@/components/what-if";
 import { citation, shortRef } from "@/lib/citations";
-import { coachContext, strainIfNormal } from "@/lib/forecast";
+import { coachContext, strainIfNormal, whatIfTable } from "@/lib/forecast";
 import { LEVER_WHY, NEAR_BASELINE_WHY } from "@/lib/lever-copy";
 import type { Profile } from "@/lib/profile";
 import { actionForLever } from "@/lib/protocol";
 import type { RoomContext } from "@/lib/room-source";
-import { METRICS, STREAK_COPY, streakStates, type Lever } from "@/lib/score";
+import { METRICS, STREAK_COPY, strainWord, streakStates, type Lever } from "@/lib/score";
 import { DEMO_TOKEN } from "@/lib/tokens";
 
 const TONE_TEXT = { rose: "text-rose", amber: "text-amber", teal: "text-teal" } as const;
@@ -51,6 +51,7 @@ function FirstLever({ lever, base, from, to }: { lever: Lever; base: string; fro
           <span className="text-muted">Arithmetic on this night, not a promise.</span>
         </p>
       )}
+      <WhatIfSwitch metric={lever.metric} className="mt-1" />
       <Link
         href={`${base}/experiment`}
         className="cta mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-rose px-6 font-semibold text-bg hover:brightness-110"
@@ -79,6 +80,7 @@ function NextLever({ lever, rank, from, to }: { lever: Lever; rank: number; from
         )}
       </h3>
       <CitationChip lever={lever} />
+      <WhatIfSwitch metric={lever.metric} className="basis-full border-t border-line" />
     </li>
   );
 }
@@ -94,7 +96,7 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
   const adverse = score.levers.filter((l) => !l.nearBaseline).map((l) => l.metric);
 
   return (
-    <>
+    <WhatIfProvider table={whatIfTable(score)}>
       <main className="score-glow mx-auto max-w-2xl px-5 pt-6 pb-10 xl:max-w-[70rem] xl:px-8">
         <header className="flex flex-wrap items-center gap-2">
           <Link href="/" className="mr-auto inline-flex min-h-11 min-w-11 items-center text-lg font-semibold tracking-tight hover:text-rose">
@@ -109,14 +111,14 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
             <p className="text-sm text-muted" data-morning-title>
               {profile.morning.title}
             </p>
-            <HowDrawer
+            <WhatIfNumber
               label={`Heart Strain ${score.heartStrain} out of 100. See how this number was made.`}
-              trigger={<StrainRing strain={score.heartStrain} className="mx-auto mt-3 w-52 xl:w-64" />}
+              word={strainWord(score)}
+              ringClassName="mx-auto mt-2 w-72 xl:w-80"
             >
               <HowMade profile={profile} />
-            </HowDrawer>
-            <p className="mt-1 text-xs text-muted">Tap the number to see how it was made</p>
-            <h1 className="display mt-4 text-2xl leading-tight font-semibold xl:text-4xl">
+            </WhatIfNumber>
+            <h1 className="display mt-2 text-2xl leading-tight font-semibold xl:text-4xl">
               Heart Strain <span className={`num ${tone}`}>{score.heartStrain}</span>
               {room.percentWorse !== null && (
                 <>
@@ -146,7 +148,11 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
               )}
             </ol>
 
-            <p className="mt-5 text-sm">
+            <CoachDrawer>
+              <CoachPanel levers={adverse} protocol={profile.protocol} context={coachContext(profile)} chatOnly token={demo ? DEMO_TOKEN : base.slice("/p/".length)} />
+            </CoachDrawer>
+            <div data-notes className="mt-5 border-t border-line pt-4">
+            <p className="text-sm">
               {streak !== "none" ? (
                 <>
                   <Chip tone="rose">{STREAK_COPY[streak].label}</Chip> <span className="text-muted">{STREAK_COPY[streak].line}</span>
@@ -160,14 +166,12 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
                 Short baseline: this flag follows the three-day move in these numbers, not a 14-night median.
               </p>
             )}
-            <CoachDrawer>
-              <CoachPanel levers={adverse} protocol={profile.protocol} context={coachContext(profile)} chatOnly token={demo ? DEMO_TOKEN : base.slice("/p/".length)} />
-            </CoachDrawer>
             <AlertsButton token={demo ? DEMO_TOKEN : base.slice("/p/".length)} />
+            </div>
           </section>
         </div>
       </main>
       <TabBar base={base} active="today" />
-    </>
+    </WhatIfProvider>
   );
 }

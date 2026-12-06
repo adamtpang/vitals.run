@@ -32,6 +32,8 @@ And it matters, because heart disease is the number one cause of death and it bu
 
 So I built Vitals on the Sensor Bio band. One number, Heart Strain 72. One thing to change first, my overnight HRV. One action, lights out by 10.
 
+[Flip "At my normal" under Overnight HRV. The page returns to the number and it counts down.]
+
 And it tells me what that's worth. If my HRV gets back to my normal, 72 becomes 32.
 
 [Tap the number.]
@@ -101,6 +103,7 @@ These are Adam's to confirm. None of them is checked by the app.
 - "Number one cause of death" is not sourced anywhere in these notes. Find the source (the WHO cardiovascular disease fact sheet is the usual one) and check it before you say it.
 - The Proof numbers do not exist yet. Sunday's night has to sync first. Open the Proof screen Sunday morning and pick the matching version of section 4.
 - "72 becomes 32" is the demo week. Read the two numbers off the screen under "Change this first".
+- The "At my normal" switch is new on December 5 (spec 002). Flipping it shows the same arithmetic as the sentence, on the big number. Tapping the number to open the sheet turns every switch off, so flip first, then tap. If the switch has not been tried on your phone on the live site, skip the flip and just say the line.
 - The "See the beats" line is new on December 5 and swaps in for "This one is 8 studies and about 22,000 people", which moved to Q&A. Say it only if the beat view has been opened on your phone on the live site. It is a draft in your voice, so change the words if they are not yours.
 - The coach is not in the 3 minutes. It is a Q&A move. It is a real model now (Claude Haiku 5.5), so it can say something wrong. Tap one of the preset questions, which were tested, and do not type a new one live.
 - The coach needs Wi-Fi for model answers. Offline it gives the scripted answer and labels it that way.

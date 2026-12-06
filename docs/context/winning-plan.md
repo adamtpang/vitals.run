@@ -10,7 +10,7 @@ The script is in [slides-outline.md](slides-outline.md). The builder is the pati
 4. **Others.** Real anonymous bands from the org, read live, with the one change most of them should make first.
 5. **Polish.** Installable, fast, opens offline from the last saved copy.
 
-Added on the evening of Dec 5: a what-if forecast on each lever ("72 to 32 if HRV returns to your normal", arithmetic, not a promise), and the coach back as a sheet opened from the Number screen. Later that evening the coach got a real model: Claude Haiku 5.5, given only one night's numbers and the cited studies. Medical questions never reach it, and any failure falls back to the scripted answers in `lib/coach.ts`.
+Added on the evening of Dec 5: a what-if forecast on each lever ("72 to 32 if HRV returns to your normal", arithmetic, not a promise), and the coach back as a sheet opened from the Number screen. The what-if then became touchable (spec 002): an "At my normal" switch on each lever moves the big number, labelled "What if", and the ring now carries one word for the night (Strained, Raised or Steady). Later that evening the coach got a real model: Claude Haiku 5.5, given only one night's numbers and the cited studies. Medical questions never reach it, and any failure falls back to the scripted answers in `lib/coach.ts`.
 
 Added late on Dec 5 (spec 001): "See the beats" on the HRV row of that sheet. Two 15 second stretches of the builder's real pulse recording, the hard night and a normal night, with the band's own beat times marked and the gap between beats in ms. It reads the raw export, which stays outside the repository.
 

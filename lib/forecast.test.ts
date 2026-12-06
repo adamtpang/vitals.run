@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { localCoachReply } from "./coach";
-import { coachContext, forecastRows, strainIfNormal } from "./forecast";
+import { coachContext, forecastRows, strainIfNormal, whatIfKey, whatIfTable } from "./forecast";
 import { getFixtureProfile } from "./profile";
 import type { MetricId } from "./score";
 
@@ -52,5 +52,42 @@ describe("coach with context", () => {
   it("answers the same as before when no context is given", () => {
     const before = localCoachReply("Why is this my top lever?", levers);
     expect(localCoachReply("Why is this my top lever?", levers, context).text).toBe(before.text);
+  });
+});
+
+describe("the what-if table", () => {
+  const score = getFixtureProfile().morning.score;
+  const table = whatIfTable(score);
+
+  it("starts at the real number", () => {
+    expect(table.real).toBe(score.heartStrain);
+    expect(table.results[""]).toBe(score.heartStrain);
+  });
+
+  it("matches the text forecast for each single lever", () => {
+    for (const signal of table.signals) {
+      expect(table.results[signal.metric]).toBe(strainIfNormal(score, [signal.metric]));
+    }
+  });
+
+  it("has every combination and never goes above the real number", () => {
+    expect(Object.keys(table.results)).toHaveLength(2 ** table.signals.length);
+    for (const value of Object.values(table.results)) {
+      expect(Number.isInteger(value)).toBe(true);
+      expect(value).toBeGreaterThanOrEqual(0);
+      expect(value).toBeLessThanOrEqual(table.real);
+    }
+  });
+
+  it("gives the demo week numbers", () => {
+    expect(table.real).toBe(72);
+    expect(table.results["hrv"]).toBe(32);
+    expect(table.results["resp"]).toBe(53);
+    expect(table.results["rhr"]).toBe(58);
+    expect(table.results[whatIfKey(["resp", "hrv"])]).toBeLessThan(32);
+  });
+
+  it("keeps HRV in capitals in the sentence form", () => {
+    expect(table.signals.find((s) => s.metric === "hrv")?.phrase).toBe("overnight HRV");
   });
 });

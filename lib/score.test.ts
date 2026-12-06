@@ -11,6 +11,7 @@ import {
   rankLevers,
   scoreNight,
   scoreSeries,
+  strainWord,
   streakStates,
   weights,
   zScore,
@@ -272,5 +273,17 @@ describe("fixture", () => {
 
   it("flags the short baseline from the three-day move", () => {
     expect(profile.shortBaselineFlag).toBe(true);
+  });
+});
+
+describe("the one-word state", () => {
+  it("calls the demo night strained", () => {
+    expect(strainWord(getFixtureProfile().morning.score)).toBe("Strained");
+  });
+
+  it("uses the calm line for steady and the strained flag for strained", () => {
+    expect(strainWord({ S: 0.2, strained: false })).toBe("Steady");
+    expect(strainWord({ S: 0.6, strained: false })).toBe("Raised");
+    expect(strainWord({ S: 0.4, strained: true })).toBe("Strained");
   });
 });

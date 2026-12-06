@@ -59,3 +59,33 @@ export function coachContext(profile: Profile): CoachContext {
     .map((signal) => ({ label: signal.label, value: signal.value, normal: signal.normal, z: signal.z, weightPct: signal.weightPct }));
   return { strain: score.heartStrain, signals, forecast: forecastRows(score).map(({ label, to }) => ({ label, to })) };
 }
+
+export type WhatIfSignal = { metric: MetricId; label: string; phrase: string };
+
+/** Every combination of switchable signals and the strain it gives. Plain data, safe to send to the browser. */
+export type WhatIfTable = { real: number; signals: WhatIfSignal[]; results: Record<string, number> };
+
+/** The key for a set of signals in a what-if table: sorted ids joined by "+". The empty set is "". */
+export function whatIfKey(on: Iterable<string>): string {
+  return [...on].sort().join("+");
+}
+
+/**
+ * Heart Strain for the same night with each combination of its levers back at normal.
+ * Only levers that are off normal and would lower the number can be switched.
+ */
+export function whatIfTable(score: NightScore): WhatIfTable {
+  const real = score.heartStrain;
+  const signals = score.levers
+    .filter((lever) => !lever.nearBaseline && strainIfNormal(score, [lever.metric]) < real)
+    .map((lever) => {
+      const label = METRICS[lever.metric].label;
+      return { metric: lever.metric, label, phrase: label.toLowerCase().replace("hrv", "HRV") };
+    });
+  const results: Record<string, number> = {};
+  for (let mask = 0; mask < 1 << signals.length; mask++) {
+    const on = signals.filter((_, i) => mask & (1 << i)).map((s) => s.metric);
+    results[whatIfKey(on)] = Math.min(real, strainIfNormal(score, on));
+  }
+  return { real, signals, results };
+}
