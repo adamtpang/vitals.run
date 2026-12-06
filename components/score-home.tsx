@@ -18,7 +18,8 @@ import { SIGNAL_UNIT, coachContext, showSignal, whatIfTable } from "@/lib/foreca
 import type { Profile } from "@/lib/profile";
 import { actionForLever } from "@/lib/protocol";
 import type { RoomContext } from "@/lib/room-source";
-import { METRICS, STREAK_COPY, strainWord, streakStates, type Lever, type MetricId } from "@/lib/score";
+import { METRICS, STREAK_COPY, streakStates, type Lever, type MetricId } from "@/lib/score";
+import { SCORE_NAME, shownScore, shownWord } from "@/lib/strain-bands";
 import { DEMO_TOKEN } from "@/lib/tokens";
 
 function CitationChip({ lever }: { lever: Lever }) {
@@ -143,8 +144,8 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
               {profile.morning.title}
             </p>
             <WhatIfNumber
-              label={`Heart Strain ${score.heartStrain} out of 100. See how this number was made.`}
-              word={strainWord(score.heartStrain)}
+              label={`${SCORE_NAME} ${shownScore(score.heartStrain)} out of 100. See how this number was made.`}
+              word={shownWord(score.heartStrain)}
               ringClassName="mx-auto mt-2 w-72 xl:w-80"
               backdrop={pulse && <PulseTerrain samples={pulse.samples} className="absolute inset-x-0 bottom-2 -z-10 h-44 w-full" />}
             >
@@ -152,12 +153,12 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
             </WhatIfNumber>
             <StrainScale strain={score.heartStrain} />
             <h1 className="sr-only">
-              Heart Strain {score.heartStrain}
-              {room.percentWorse !== null && `, higher than ${room.percentWorse}% of other bands`}.
+              {SCORE_NAME} {shownScore(score.heartStrain)}
+              {room.percentWorse !== null && `, lower than ${room.percentWorse}% of other bands`}.
             </h1>
             {room.percentWorse !== null && (
               <p className="mt-1 text-muted" aria-hidden="true">
-                Higher than <span className={`num font-semibold ${tone}`}>{room.percentWorse}%</span> of other bands
+                Lower than <span className={`num font-semibold ${tone}`}>{room.percentWorse}%</span> of other bands
               </p>
             )}
             <p className="mt-1 text-xs text-muted" data-room-note data-room-live={room.live}>
@@ -196,7 +197,7 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
                   <Chip tone="rose">{STREAK_COPY[streak].label}</Chip> <span className="text-muted">{STREAK_COPY[streak].line}</span>
                 </>
               ) : (
-                <span className="text-muted">{score.strained ? "One hard night. Two in a row starts a watch." : "No strain streak."}</span>
+                <span className="text-muted">{score.strained ? "One hard night. Two in a row starts a watch." : "No hard-night streak."}</span>
               )}
             </p>
             {profile.shortBaselineFlag && (

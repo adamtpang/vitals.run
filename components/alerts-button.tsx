@@ -107,13 +107,13 @@ export function AlertsButton({ token }: { token: string }) {
           className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-line bg-card px-6 font-semibold text-ink hover:bg-raised disabled:opacity-70"
         >
           <BellRing className="size-4" aria-hidden />
-          {state === "working" ? "Turning on" : "Turn on strain alerts"}
+          {state === "working" ? "Turning on" : "Turn on hard-night alerts"}
         </button>
       )}
       {state === "on" && (
         <p className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-teal/40 bg-teal-soft px-6 font-semibold text-teal">
           <Check className="size-4" aria-hidden />
-          Strain alerts are on for this phone
+          Hard-night alerts are on for this phone
         </p>
       )}
       <p role="status" className="mt-2 text-xs leading-relaxed text-muted">

@@ -7,6 +7,7 @@ import { TONE_TEXT, strainTone } from "@/components/strain-ring";
 import type { Plan } from "@/lib/plan";
 import { MONTH_DAYS, checkpoints, monthDays, planDay } from "@/lib/plan-month";
 import { planStart } from "@/lib/plan-progress";
+import { SCORE_NAME, shownScore } from "@/lib/strain-bands";
 
 // A trial that took N nights is checked on the morning of day N + 1.
 const dayLabel = (nights: number) => `Day ${nights + 1}`;
@@ -40,12 +41,12 @@ export function PlanMonth({ plan }: { plan: Plan }) {
       {plan.full < plan.first && (
         <div data-month-target>
           <p className="num flex items-center gap-3 text-3xl font-semibold tracking-tight">
-            <span className="text-muted">{plan.real}</span>
+            <span className="text-muted">{shownScore(plan.real)}</span>
             <ArrowRight className="size-5 text-muted" aria-hidden />
-            <span className={TONE_TEXT[strainTone(plan.full)]}>{plan.full}</span>
+            <span className={TONE_TEXT[strainTone(plan.full)]}>{shownScore(plan.full)}</span>
           </p>
           <p className="mt-1 text-xs leading-relaxed text-muted">
-            Heart Strain if every signal in this plan returns to your normal. Arithmetic on this night, not a promise.
+            {SCORE_NAME} if every signal in this plan returns to your normal. Arithmetic on this night, not a promise.
           </p>
         </div>
       )}

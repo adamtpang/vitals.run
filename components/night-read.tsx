@@ -1,28 +1,31 @@
 import { nightRead, type AreaRead } from "@/lib/areas";
 import type { NightScore } from "@/lib/score";
-import { STRAIN_BANDS } from "@/lib/strain-bands";
+import { STRAIN_BANDS, shownScore, shownWord } from "@/lib/strain-bands";
 
 const lower = (label: string) => label.toLowerCase().replace("hrv", "HRV");
 
+// Left to right is low to strong, so the bands are drawn in reverse of how strain counts them.
+const SCALE_BANDS = [...STRAIN_BANDS].reverse();
+
 /** Which way is good, and where this number sits. Three bands, the same ones the ring and the word use. */
 export function StrainScale({ strain }: { strain: number }) {
-  const at = Math.min(100, Math.max(0, strain));
+  const at = Math.min(100, Math.max(0, shownScore(strain)));
   return (
     <div className="mt-4 w-full max-w-xs" data-strain-scale>
       <div className="relative" aria-hidden>
         <div className="flex h-1.5 gap-0.5 overflow-hidden rounded-full">
-          {STRAIN_BANDS.map((band) => (
+          {SCALE_BANDS.map((band) => (
             <span key={band.word} className={`h-full ${band.fill}`} style={{ flexGrow: band.to - band.from + 1 }} />
           ))}
         </div>
         <span className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg bg-ink" style={{ left: `${at}%` }} />
       </div>
       <div className="mt-1.5 flex justify-between text-[11px] text-muted" aria-hidden>
-        {STRAIN_BANDS.map((band) => (
-          <span key={band.word}>{band.word}</span>
+        {SCALE_BANDS.map((band) => (
+          <span key={band.word}>{shownWord(band.from)}</span>
         ))}
       </div>
-      <p className="mt-1 text-xs font-medium text-ink">Lower is better. 0 is a night at your normal or better.</p>
+      <p className="mt-1 text-xs font-medium text-ink">Higher is better. 100 is a night at your normal or better.</p>
     </div>
   );
 }

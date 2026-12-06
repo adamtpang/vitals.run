@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { strainWord } from "@/lib/strain-bands";
+import { SCORE_NAME, shownScore, strainWord } from "@/lib/strain-bands";
 
 const R = 84;
 const LENGTH = 2 * Math.PI * R;
@@ -38,11 +38,12 @@ function BandTick({ at }: { at: number }) {
   return <path d={`M${p(94)} L${p(99)}`} strokeWidth="1.5" strokeLinecap="round" className="stroke-muted" opacity="0.7" />;
 }
 
-// Heart Strain as an arc, coloured by its band.
+// Recovery as an arc that fills as the number rises, coloured by its band. It takes strain and shows 100 minus it.
 export function StrainRing({ strain, display, imagined = false, word, className = "" }: Props) {
-  const shown = display ?? strain;
+  const level = shownScore(strain);
+  const shown = display ?? level;
   const tone = strainTone(strain);
-  const label = imagined ? `What if: Heart Strain ${strain} out of 100` : `Heart Strain ${strain} out of 100`;
+  const label = imagined ? `What if: ${SCORE_NAME} ${level} out of 100` : `${SCORE_NAME} ${level} out of 100`;
 
   if (word === undefined) {
     return (
@@ -56,7 +57,7 @@ export function StrainRing({ strain, display, imagined = false, word, className 
           strokeWidth="14"
           strokeLinecap="round"
           strokeDasharray={LENGTH}
-          strokeDashoffset={LENGTH * (1 - strain / 100)}
+          strokeDashoffset={LENGTH * (1 - level / 100)}
           transform="rotate(-90 100 100)"
           className={`ring-arc ${STROKE[tone]}`}
         />
@@ -64,30 +65,30 @@ export function StrainRing({ strain, display, imagined = false, word, className 
           {shown}
         </text>
         <text x="100" y="124" textAnchor="middle" className="fill-muted text-[13px]">
-          Heart Strain
+          {SCORE_NAME}
         </text>
       </svg>
     );
   }
 
-  const filled = `${(SWEEP * strain) / 100} ${LENGTH}`;
+  const filled = `${(SWEEP * level) / 100} ${LENGTH}`;
   const arc = { cx: 100, cy: 100, r: R, fill: "none", strokeLinecap: "round", transform: `rotate(${START} 100 100)` } as const;
   return (
     <svg viewBox="0 0 200 200" role="img" aria-label={label} className={`${TONE_TEXT[tone]} ${className}`}>
       <circle {...arc} strokeWidth="12" strokeDasharray={`${SWEEP} ${LENGTH}`} className="stroke-track" />
       <BandTick at={34} />
       <BandTick at={67} />
-      {strain > 0 && (
+      {level > 0 && (
         <>
           <circle {...arc} strokeWidth="12" strokeDasharray={filled} className={`gauge-arc gauge-glow ${STROKE[tone]}`} />
           <circle {...arc} strokeWidth="12" strokeDasharray={filled} className={`gauge-arc ${STROKE[tone]}`} />
-          <g className="gauge-tip" style={{ transform: `rotate(${angle(strain)}deg)` }}>
+          <g className="gauge-tip" style={{ transform: `rotate(${angle(level)}deg)` }}>
             <circle cx={100 + R} cy="100" r="3" className="fill-bg" />
           </g>
         </>
       )}
       <text x="100" y="68" textAnchor="middle" className="fill-muted text-[12px]">
-        {imagined ? "What if" : "Heart Strain"}
+        {imagined ? "What if" : SCORE_NAME}
       </text>
       <text x="100" y="126" textAnchor="middle" data-whatif-value className={`num text-[68px] ${imagined ? `font-normal ${FILL[tone]}` : "fill-ink font-semibold"}`}>
         {shown}

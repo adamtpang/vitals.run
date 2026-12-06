@@ -35,13 +35,14 @@ describe("coach with context", () => {
   it("explains the number from the signals", () => {
     const reply = localCoachReply("Why did I get this number?", levers, context);
     expect(reply.clinician).toBe(false);
-    expect(reply.text).toContain(`Heart Strain ${score.heartStrain}`);
+    expect(reply.text).toContain(`Recovery ${100 - score.heartStrain}`);
     expect(reply.text).toContain(context.signals[0].label);
   });
 
   it("answers a what-if with the forecast and says it is not a promise", () => {
     const reply = localCoachReply("What if I fix my top lever?", levers, context);
-    expect(reply.text).toContain(String(context.forecast[0].to));
+    // The coach speaks in Recovery, which is 100 minus the strain the forecast holds.
+    expect(reply.text).toContain(String(100 - context.forecast[0].to));
     expect(reply.text).toMatch(/not a promise/);
   });
 

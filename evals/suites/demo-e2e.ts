@@ -6,7 +6,8 @@ import { chromium, devices, type Browser, type BrowserContextOptions, type Page 
 import { BASE } from "../server";
 import type { Row } from "../types";
 
-const SENTENCE = "Heart Strain 72, higher than 80% of other bands.";
+// Changed on Dec 6 with Adam's OK: the number is shown as Recovery (100 minus strain), so higher is better.
+const SENTENCE = "Recovery 28, lower than 80% of other bands.";
 const { defaultBrowserType: _ignored, ...iphone14 } = devices["iPhone 14"];
 void _ignored;
 
@@ -42,7 +43,7 @@ const BEATS: Beat[] = [
       await page.getByRole("link", { name: "See the demo" }).click();
       await page.waitForURL("**/demo", { timeout: 15000 });
       await page.waitForSelector("[data-lever]");
-      return (await text(page)).replace(/\s+/g, " ").includes(SENTENCE) || "exact Heart Strain sentence not found";
+      return (await text(page)).replace(/\s+/g, " ").includes(SENTENCE) || "exact Recovery sentence not found";
     },
   },
   {
@@ -106,7 +107,7 @@ const BEATS: Beat[] = [
     name: "5-proof",
     run: async (page) => {
       const body = await text(page);
-      for (const word of ["Game plan", "Today", "0 of 4 done", "Starts the day you tick your first item", "Heart Strain", "Resting heart rate", "HRV (RMSSD)", "Sleep", "Effect so far"]) {
+      for (const word of ["Game plan", "Today", "0 of 4 done", "Starts the day you tick your first item", "Recovery", "Resting heart rate", "HRV (RMSSD)", "Sleep", "Effect so far"]) {
         if (!body.includes(word)) return `missing "${word}"`;
       }
       for (const word of ["Friday", "Saturday", "Sunday", "48-hour", "Experiment"]) {
@@ -132,7 +133,7 @@ const BEATS: Beat[] = [
         body: document.body.innerText,
       }));
       if (result.labels.length < 5 || !result.labels.every((label) => /^Band \d+$/.test(label))) return "rows are not all Band N";
-      if (result.statuses.length !== result.labels.length || !result.statuses.every((s) => /^(Steady|Raised|Strained)$/.test(s))) return "a row has no status";
+      if (result.statuses.length !== result.labels.length || !result.statuses.every((s) => /^(Strong|Fair|Low)$/.test(s))) return "a row has no status";
       if (result.own !== 1) return `expected one own row, saw ${result.own}`;
       if (!/Middle half/.test(result.spread)) return "no percentile spread";
       if (!result.top.includes("#1")) return "no #1 lever";

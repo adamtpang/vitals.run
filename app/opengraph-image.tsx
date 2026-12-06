@@ -1,9 +1,9 @@
 import { ImageResponse } from "next/og";
 import { getFixtureProfile } from "@/lib/profile";
-import { strainWord } from "@/lib/strain-bands";
+import { SCORE_NAME, shownScore, shownWord, strainWord } from "@/lib/strain-bands";
 
 // The picture a pasted vitals.run link shows. The number is the saved real night the demo opens on, never typed in.
-export const alt = "Vitals: heart disease takes years, start tonight. A Heart Strain gauge from one real night on a Sensor Bio band.";
+export const alt = "Vitals: heart disease takes years, start tonight. A Recovery gauge from one real night on a Sensor Bio band.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -51,12 +51,12 @@ export default async function Image() {
         <div style={{ display: "flex", position: "relative", width: 360, height: 360 }}>
           <svg width="360" height="360" viewBox="0 0 360 360">
             <path d={arc(0, 1)} fill="none" stroke={TRACK} strokeWidth="24" strokeLinecap="round" />
-            <path d={arc(0, Math.max(0.01, strain / 100))} fill="none" stroke={tone} strokeWidth="24" strokeLinecap="round" />
+            <path d={arc(0, Math.max(0.01, shownScore(strain) / 100))} fill="none" stroke={tone} strokeWidth="24" strokeLinecap="round" />
           </svg>
           <div style={{ position: "absolute", top: 0, left: 0, width: 360, height: 360, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-            <div style={{ display: "flex", fontSize: 22, color: QUIET }}>Heart Strain</div>
-            <div style={{ display: "flex", fontSize: 128, fontWeight: 700, lineHeight: 1, letterSpacing: -4 }}>{strain}</div>
-            <div style={{ display: "flex", marginTop: 6, fontSize: 28, fontWeight: 700, color: tone }}>{word}</div>
+            <div style={{ display: "flex", fontSize: 22, color: QUIET }}>{SCORE_NAME}</div>
+            <div style={{ display: "flex", fontSize: 128, fontWeight: 700, lineHeight: 1, letterSpacing: -4 }}>{shownScore(strain)}</div>
+            <div style={{ display: "flex", marginTop: 6, fontSize: 28, fontWeight: 700, color: tone }}>{shownWord(strain)}</div>
           </div>
         </div>
       </div>

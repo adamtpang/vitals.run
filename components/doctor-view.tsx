@@ -53,9 +53,9 @@ export function DoctorView({ profile, base, demo }: { profile: Profile; base: st
           </h2>
           <dl className="mt-4 grid gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-line bg-raised p-4">
-              <dt className="text-sm text-muted">Heart Strain, {dayLabel(date)}</dt>
-              <dd className="num mt-2 text-4xl font-semibold tracking-tight">{score.heartStrain}</dd>
-              <dd className="mt-1 text-xs text-muted">A 0 to 100 wellness index against your own recent normal.</dd>
+              <dt className="text-sm text-muted">Recovery, {dayLabel(date)}</dt>
+              <dd className="num mt-2 text-4xl font-semibold tracking-tight">{100 - score.heartStrain}</dd>
+              <dd className="mt-1 text-xs text-muted">A 0 to 100 wellness index against your own recent normal. Higher is better.</dd>
             </div>
             <div className="rounded-2xl border border-line bg-raised p-4">
               <dt className="text-sm text-muted">Top lever</dt>
@@ -120,7 +120,7 @@ export function DoctorView({ profile, base, demo }: { profile: Profile; base: st
           <p className="mt-3 leading-relaxed text-muted">
             Clinical risk calculators need both, along with your age, history and a few lab values. The American Heart
             Association publishes one, the AHA PREVENT calculator. A clinician can run it with you. Vitals cannot, and a
-            Heart Strain number is not a substitute for it.
+            Recovery number is not a substitute for it.
           </p>
           <a
             href={PREVENT_URL}

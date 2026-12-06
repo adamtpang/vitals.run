@@ -7,7 +7,7 @@ const KEY = "vitals:admin";
 const WHY: Record<string, string> = {
   "alerts-off": "Alerts are off in this build. The VAPID keys are not set.",
   "no-store": "There is nowhere to keep subscriptions. The KV store is not set.",
-  "no-subscription": "No phone has turned on strain alerts from the demo profile yet.",
+  "no-subscription": "No phone has turned on hard-night alerts from the demo profile yet.",
   "push-failed": "The push service did not accept it.",
 };
 

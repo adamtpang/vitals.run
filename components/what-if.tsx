@@ -13,6 +13,7 @@ import {
 import { HowDrawer } from "@/components/how-drawer";
 import { StrainRing, TONE_TEXT, strainTone } from "@/components/strain-ring";
 import { whatIfKey, type WhatIfTable } from "@/lib/forecast";
+import { SCORE_NAME, shownScore } from "@/lib/strain-bands";
 
 type WhatIf = {
   table: WhatIfTable;
@@ -106,7 +107,7 @@ export function WhatIfNumber({
   const { table, on, reset } = whatIf;
   const imagined = on.size > 0;
   const target = table.results[whatIfKey(on)] ?? table.real;
-  const shown = useCounted(target);
+  const shown = useCounted(shownScore(target));
   const phrases = table.signals
     .filter((s) => on.has(s.metric))
     .map((s) => s.phrase);
@@ -141,7 +142,7 @@ export function WhatIfNumber({
         {imagined ? (
           <span>
             <span className="font-semibold text-ink">
-              {table.real} becomes {target}
+              {shownScore(table.real)} becomes {shownScore(target)}
             </span>{" "}
             if {joinPhrases(phrases)} {phrases.length > 1 ? "were" : "was"} at
             your normal. Arithmetic on this night, not a promise.
@@ -172,7 +173,7 @@ export function WhatIfSwitch({
       type="button"
       role="switch"
       aria-checked={checked}
-      aria-label={`Show Heart Strain with ${signal.phrase} at my normal`}
+      aria-label={`Show ${SCORE_NAME} with ${signal.phrase} at my normal`}
       data-whatif-switch={metric}
       onClick={() => {
         whatIf.toggle(metric);
@@ -191,7 +192,7 @@ export function WhatIfSwitch({
       At my normal
       {/* The forecast for this one signal on its own. Flipping the switch shows it on the ring, with the "not a promise" line. */}
       <span className="num ml-auto font-normal text-muted" data-forecast={metric}>
-        would be {whatIf.table.results[metric]}
+        would be {shownScore(whatIf.table.results[metric])}
       </span>
     </button>
   );

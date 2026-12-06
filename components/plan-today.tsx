@@ -7,6 +7,7 @@ import { TONE_TEXT, strainTone } from "@/components/strain-ring";
 import { shortWeekday } from "@/lib/format";
 import type { Plan, PlanGroup } from "@/lib/plan";
 import { dayShare, lastDays, planStart } from "@/lib/plan-progress";
+import { SCORE_NAME, shownScore } from "@/lib/strain-bands";
 
 export const NOT_STARTED = "Starts the day you tick your first item.";
 
@@ -20,7 +21,7 @@ function GroupHead({ group }: { group: PlanGroup }) {
       <p className="flex items-baseline justify-between gap-3">
         <span className="text-sm font-semibold">For {phrase(signal.label)}</span>
         <span className="num shrink-0 rounded-full bg-rose-soft px-2.5 py-0.5 text-xs font-semibold text-rose" data-plan-points>
-          up to &minus;{signal.points}
+          up to +{signal.points}
         </span>
       </p>
       <details className="text-sm leading-relaxed text-muted">
@@ -46,7 +47,7 @@ function GroupHead({ group }: { group: PlanGroup }) {
 }
 
 // Today's habits, whatever day today is, grouped under the signal each is aimed at, with the last seven days under them.
-// The points are what the number would lose if a signal sat at this person's normal. Ticking a box never claims them.
+// The points are what the number would gain if a signal sat at this person's normal. Ticking a box never claims them.
 export function PlanToday({ plan }: { plan: Plan }) {
   const { done, saved, today, toggle } = useCheckins();
   const ids = plan.groups.flatMap((group) => group.items.map((item) => item.id));
@@ -75,12 +76,12 @@ export function PlanToday({ plan }: { plan: Plan }) {
         <div className="mb-5 border-b border-line pb-5" data-plan-target>
           <p className="text-xs font-semibold tracking-[0.08em] text-rose uppercase">First target</p>
           <p className="num mt-1 flex items-center gap-3 text-4xl font-semibold tracking-tight">
-            <span className="text-muted">{plan.real}</span>
+            <span className="text-muted">{shownScore(plan.real)}</span>
             <ArrowRight className="size-6 text-muted" aria-hidden />
-            <span className={TONE_TEXT[strainTone(plan.first)]}>{plan.first}</span>
+            <span className={TONE_TEXT[strainTone(plan.first)]}>{shownScore(plan.first)}</span>
           </p>
           <p className="mt-1 text-xs leading-relaxed text-muted">
-            Heart Strain if {phrase(top.label)} returns to your normal. Arithmetic on this night, not a promise.
+            {SCORE_NAME} if {phrase(top.label)} returns to your normal. Arithmetic on this night, not a promise.
           </p>
         </div>
       )}
@@ -138,7 +139,7 @@ export function PlanToday({ plan }: { plan: Plan }) {
 
       {plan.uncovered.length > 0 && (
         <p className="mt-5 text-xs leading-relaxed text-muted" data-plan-uncovered>
-          No habit here for {plan.uncovered.map((s) => `${phrase(s.label)} (up to \u2212${s.points})`).join(" or ")}. We found no trial showing a habit moves it.
+          No habit here for {plan.uncovered.map((s) => `${phrase(s.label)} (up to +${s.points})`).join(" or ")}. We found no trial showing a habit moves it.
         </p>
       )}
 

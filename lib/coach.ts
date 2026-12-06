@@ -14,7 +14,7 @@ const MEDICAL =
   /a-?fib|atrial|arrhythm|heart attack|cardiac arrest|stroke|chest (pain|tight|pressure)|faint|pass(ed|ing)? out|black(ed)? out|short(ness)? of breath|can'?t breathe|trouble breathing|palpitation|dizz|\bnumb(ness)?\b|symptom|diagnos|\bmeds?\b|medic|pill|dose|statin|beta.?blocker|prescri|percent risk|my risk|chance (of|that|i)|am i (dying|going to die|ok|okay|sick)|heart disease|hypertension|blood pressure|emergency|hospital|\ber\b|serious|dangerous|worr(y|ied|ying)|doctor|should i be (scared|concerned)|do i have|have i got|apn(o)?ea|\bcondition\b|disease|disorder|illness|cancer|diabet|cholesterol|supplement|life expectancy|how long will i live/i;
 
 export const CLINICIAN_TEXT =
-  "That is a medical question, and Vitals cannot answer it. Vitals is a wellness strain index built from your band. It cannot assess symptoms, conditions, medicines, or personal risk. Please contact a clinician about this. If you have chest pain, fainting, or severe shortness of breath, call emergency care now.";
+  "That is a medical question, and Vitals cannot answer it. Vitals is a wellness index built from your band. It cannot assess symptoms, conditions, medicines, or personal risk. Please contact a clinician about this. If you have chest pain, fainting, or severe shortness of breath, call emergency care now.";
 
 function leverSentence(metric: MetricId): string {
   const source = citation(METRICS[metric].citationId);
@@ -25,25 +25,25 @@ export function isMedicalQuestion(prompt: string): boolean {
   return MEDICAL.test(prompt);
 }
 
-const WHAT_IF = /what if|if i |predict|forecast|get (me|it|my)|how (low|much|far)|improve|lower (my|the|it)|bring (it|my)|drop|move (my|the|it)/;
+const WHAT_IF = /what if|if i |predict|forecast|get (me|it|my)|how (low|high|much|far)|improve|raise (my|the|it)|lower (my|the|it)|bring (it|my)|drop|move (my|the|it)/;
 const WHY_NUMBER = /why (did|do|is|am|was).*(number|score|strain|\d)|how (is|was|did).*(made|calculated|worked out|scored|work)|rubric|weight|formula|break ?down|explain (my|the|this) (number|score)/;
 
-/** "Heart Strain 72 is a weighted sum..." in plain words, from the signals that went into it. */
+/** "Recovery 28 is 100 minus a weighted sum..." in plain words, from the signals that went into it. */
 function whyNumber(context: CoachContext): string {
   const moved = context.signals.filter((s) => s.z > 0);
   const parts = moved.slice(0, 3).map((s) => {
     const reading = s.value && s.normal ? ` was ${s.value} against your normal of ${s.normal}` : " sat on the wrong side of your normal";
     return `${s.label}${reading}, ${s.z.toFixed(1)} times your usual night-to-night swing, and it counts ${s.weightPct}%.`;
   });
-  const lead = `Heart Strain ${context.strain} is a weighted sum of how far each signal sat from your own normal.`;
+  const lead = `Recovery ${100 - context.strain} is 100 minus a weighted sum of how far each signal sat from your own normal.`;
   if (parts.length === 0) return `${lead} Nothing sat on the wrong side of your normal that night.`;
-  return `${lead} ${parts.join(" ")} Each weight comes from a published study. 0 means every signal sat at your normal. The scale is ours, not a published risk score.`;
+  return `${lead} ${parts.join(" ")} Each weight comes from a published study. 100 means every signal sat at your normal or better. The scale is ours, not a published risk score.`;
 }
 
 /** The what-if, read off the same arithmetic as the number. */
 function whatIf(context: CoachContext): string {
-  if (context.forecast.length === 0) return `Heart Strain is ${context.strain} and nothing sat on the wrong side of your normal, so there is no single signal to move.`;
-  const lines = context.forecast.slice(0, 3).map((f) => `If ${f.label.toLowerCase().replace("hrv", "HRV")} returns to your normal, Heart Strain goes from ${context.strain} to ${f.to}.`);
+  if (context.forecast.length === 0) return `Recovery is ${100 - context.strain} and nothing sat on the wrong side of your normal, so there is no single signal to move.`;
+  const lines = context.forecast.slice(0, 3).map((f) => `If ${f.label.toLowerCase().replace("hrv", "HRV")} returns to your normal, Recovery goes from ${100 - context.strain} to ${100 - f.to}.`);
   return `${lines.join(" ")} This is arithmetic on your own night, not a promise. Vitals does not know how fast your body responds, which is what the game plan and your own nights are for.`;
 }
 

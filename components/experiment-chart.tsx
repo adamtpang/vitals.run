@@ -22,7 +22,7 @@ type Props = {
   max?: number;
   baseline?: number;
   main?: boolean;
-  /** The values are Heart Strain, so each dot takes its band's colour. */
+  /** The values are Recovery (100 minus strain), so each dot takes its band's colour. */
   status?: boolean;
 };
 
@@ -114,7 +114,7 @@ export function TrendChart({ title, points, crash, experiment, height = 200, min
               cy={yAt(p.value as number)}
               r={main ? 5 : 4}
               strokeWidth="2"
-              className={status ? DOT[strainWord(p.value as number)] : "fill-ink stroke-ink"}
+              className={status ? DOT[strainWord(100 - (p.value as number))] : "fill-ink stroke-ink"}
             />
             <text x={xAt(p.i, n)} y={yAt(p.value as number) - 10} textAnchor="middle" className="num fill-ink text-[13px]">
               {p.value}

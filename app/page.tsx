@@ -8,7 +8,8 @@ import { CITATIONS } from "@/lib/citations";
 import { getProfile } from "@/lib/profile-source";
 import { actionForLever } from "@/lib/protocol";
 import { roomFor } from "@/lib/room-source";
-import { METRICS, strainWord } from "@/lib/score";
+import { METRICS } from "@/lib/score";
+import { SCORE_NAME, shownScore, shownWord } from "@/lib/strain-bands";
 import { PRESENTER_KEY } from "@/lib/tokens";
 import { loopingPulse, tracePath } from "@/lib/waveform";
 
@@ -121,10 +122,10 @@ export default async function Landing() {
                 <span>{profile.morning.title}</span>
                 <DataChip profile={profile} />
               </div>
-              <StrainRing strain={score.heartStrain} word={strainWord(score.heartStrain)} className="mx-auto mt-3 w-44 xl:w-48" />
+              <StrainRing strain={score.heartStrain} word={shownWord(score.heartStrain)} className="mx-auto mt-3 w-44 xl:w-48" />
               <p className="mt-2 text-center text-sm leading-snug font-semibold">
-                Heart Strain {score.heartStrain}
-                {room.percentWorse !== null && <>, higher than {room.percentWorse}% of other bands</>}.
+                {SCORE_NAME} {shownScore(score.heartStrain)}
+                {room.percentWorse !== null && <>, lower than {room.percentWorse}% of other bands</>}.
               </p>
               <div className="featured mt-4 rounded-2xl p-3.5">
                 <p className="text-xs text-muted">Change this first</p>

@@ -7,7 +7,7 @@ import { METRICS, type MetricId, type NightScore } from "./score";
 export type AreaId = "recovery" | "sleep" | "movement";
 
 export const AREAS: Record<AreaId, { label: string; metrics: MetricId[] }> = {
-  recovery: { label: "Recovery", metrics: ["hrv", "rhr", "resp", "spo2", "hrDip"] },
+  recovery: { label: "Heart", metrics: ["hrv", "rhr", "resp", "spo2", "hrDip"] },
   sleep: { label: "Sleep", metrics: ["sleepDuration", "sleepRegularity"] },
   movement: { label: "Movement", metrics: ["steps"] },
 };

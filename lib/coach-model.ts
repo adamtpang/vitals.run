@@ -30,14 +30,14 @@ export function coachFacts(context: CoachContext, levers: MetricId[], protocol: 
     const off = s.z > 0 ? `${s.z.toFixed(1)}x their usual night-to-night swing on the wrong side` : "at or better than their normal";
     return `- ${s.label}: ${reading}; ${off}; counts ${s.weightPct}% of the number.`;
   });
-  const forecast = context.forecast.map((f) => `- If ${f.label} returns to their normal: Heart Strain ${context.strain} becomes ${f.to}.`);
+  const forecast = context.forecast.map((f) => `- If ${f.label} returns to their normal: Recovery ${100 - context.strain} becomes ${100 - f.to}.`);
   const studies = levers.map((metric) => {
     const source = citation(METRICS[metric].citationId);
     return `- ${METRICS[metric].label}: ${shortRef(source)}, ${source.hrLabel}. ${source.population}. Caveat: ${source.caveat}`;
   });
   return [
     ...(night ? [`The night being shown: ${night}. It may not be last night, so say "that night", never "last night" or "today".`] : []),
-    `Heart Strain for this night: ${context.strain} out of 100 (0 is calm, every signal at this person's own normal).`,
+    `Recovery for this night: ${100 - context.strain} out of 100 (higher is better, 100 means every signal at this person's own normal or better).`,
     "Signals that went into it:",
     ...signals,
     "What-if arithmetic (not a promise, only what the number would be):",
@@ -50,9 +50,9 @@ export function coachFacts(context: CoachContext, levers: MetricId[], protocol: 
 }
 
 export function coachSystemPrompt(facts: string): string {
-  return `You are the coach inside Vitals, a wellness app that reads a wrist band and shows one number, Heart Strain.
+  return `You are the coach inside Vitals, a wellness app that reads a wrist band and shows one number, Recovery. Higher is better.
 
-Heart Strain is a weighted sum of how far each overnight signal sat from this person's own normal. The weights come from published population studies. It is a wellness strain index. It is not a medical device, not a validated risk score and not a diagnosis.
+Recovery is 100 minus a weighted sum of how far each overnight signal sat from this person's own normal. It is Vitals' own number, not the band maker's recovery score. The weights come from published population studies. It is a wellness strain index. It is not a medical device, not a validated risk score and not a diagnosis.
 
 Everything you know about this person is below. Use only these numbers. Never invent a number, a study, a percentile or a prediction. If the answer is not in the facts, say you do not have it.
 

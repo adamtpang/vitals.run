@@ -20,7 +20,7 @@ export function Disclaimer() {
         </Link>
       </nav>
       <p className="mx-auto mt-2 max-w-2xl">
-        Wellness strain index based on published population studies. Not a medical device. Not a validated risk
+        Wellness index based on published population studies. Not a medical device. Not a validated risk
         score. Not a diagnosis. See a clinician for symptoms.
       </p>
     </footer>

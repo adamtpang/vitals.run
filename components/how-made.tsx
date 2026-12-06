@@ -5,6 +5,7 @@ import type { Profile } from "@/lib/profile";
 import { SIGNAL_UNIT as UNIT, showSignal as show } from "@/lib/forecast";
 import { LEVER_WHY } from "@/lib/lever-copy";
 import { METRICS, type MetricId } from "@/lib/score";
+import { SCORE_NAME, shownScore } from "@/lib/strain-bands";
 
 /**
  * What is inside the sheet behind the number: every signal that went into it, this band's own normal,
@@ -34,10 +35,10 @@ export function HowMade({ profile }: { profile: Profile }) {
     <div data-how-body>
       <p className="text-xs font-semibold tracking-[0.08em] text-ember uppercase">How this number was made</p>
       <h2 id="how-title" className="display mt-2 pr-10 text-2xl leading-tight font-semibold text-ivory sm:text-3xl">
-        Heart Strain <span className="num">{score.heartStrain}</span>, {dayLabel(date)}
+        {SCORE_NAME} <span className="num">{shownScore(score.heartStrain)}</span>, {dayLabel(date)}
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-ivory/80">
-        Each signal is compared with this band&apos;s own normal. The further it sits on the wrong side, the more it adds.
+        Each signal is compared with this band&apos;s own normal. The further it sits on the wrong side, the more it takes off.
         How much each signal counts comes from a published study.
       </p>
 
@@ -83,7 +84,7 @@ export function HowMade({ profile }: { profile: Profile }) {
         {live
           ? `Read from ${profile.device} at ${clockLabel(profile.syncedAt as string)}. Daily summaries only, read-only.`
           : `One real week from one ${profile.device} band, saved with the app.`}{" "}
-        Strain is the weighted sum, scaled from 0 (calm) to 100. The scale is ours, not a published risk score, and not a
+        {SCORE_NAME} is 100 minus the weighted sum, so 100 is a night at your normal or better. The scale is ours, not a published risk score, and not a
         diagnosis.
       </p>
     </div>
