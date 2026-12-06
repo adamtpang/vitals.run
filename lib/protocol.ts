@@ -10,7 +10,10 @@ export type Action = { id: ActionId; line: string };
 /** What a trial found the habit does to a signal the band measures. Never a claim about disease. */
 export type Evidence = { line: string; href: string };
 
-type Rule = Action & { appliesTo: MetricId[] | "any"; evidence?: Evidence[] };
+/** How many nights the trial behind a habit took to see its signal move. Taken from the evidence lines below, never a promise. */
+export type When = { nights: number; note: string };
+
+type Rule = Action & { appliesTo: MetricId[] | "any"; evidence?: Evidence[]; when?: When };
 
 // In priority order. A habit is aimed only at signals a trial showed it moves (docs/context/evidence-pass.md, part 2).
 // Every figure in an evidence line was read from the linked paper on Dec 6, 2026.
@@ -20,6 +23,7 @@ const RULES: Rule[] = [
     id: "no-late",
     line: "No late alcohol",
     appliesTo: ["rhr", "hrv"],
+    when: { nights: 1, note: "The trial saw it the same night." },
     evidence: [
       {
         line: "In a randomized crossover trial of 31 adults, a heavy evening dose raised sleeping heart rate from 56 to 65 bpm that night.",
@@ -35,6 +39,7 @@ const RULES: Rule[] = [
     id: "wake",
     line: "Same wake time, within 30 minutes",
     appliesTo: ["sleepRegularity", "hrv"],
+    when: { nights: 12, note: "The trial ran 12 nights." },
     evidence: [
       {
         line: "In a randomized crossover trial of 16 adults, 12 nights on a regular schedule cut night-to-night sleep variability from 57 to 31 minutes. Morning HRV rose from 34 to 42 ms, measured in a lab, not overnight.",
@@ -46,6 +51,7 @@ const RULES: Rule[] = [
     id: "lights-out",
     line: "Lights out by 10:00 PM",
     appliesTo: ["sleepDuration"],
+    when: { nights: 14, note: "The trial saw it within two weeks." },
     evidence: [
       {
         line: "In a randomized trial of 80 short sleepers, a longer time in bed added about 1.2 hours of sleep a night within two weeks.",
@@ -57,6 +63,7 @@ const RULES: Rule[] = [
     id: "no-caffeine",
     line: "No caffeine after 2:00 PM",
     appliesTo: ["sleepDuration"],
+    when: { nights: 1, note: "The studies measured the same night." },
     evidence: [
       {
         line: "Across 24 crossover studies, caffeine cut that night's sleep by about 45 minutes.",
@@ -68,6 +75,7 @@ const RULES: Rule[] = [
     id: "no-hard",
     line: "No hard training",
     appliesTo: ["rhr"],
+    when: { nights: 1, note: "The trial saw it the same night." },
     evidence: [
       {
         line: "In a crossover trial of 8 runners, a hard interval session raised sleeping heart rate that night to 50 bpm, against 47 after an easy one.",
@@ -79,6 +87,7 @@ const RULES: Rule[] = [
     id: "steps",
     line: "7,000 easy steps",
     appliesTo: ["steps"],
+    when: { nights: 120, note: "The trials measured the first four months." },
     evidence: [
       {
         line: "Across randomized trials, people given a step counter walked about 1,100 more steps a day over the first four months.",
@@ -121,6 +130,11 @@ export function targetsOf(id: string): MetricId[] {
 /** The studies behind a habit. Empty when there are none. */
 export function evidenceFor(id: string): Evidence[] {
   return RULES.find((r) => r.id === id)?.evidence ?? [];
+}
+
+/** How soon the trial behind a habit saw its signal move. Undefined when there is no trial. */
+export function whenFor(id: string): When | undefined {
+  return RULES.find((r) => r.id === id)?.when;
 }
 
 /** The one action line a lever card shows. */

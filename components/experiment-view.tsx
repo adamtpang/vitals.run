@@ -4,6 +4,7 @@ import { TabBar } from "@/components/tab-bar";
 import { CheckinsProvider } from "@/components/checkins";
 import { EffectList } from "@/components/effect-list";
 import { PlanEffect } from "@/components/plan-effect";
+import { PlanMonth } from "@/components/plan-month";
 import { PlanToday } from "@/components/plan-today";
 import { ArrowRight, Stethoscope } from "lucide-react";
 import { Chip } from "@/components/chip";
@@ -46,6 +47,7 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
         <p className="mt-3 px-1 text-xs leading-relaxed text-muted" data-plan-limit>
           The studies tie each signal to heart health in large groups. Whether a habit moves your signal is what your own nights show.
         </p>
+        <PlanMonth plan={plan} />
       </div>
 
       <section className="surface mt-10 rounded-3xl p-5 xl:grid xl:grid-cols-[1.25fr_1fr] xl:gap-x-12 xl:p-8">
