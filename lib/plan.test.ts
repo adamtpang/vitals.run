@@ -8,17 +8,27 @@ describe("the game plan", () => {
   const profile = getFixtureProfile();
   const plan = planFor(profile.morning.score, profile.protocol);
 
+  const signals = plan.groups.flatMap((g) => (g.signal ? [g.signal] : []));
+
   it("takes every point figure from the what-if table", () => {
     const table = whatIfTable(profile.morning.score);
-    expect(plan.signals.length).toBeGreaterThan(0);
-    for (const signal of plan.signals) expect(signal.points).toBe(table.real - table.results[whatIfKey([signal.metric])]);
+    expect(signals.length).toBeGreaterThan(0);
+    for (const signal of signals) expect(signal.points).toBe(table.real - table.results[whatIfKey([signal.metric])]);
+    expect(plan.real).toBe(table.real);
+    expect(plan.first).toBe(table.results[whatIfKey([signals[0].metric])]);
+    expect(plan.first).toBeLessThan(plan.real);
   });
 
-  it("ranks signals by points and keeps all four habits", () => {
-    const points = plan.signals.map((s) => s.points);
+  it("ranks groups by points, keeps all four habits once, and gives each an emoji", () => {
+    const points = signals.map((s) => s.points);
     expect(points).toEqual([...points].sort((a, b) => b - a));
-    expect(plan.items.map((i) => i.id).sort()).toEqual(profile.protocol.map((a) => a.id).sort());
-    expect(plan.items[0].target?.metric).toBe(plan.signals[0].metric);
+    const items = plan.groups.flatMap((g) => g.items);
+    expect(items.map((i) => i.id).sort()).toEqual(profile.protocol.map((a) => a.id).sort());
+    expect(items.every((i) => i.emoji.length > 0)).toBe(true);
+  });
+
+  it("spreads habits so more than one signal is covered", () => {
+    expect(signals.length).toBeGreaterThan(1);
   });
 
   it("names no calendar date", () => {

@@ -13,11 +13,32 @@ import type { Baseline } from "./score";
 /** A signal that is off normal, and the points of Heart Strain it accounts for on this night. */
 export type PlanSignal = { metric: MetricId; label: string; points: number; why: string; study: string; href: string };
 
-export type PlanItem = { id: string; line: string; target?: { metric: MetricId; label: string } };
+export type PlanItem = { id: string; line: string; emoji: string };
 
-export type Plan = { real: number; signals: PlanSignal[]; items: PlanItem[] };
+/** Habits aimed at one signal. The last group has no signal: habits that apply to everyone. */
+export type PlanGroup = { signal?: PlanSignal; items: PlanItem[] };
 
-/** Signals ranked by points, and the habits ranked by the signal each is aimed at. Points come from the what-if table. */
+export type Plan = {
+  /** The night's real Heart Strain. */
+  real: number;
+  /** Heart Strain with only the biggest signal in the plan back at this person's normal. Arithmetic, not a forecast of what a habit does. */
+  first: number;
+  groups: PlanGroup[];
+};
+
+const EMOJI: Record<string, string> = {
+  "lights-out": "🌙",
+  wake: "⏰",
+  steps: "🚶",
+  "no-hard": "🧘",
+  "no-late": "☕",
+  wear: "⌚",
+};
+
+/**
+ * Habits grouped under the signal each is aimed at, biggest signal first. Every point figure comes from the what-if table.
+ * A habit that could serve several signals goes to one no other habit covers yet, so the plan reaches as much of the number as it can.
+ */
 export function planFor(score: NightScore, protocol: Action[]): Plan {
   const table = whatIfTable(score);
   const signals: PlanSignal[] = table.signals
@@ -35,16 +56,21 @@ export function planFor(score: NightScore, protocol: Action[]): Plan {
     .filter((signal) => signal.points > 0)
     .sort((a, b) => b.points - a.points);
 
-  const worth = (metric: MetricId) => signals.find((s) => s.metric === metric)?.points ?? 0;
-  const items = protocol.map((action, order) => {
-    const aimed = targetsOf(action.id)
-      .filter((metric) => worth(metric) > 0)
-      .sort((a, b) => worth(b) - worth(a))[0];
-    const item: PlanItem = { id: action.id, line: action.line, ...(aimed ? { target: { metric: aimed, label: METRICS[aimed].label } } : {}) };
-    return { item, points: aimed ? worth(aimed) : 0, order };
-  });
-  items.sort((a, b) => b.points - a.points || a.order - b.order);
-  return { real: table.real, signals, items: items.map((entry) => entry.item) };
+  const bySignal = new Map<MetricId, PlanItem[]>();
+  const basics: PlanItem[] = [];
+  for (const action of protocol) {
+    const item: PlanItem = { id: action.id, line: action.line, emoji: EMOJI[action.id] ?? "✅" };
+    const aims = targetsOf(action.id);
+    const candidates = signals.filter((s) => aims.includes(s.metric));
+    const aimed = candidates.find((s) => !bySignal.has(s.metric)) ?? candidates[0];
+    if (!aimed) basics.push(item);
+    else bySignal.set(aimed.metric, [...(bySignal.get(aimed.metric) ?? []), item]);
+  }
+
+  const groups: PlanGroup[] = signals.filter((s) => bySignal.has(s.metric)).map((signal) => ({ signal, items: bySignal.get(signal.metric) as PlanItem[] }));
+  if (basics.length > 0) groups.push({ items: basics });
+  const top = groups[0]?.signal;
+  return { real: table.real, first: top ? table.real - top.points : table.real, groups };
 }
 
 /** A band's own normal in the shape the progress code reads. */

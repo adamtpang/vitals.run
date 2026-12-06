@@ -396,6 +396,40 @@ body:has([data-tabbar]) {
   transition: transform 300ms var(--ease-out-calm);
 }
 
+/* Game plan rows: the emoji sits grey until its box is ticked, then wakes up. */
+.plan-row:active {
+  transform: scale(0.985);
+}
+
+.plan-emoji {
+  filter: grayscale(1);
+  opacity: 0.5;
+  transition:
+    transform 260ms var(--ease-out-calm),
+    filter 200ms var(--ease-out-calm),
+    opacity 200ms var(--ease-out-calm);
+}
+
+.plan-row:has(:checked) .plan-emoji {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.22) rotate(-6deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-row:active {
+    transform: none;
+  }
+
+  .plan-emoji {
+    transition: none;
+  }
+
+  .plan-row:has(:checked) .plan-emoji {
+    transform: none;
+  }
+}
+
 .check-row {
   transition:
     background-color 150ms var(--ease-out-calm),

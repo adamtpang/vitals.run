@@ -4,39 +4,14 @@ import { CheckinsProvider } from "@/components/checkins";
 import { EffectList } from "@/components/effect-list";
 import { PlanEffect } from "@/components/plan-effect";
 import { PlanToday } from "@/components/plan-today";
-import { ArrowRight, ArrowUpRight, Stethoscope } from "lucide-react";
+import { ArrowRight, Stethoscope } from "lucide-react";
 import { Chip } from "@/components/chip";
 import { TrendChart, type ChartPoint } from "@/components/experiment-chart";
 import { EFFECT_CUTS, EFFECT_NOTE } from "@/lib/effect-size";
 import { DataChip } from "@/components/data-chip";
 import { crashRows } from "@/lib/experiment-effects";
-import { normalOf, planFor, type PlanSignal } from "@/lib/plan";
+import { normalOf, planFor } from "@/lib/plan";
 import type { Profile, ScoredDay } from "@/lib/profile";
-
-/** One signal that is off normal: what it is worth tonight, and the study behind its weight. */
-function SignalRow({ signal, real }: { signal: PlanSignal; real: number }) {
-  return (
-    <li className="py-4" data-plan-signal={signal.metric}>
-      <p className="flex items-baseline justify-between gap-3">
-        <span className="text-lg font-semibold tracking-tight">{signal.label}</span>
-        <span className="num shrink-0 text-sm text-muted">
-          up to <span className="text-base font-semibold text-ink">{signal.points}</span> of {real}
-        </span>
-      </p>
-      <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-track" aria-hidden>
-        <span className="block h-full origin-left rounded-full bg-rose" style={{ transform: `scaleX(${signal.points / real})` }} />
-      </span>
-      <details className="mt-1 text-sm leading-relaxed text-muted">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-4">Why it counts</summary>
-        <p>{signal.why}</p>
-        <a href={signal.href} target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-11 items-center gap-1 underline underline-offset-4 hover:text-ink">
-          {signal.study}
-          <ArrowUpRight className="size-3.5" aria-hidden />
-        </a>
-      </details>
-    </li>
-  );
-}
 
 export function ExperimentView({ profile, base, token, demo }: { profile: Profile; base: string; token: string; demo: boolean }) {
   const days = profile.days.filter((d) => d.score);
@@ -64,26 +39,11 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
       <h1 className="display mt-6 text-4xl xl:text-6xl">Game plan</h1>
       <p className="mt-2 text-muted">Built from your number. Start any day.</p>
 
-      <div className="mt-8 grid gap-6 xl:grid-cols-2 xl:items-start">
-        <section aria-labelledby="signals-title" data-plan-signals>
-          <h2 id="signals-title" className="text-xs font-semibold tracking-[0.08em] text-rose uppercase">
-            {plan.signals.length > 0 ? `Where your ${plan.real} comes from` : "Nothing is off your normal"}
-          </h2>
-          {plan.signals.length > 0 ? (
-            <ol className="mt-1 divide-y divide-line border-b border-line">
-              {plan.signals.map((signal) => (
-                <SignalRow key={signal.metric} signal={signal} real={plan.real} />
-              ))}
-            </ol>
-          ) : (
-            <p className="mt-2 text-muted">Keep the four basics below.</p>
-          )}
-          <p className="mt-3 text-xs leading-relaxed text-muted" data-plan-limit>
-            Points are arithmetic on this night. The studies tie each signal to heart health in large groups. Whether a habit moves your signal is what your own nights
-            show.
-          </p>
-        </section>
-        <PlanToday items={plan.items} />
+      <div className="mt-8 xl:max-w-2xl">
+        <PlanToday plan={plan} />
+        <p className="mt-3 px-1 text-xs leading-relaxed text-muted" data-plan-limit>
+          The studies tie each signal to heart health in large groups. Whether a habit moves your signal is what your own nights show.
+        </p>
       </div>
 
       <section className="surface mt-10 rounded-3xl p-5 xl:grid xl:grid-cols-[1.25fr_1fr] xl:gap-x-12 xl:p-8">
