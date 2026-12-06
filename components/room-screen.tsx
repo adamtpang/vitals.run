@@ -1,6 +1,7 @@
 import { ViewTransition } from "react";
 import Link from "next/link";
 import { Chip } from "@/components/chip";
+import { DataPanel } from "@/components/data-panel";
 import { RoomBoard } from "@/components/room-board";
 import { TabBar } from "@/components/tab-bar";
 import { clockLabel } from "@/lib/format";
@@ -42,6 +43,7 @@ export function RoomScreen({ room, base }: { room: RoomContext; base: string }) 
         </p>
 
         <RoomBoard view={view} />
+        <DataPanel room={room} />
       </main>
 </ViewTransition>
       <TabBar base={base} active="room" />

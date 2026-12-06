@@ -136,7 +136,13 @@ export function buildProfile(realRows: DayRow[], meta: { source: Profile["source
     device: meta.device ?? DEFAULT_SOURCE.label,
     ...(meta.syncedAt ? { syncedAt: meta.syncedAt } : {}),
     days,
-    morning: { date: morningDate, score, title: `Worst night, ${dayLabel(morningDate)}`, baseline: FIXTURE_BASELINE },
+    morning: {
+      date: morningDate,
+      score,
+      // A pinned night is only called the worst while it still is.
+      title: morningDate === worstNight(days) ? `Worst night, ${dayLabel(morningDate)}` : `${dayLabel(morningDate)}, the night with the pulse recording`,
+      baseline: FIXTURE_BASELINE,
+    },
     pendingDays: pendingDates,
     protocol: protocolFor(score.levers.filter((l) => !l.nearBaseline).map((l) => l.metric)),
     room: {
@@ -231,7 +237,10 @@ export async function resolveProfile(env: LiveEnv, options: ProfileOptions = {})
   if (!reader) return getFixtureProfile();
   try {
     const rows = await reader.readDays({ firstDay: PRESENTER_SERIES[0].date, ...options });
-    return withPresenterBeats(buildProfile(rows, { source: "live", syncedAt: (options.now ?? new Date()).toISOString(), device: source.label }));
+    // The demo opens on the night the pulse was recorded, so the beats stay on screen after newer nights sync.
+    const recorded = PRESENTER_BEATS.hard.night;
+    const morning = rows.some((r) => r.date === recorded && (r.hrv !== undefined || r.rhr !== undefined)) ? recorded : undefined;
+    return withPresenterBeats(buildProfile(rows, { source: "live", morning, syncedAt: (options.now ?? new Date()).toISOString(), device: source.label }));
   } catch {
     return getFixtureProfile();
   }

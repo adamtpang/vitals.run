@@ -26,7 +26,7 @@ function CitationChip({ lever }: { lever: Lever }) {
       href={source.href}
       target="_blank"
       rel="noreferrer"
-      className="-mt-1 inline-flex min-h-11 items-center text-xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
+      className="inline-flex min-h-11 items-center text-xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
       title={`${source.population}. ${source.caveat}`}
     >
       {shortRef(source)} · {source.hrLabel.match(/\b(?:RR|HR) [\d.]+/)?.[0] ?? source.hrLabel}
@@ -53,8 +53,12 @@ function FirstLever({ lever, base, reading }: { lever: Lever; base: string; read
         <p className="num text-sm text-muted">{lever.nearBaseline || !reading ? "Near your normal" : <ReadingLine reading={reading} />}</p>
       </div>
       <OffNormalBar z={lever.z} />
+      <p className="mt-2 flex flex-wrap items-center gap-x-1.5 text-xs text-muted" data-first-source>
+        <span>Why it counts:</span>
+        <CitationChip lever={lever} />
+      </p>
       {!lever.nearBaseline && (
-        <p className="mt-5">
+        <p className="mt-3">
           <span className="block text-xs font-medium text-muted">Try tonight</span>
           <span className="mt-0.5 block text-lg font-semibold">{actionForLever(lever.metric).line}</span>
         </p>
@@ -67,9 +71,6 @@ function FirstLever({ lever, base, reading }: { lever: Lever; base: string; read
         See your game plan
         <ArrowRight className="size-4" aria-hidden />
       </Link>
-      <div className="mt-2">
-        <CitationChip lever={lever} />
-      </div>
     </li>
   );
 }
