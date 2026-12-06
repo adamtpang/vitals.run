@@ -12,13 +12,19 @@ import type { MetricId } from "@/lib/score";
 
 const PROMPTS = ["Why did I get this number?", "What if I fix my top lever?", "What should I do tonight?", "Which studies is this based on?", "Is this serious?"];
 
-const SCRIPTED_NOTE = "Scripted answers, worked out from your own numbers and the cited studies. No AI model runs in this build.";
+const NOTES = {
+  model: "Written by an AI model (Claude) from your own numbers and the cited studies. It can be wrong. Not medical advice.",
+  scripted: "Scripted answer, worked out from your own numbers and the cited studies. No AI model wrote this one.",
+  none: "Wellness only. Not medical advice.",
+} as const;
 
-type Turn = { id: number; question: string; reply: CoachReply };
+type Answer = CoachReply & { model?: boolean };
+type Turn = { id: number; question: string; reply: Answer | null };
 
-// The deterministic coach as a chat. Every answer comes from lib/coach.ts on the device, with no model call.
-// Medical questions get the clinician handoff.
-export function CoachPanel({ levers, protocol, context, chatOnly = false }: { levers: MetricId[]; protocol: Action[]; context?: CoachContext; chatOnly?: boolean }) {
+// The coach as a chat. With a link token it asks the server, where a model writes the answer from the band's
+// own numbers. Offline, or when the server has no model, the scripted answer from lib/coach.ts is used instead.
+// Medical questions get the clinician handoff and never reach a model.
+export function CoachPanel({ levers, protocol, context, chatOnly = false, token }: { levers: MetricId[]; protocol: Action[]; context?: CoachContext; chatOnly?: boolean; token?: string }) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const end = useRef<HTMLDivElement>(null);
@@ -27,11 +33,28 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false }: { le
     if (turns.length > 0) end.current?.scrollIntoView({ block: "nearest" });
   }, [turns.length]);
 
-  function ask(question: string) {
+  async function ask(question: string) {
     const text = question.trim().slice(0, 240);
-    if (!text) return;
-    setTurns((all) => [...all, { id: all.length, question: text, reply: localCoachReply(text, levers, context) }]);
+    if (!text || turns.some((t) => t.reply === null)) return;
+    const id = turns.length;
+    const history = turns.flatMap((t) => (t.reply && !t.reply.clinician ? [{ question: t.question, answer: t.reply.text }] : []));
+    setTurns((all) => [...all, { id, question: text, reply: null }]);
     setDraft("");
+    let reply: Answer = { ...localCoachReply(text, levers, context), model: false };
+    if (token) {
+      try {
+        const res = await fetch("/api/coach", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token, question: text, history }),
+          signal: AbortSignal.timeout(25_000),
+        });
+        if (res.ok) reply = (await res.json()) as Answer;
+      } catch {
+        // Offline or slow: the scripted answer above stands.
+      }
+    }
+    setTurns((all) => all.map((t) => (t.id === id ? { ...t, reply } : t)));
   }
 
   function submit(event: FormEvent) {
@@ -40,6 +63,9 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false }: { le
   }
 
   const used = new Set(turns.map((t) => t.question));
+  const busy = turns.some((t) => t.reply === null);
+  const last = [...turns].reverse().find((t) => t.reply && !t.reply.clinician)?.reply;
+  const source = last ? (last.model ? "model" : "scripted") : "none";
 
   return (
     <div className={chatOnly ? "mt-5 flex flex-col gap-5" : "mt-8 flex flex-col gap-6 xl:grid xl:grid-cols-[1fr_1.15fr] xl:items-start xl:gap-10"}>
@@ -69,9 +95,9 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false }: { le
               <p className="bubble-in ml-auto max-w-[85%] rounded-3xl rounded-br-lg bg-rose px-4 py-2.5 font-medium text-bg">
                 {turn.question}
               </p>
-              <Bubble clinician={turn.reply.clinician}>
-                <p className="leading-relaxed">{turn.reply.text}</p>
-                {turn.reply.citationIds.length > 0 && (
+              <Bubble clinician={turn.reply?.clinician ?? false} source={turn.reply ? (turn.reply.model ? "model" : "scripted") : "pending"}>
+                <p className="leading-relaxed">{turn.reply ? turn.reply.text : <span className="text-muted">Reading your numbers...</span>}</p>
+                {turn.reply && turn.reply.citationIds.length > 0 && (
                   <p className="mt-3 flex flex-wrap gap-2">
                     {turn.reply.citationIds.map((id) => {
                       const source = citation(id);
@@ -119,24 +145,26 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false }: { le
             />
             <button
               type="submit"
-              disabled={!draft.trim()}
+              disabled={!draft.trim() || busy}
               aria-label="Send"
               className="grid size-12 shrink-0 place-items-center rounded-full bg-rose text-bg disabled:bg-raised disabled:text-muted"
             >
               <ArrowUp className="size-5" strokeWidth={2.6} />
             </button>
           </form>
-          <p className="mt-3 text-xs text-muted">{SCRIPTED_NOTE}</p>
+          <p className="mt-3 text-xs text-muted" data-coach-note={source}>
+            {NOTES[source]}
+          </p>
         </div>
       </section>
     </div>
   );
 }
 
-function Bubble({ children, clinician = false }: { children: React.ReactNode; clinician?: boolean }) {
+function Bubble({ children, clinician = false, source }: { children: React.ReactNode; clinician?: boolean; source?: string }) {
   const Icon = clinician ? Stethoscope : HeartPulse;
   return (
-    <div className="bubble-in flex max-w-[92%] items-start gap-3" data-coach-reply>
+    <div className="bubble-in flex max-w-[92%] items-start gap-3" data-coach-reply data-coach-source={source}>
       <span className={`mt-1 grid size-8 shrink-0 place-items-center rounded-full ${clinician ? "bg-amber/15 text-amber" : "bg-teal-soft text-teal"}`}>
         <Icon className="size-4" aria-hidden />
       </span>

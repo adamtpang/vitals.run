@@ -12,6 +12,7 @@
     "evals": "tsx evals/run.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "lucide-react": "^1.88.0",
     "next": "16.5.0",
     "react": "19.3.1",

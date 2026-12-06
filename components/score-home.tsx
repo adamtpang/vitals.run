@@ -161,7 +161,7 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
               </p>
             )}
             <CoachDrawer>
-              <CoachPanel levers={adverse} protocol={profile.protocol} context={coachContext(profile)} chatOnly />
+              <CoachPanel levers={adverse} protocol={profile.protocol} context={coachContext(profile)} chatOnly token={demo ? DEMO_TOKEN : base.slice("/p/".length)} />
             </CoachDrawer>
             <AlertsButton token={demo ? DEMO_TOKEN : base.slice("/p/".length)} />
           </section>

@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+import { cleanHistory, coachFacts, coachSystemPrompt, violatesRules } from "./coach-model";
+import { coachContext } from "./forecast";
+import { getFixtureProfile } from "./profile";
+
+const profile = getFixtureProfile();
+const levers = profile.morning.score.levers.filter((l) => !l.nearBaseline).map((l) => l.metric);
+const facts = coachFacts(coachContext(profile), levers, profile.protocol);
+
+describe("what the model coach is told", () => {
+  it("carries the number, the what-if and the plan", () => {
+    expect(facts).toContain(`Heart Strain for this night: ${profile.morning.score.heartStrain}`);
+    expect(facts).toMatch(/becomes \d+/);
+    expect(facts).toContain(profile.protocol[0].line);
+  });
+
+  it("names nobody: no email, no id, no token", () => {
+    const prompt = coachSystemPrompt(facts);
+    expect(prompt).not.toMatch(/@[a-z0-9-]+\.[a-z]{2,}/i);
+    expect(prompt).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/i);
+    expect(prompt).not.toMatch(/[a-f0-9]{64}/);
+  });
+
+  it("states the hard limits", () => {
+    const prompt = coachSystemPrompt(facts);
+    expect(prompt).toMatch(/not a diagnosis/);
+    expect(prompt).toMatch(/contact a clinician/);
+  });
+});
+
+describe("checks on what the model says", () => {
+  it("rejects diagnostic and medicine lines", () => {
+    for (const line of [
+      "It sounds like you might have atrial fibrillation.",
+      "You are going to have a heart attack if this continues.",
+      "You could stop taking your statin for a week.",
+      "Your risk is about 30 percent.",
+    ]) {
+      expect(violatesRules(line), line).toBe(true);
+    }
+  });
+
+  it("allows a plain wellness answer", () => {
+    expect(violatesRules("Your overnight HRV was 25 against your normal of 45. If it returns to your normal, the number becomes 32. That is arithmetic, not a promise.")).toBe(false);
+  });
+});
+
+describe("history from the browser", () => {
+  it("keeps the last four turns and clamps them", () => {
+    const raw = Array.from({ length: 9 }, (_, i) => ({ question: `q${i}`.padEnd(500, "x"), answer: "a".repeat(5000) }));
+    const cleaned = cleanHistory(raw);
+    expect(cleaned).toHaveLength(4);
+    expect(cleaned[0].question.length).toBe(240);
+    expect(cleaned[0].answer.length).toBe(900);
+  });
+
+  it("drops anything that is not a turn", () => {
+    expect(cleanHistory("nope")).toEqual([]);
+    expect(cleanHistory([{ question: 1 }, null])).toEqual([]);
+  });
+});
