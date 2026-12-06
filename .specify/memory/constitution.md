@@ -5,10 +5,20 @@ hackathon. Submissions are due Sunday, December 6, 2026, 4:00 PM Central Time. D
 
 ## Core Principles
 
-### I. The three judging questions decide what gets built
+### I. The judging criteria decide what gets built
 
-Winners are chosen by majority vote of the judges after a 3 minute pitch and 2 minutes of questions.
-The kickoff deck (slide 7) gives three questions, with no weights:
+Three judges score after a 3 minute pitch and 2 minutes of questions. Two rubrics were published and
+they do not match. Which one the judges use is not stated.
+
+The Devpost rules give points. Each judge rates each criterion 1 to 5, the rating is scaled to the
+points, and the three judges are averaged. Ties go to the higher Creativity score.
+
+- Creativity: 35 points
+- SDK and biometric data: 25 points ("Using the Sensor Bio SDK/API is part of the judging.")
+- Working demo: 20 points
+- Polish: 20 points
+
+The kickoff deck (slide 7) gives three questions, with no weights, and says "majority vote":
 
 - Inventive: "Is it something new?"
 - Innovative: "Does it solve a real user problem?"
@@ -16,9 +26,13 @@ The kickoff deck (slide 7) gives three questions, with no weights:
 
 Rules:
 
-- Every spec MUST name which of the three questions it serves and the exact screen, sentence or tap
-  where a judge sees the answer, inside the 3 minute pitch or the 2 minute Q&A.
-- A spec that serves none of the three MUST be cut or deferred until after the event.
+- The Devpost points are the score sheet. The three questions are what the pitch has to answer.
+- Every spec MUST name the Devpost criterion it raises and the question it answers, and the exact
+  screen, sentence or tap where a judge sees it, inside the 3 minute pitch or the 2 minute Q&A.
+- When two specs compete for time, the one that raises more Devpost points for less work goes first.
+  Creativity (35) and SDK and biometric data (25) are 60 of 100 points.
+- A spec that raises no criterion and answers no question MUST be cut or deferred until after the
+  event.
 - The four "what to build" asks from slide 3 (a new use of the Sensor Bio SDK, data that is fun to
   show off, help for people's health, a demo worth filming) break ties between specs. They do not
   replace the three questions.
@@ -61,6 +75,9 @@ Why: "Could it improve or save lives?" invites over-claiming, and the band has n
 - The Others screen shows nothing until five bands have a score (k-anonymity of 5).
 - The repository is public. Teammate names stay out of it, including commit messages.
 - Keys are added by Adam himself, never through chat.
+- Event data rules (Devpost): the data is used only for this project, raw files are never posted
+  publicly, names and emails are removed from anything shared outside the team, and downloaded data
+  is deleted by December 13, 2026.
 
 ### V. Read-only on Sensor Bio
 
@@ -87,8 +104,9 @@ Why: "Could it improve or save lives?" invites over-claiming, and the band has n
 - The demo MUST survive lost Wi-Fi: the installed app opens from its last saved copy.
 - No feature work lands on `main` after Sunday, December 6, 2026, 12:00 PM Central Time without
   Adam's explicit go. After that, only fixes for something broken in the demo path.
-- TODO(SUBMISSION_FORMAT): where to submit and which artifacts are required (repo, video, writeup,
-  form) is not in the kickoff deck. Fill this in once Adam confirms it.
+- Submission is on Devpost (https://hackthewaveform.devpost.com/) and needs three things: a project
+  description, the team number, and the GitHub repository link. A draft MUST be saved on Devpost
+  before Sunday 12:00 PM Central Time, so the 4:00 PM deadline is never at risk. Adam submits it.
 
 ## Constraints
 
@@ -126,4 +144,4 @@ Why: "Could it improve or save lives?" invites over-claiming, and the band has n
 - Compliance is checked at the plan step (Constitution Check) and again before a merge to `main`.
 - Day to day guidance lives in `CLAUDE.md`, `AGENTS.md` and `docs/`.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-05
+**Version**: 1.1.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-05
