@@ -1,28 +1,32 @@
 # Vitals: the winning plan
 
-## The perfect version (3-minute demo story, the builder is the patient)
-1. **Land on vitals.run, tap "See your heart score."** A token link opens your score in one tap: "Heart Strain 72, worse than 80% of the room." The top of the screen is your 3 ranked levers, not a chart. Every lever has a citation chip (study, effect size).
-2. **AI heart coach prescribes a 48-hour protocol** from your top levers: e.g. lights out by 10 PM, same wake time, 7,000 easy steps, no hard training, no late alcohol or caffeine after 2 PM, wear the band overnight. Four checkboxes a day. First-principles, cited, never diagnoses. The coach is shown for about 10 seconds in the pitch.
-3. **Experiment view is the hero:** Friday baseline vs Saturday and Sunday mornings, Heart Score plus resting HR, HRV (RMSSD) and sleep, with adherence shown beside it. "I did what it said, here's what my heart did."
-4. **Live moment:** raw PPG waveform replay from the builder's own export, and a Signal Studio alert buzzing the builder's phone during the pitch.
-5. **Room board:** all wearers anonymized, percentile spread, and the #1 lever across the room.
-6. **Polish:** installable PWA, fast, one clean typeface, falls back to synthetic fixtures if Wi-Fi dies.
+## The demo story (rewritten Dec 5 for the three-screen app)
+
+The script is in [slides-outline.md](slides-outline.md). The builder is the patient.
+
+1. **Land on vitals.run, tap "See your heart score."** One number, Heart Strain 72. One thing to change first. One action for tonight.
+2. **Tap the number.** A sheet shows how it was made: each signal, your own normal, how much it counts, and the study behind that weight.
+3. **Proof.** The 48-hour experiment: four checkboxes a day, then the effect on your own nights. "I did what it said, here's what my heart did."
+4. **Others.** Real anonymous bands from the org, read live, with the one change most of them should make first.
+5. **Polish.** Installable, fast, opens offline from the last saved copy.
+
+Cut on Dec 5 at Adam's call: the AI coach screen and the waveform screen. The phone alert still works but is not in the 3-minute script.
 
 ## Judging checklist (kickoff slide 7, unweighted, majority vote; 3 min pitch + 2 min Q&A)
 | Criterion | Why Vitals checks it |
 | --- | --- |
-| Inventive: "Is it something new?" | WHOOP and Oura stop at a score. Nobody ranks *your* levers by published heart risk effect sizes, proves them with a 48-hour self-experiment, and closes the loop with platform alerting. |
-| Innovative: "Does it solve a real user problem?" | People drown in metrics but don't know the one change that matters. Vitals answers "what should I do tonight," and the room board shows it generalizes. |
-| Health outcome: "Could it improve or save lives?" | Heart disease is the #1 killer. Each lever is tied to outcome studies (see heart-evidence.md): RHR about 15% higher risk per +10 bpm, lowest HRV quartile HR 1.56, irregular sleep HR 1.26, 7k steps HR 0.75. It nudges years before symptoms. |
+| Inventive: "Is it something new?" | Each signal is weighted by a published heart outcome study and compared with your own normal, then the change is tested on you in 48 hours. The weak spot: it uses the read API, not the SDK. |
+| Innovative: "Does it solve a real user problem?" | People get a score and no next step. Vitals answers "what one thing do I change tonight", and the Others screen shows it works for more than one band. |
+| Health outcome: "Could it improve or save lives?" | Each lever is tied to outcome studies (see heart-evidence.md): RHR about 15% higher risk per +10 bpm, lowest HRV quartile HR 1.56, irregular sleep HR 1.26, 7k steps HR 0.75. There is a page to take to a doctor. One weekend on one person is not proof, and the app says so. |
 
 ## Slide 3 asks
-- **New use of the SDK/API:** whole-org API pull, raw PPG export for the waveform, Signal Studio as a live alert.
-- **Data fun to show off:** a real recovery crash, the waveform, the room leaderboard.
-- **Health help:** levers, protocol, citations.
-- **A demo worth filming:** phone buzz on stage, before/after on a real body.
+- **New use of the SDK/API:** whole-org read through the API, turned into an anonymous comparison. No SDK use yet.
+- **Data fun to show off:** a real recovery crash, your own before and after, where you sit among the other bands.
+- **Health help:** one lever, one action, citations, the doctor page.
+- **A demo worth filming:** before and after on a real body, and real bands from the audience on screen.
 
 ## Risks and counters
-- Looks like "dashboard plus chatbot": lead with levers and the experiment, coach for 10 seconds.
+- Looks like "dashboard plus chatbot": lead with the one lever and the experiment. There is no chatbot now.
 - Experiment shows no change: frame honestly ("one weekend; here's the 14-day trend").
 - Flashier hardware team: the live alert plus real body data.
 - "Is this a diagnosis?": no. It's an evidence-weighted wellness index, not a medical device or diagnosis.

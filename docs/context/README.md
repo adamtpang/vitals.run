@@ -23,6 +23,6 @@ Copied from [adamtpang/sensor](https://github.com/adamtpang/sensor) at commit `c
 - [heart-landscape.md](heart-landscape.md): datasets, open code, products, and hackathon winners, plus the steal list
 - [reel-transcript.md](reel-transcript.md): transcript of the public "heart disease prediction" reel. The video file is not in this repo.
 - [competitor-gap-analysis.md](competitor-gap-analysis.md): what consumer wearables expose to developers, and the gap Vitals uses
-- [slides-outline.md](slides-outline.md): 3-minute pitch outline (the deck still says "Silent Strain"; the product name is Vitals)
+- [slides-outline.md](slides-outline.md): the 3-minute pitch script and Q&A notes, rewritten Dec 5 for the three-screen app
 
 The typed Python client and export loader live in `sensorbio/`, with tests in `tests/unit/test_sensorbio.py` and a synthetic fixture (not a recording) in `sensorbio/fixtures/`.

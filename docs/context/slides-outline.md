@@ -1,47 +1,98 @@
-# Silent Strain: pitch slide outline (3 min pitch + 2 min Q&A)
+# Vitals: the 3-minute pitch
 
-Judging: Inventive (is it new?), Innovative (real user problem?), Health outcome (could it improve or save lives?). Majority vote. Submit on Devpost by Sun Dec 6, 4:00 PM CT.
+Rewritten Dec 5, 2026 for the three-screen app. The earlier outline ("Silent Strain", with a coach and a waveform) no longer matches what ships.
 
-## 1. Hook (20 sec)
-"Three days ago my recovery was 70. By Thursday it was 28. My HRV halved, 50 to 25 ms. My resting heart rate climbed 61 to 71. No app said a word."
-Visual: Adam's real Dec 1 to 3 chart.
+Format: 3 minute pitch, 2 minute Q&A, majority vote. Judged on Inventive ("Is it something new?"), Innovative ("Does it solve a real user problem?"), Health outcome ("Could it improve or save lives?").
 
-## 2. The problem (20 sec)
-Heart disease is the number one cause of death, and it builds silently. Wearables give you a score nobody acts on.
-Visual: one big stat plus a flat "recovery 28" screen with no action.
+The script is about 400 words. At a normal speaking pace that leaves around 20 seconds for taps and pauses. Say it out loud with a timer before Sunday.
 
-## 3. The insight (20 sec)
-Every signal on the band is already tied to heart disease risk in large published studies. Nobody connects them for you.
-Visual: science slide (from heart-evidence.md):
-- Resting HR: about 15% higher CVD risk per +10 bpm (Aune 2017, 87 studies)
-- Low HRV (RMSSD): 56% higher risk in the lowest quartile (Jarczok 2022, 38,008 people)
-- Short sleep: 16% higher CVD risk (Itani 2017, 153 studies)
-- Steps: 7,000 vs 2,000 a day, about 25% lower CVD risk (Ding 2025)
+## The one sentence
 
-## 4. The product: Silent Strain (30 sec)
-- Heart Score 0 to 100, scored against your own baseline, weighted by published evidence
-- Your percentile in the room
-- Your top 3 levers, ranked by impact, each with its citation
-- AI coach that explains heart disease from first principles
-Visual: phone screens (score ring, levers, coach).
+Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and proves in 48 hours whether changing it worked.
 
-## 5. Live demo (60 sec)
-1. Open Adam's personal link: score, percentile, strain streak flagged Dec 1 to 3.
-2. Levers: the one change that matters most, with the study.
-3. Ask the coach one question live.
-4. Room board: all participants' hearts across the weekend, anonymized.
-5. Pulse waveform view: the raw signal behind it.
+## Script
 
-## 6. Why Sensor Bio (15 sec)
-Only Sensor Bio opens the raw pulse waveform, the whole-group view, and alert routing to developers. WHOOP, Oura and Apple stop at scores.
-Visual: gap table (from competitor-gap-analysis.md).
+Lines in brackets are what to do on the phone, not words to say.
 
-## 7. Where it goes (15 sec)
-Native SDK live streaming, Signal Studio alerts to a partner or care team, employers, clinics, white-label partners, Apple Health.
-Close: "Heart disease is silent until it isn't. Silent Strain makes it speak up."
+### 1. Hook (0:00 to 0:25)
+
+On Tuesday my recovery was 70. Two days later it was 28. My HRV had halved, 50 down to 25. My resting heart rate went from 61 to 71.
+
+I had the number. I had no idea what to do about it.
+
+### 2. Problem (0:25 to 0:45)
+
+That's the problem with every wearable. You get a score. You don't get the one thing to change.
+
+And it matters, because heart disease is the number one cause of death and it builds for years without a symptom.
+
+### 3. Number (0:45 to 1:25)
+
+[Open vitals.run. Tap "See your heart score".]
+
+So I built Vitals on the Sensor Bio band. One number, Heart Strain 72. One thing to change first, my overnight HRV. One action, lights out by 10.
+
+[Tap the number.]
+
+And this is how it got there. Each signal is compared with my own normal, not an average person's. My HRV was 25 against a normal of 45. How much each signal counts comes from a published study. This one is 8 studies and about 22,000 people.
+
+### 4. Proof (1:25 to 2:05)
+
+[Tap Proof.]
+
+Then it makes me prove it. A 48-hour experiment, four small things a day.
+
+[Point at the effect cards.]
+
+**If the weekend result is in:** I did it Saturday and Sunday. Here's what my heart did. [Read the two numbers on the screen.] One person, one weekend. It's not proof. It's the first time an app showed me my own before and after.
+
+**If it is not in, or it shows no change:** Here are my two hard nights against my normal. HRV down 18. That's the size of the hole. The weekend result lands on this screen as soon as my band syncs.
+
+### 5. Others (2:05 to 2:30)
+
+[Tap Others.]
+
+And it isn't just me. These are 15 real bands from this weekend, read live from Sensor Bio. No names, ever. Some of you are on this list.
+
+[Point at the top lever.]
+
+This is the one change most of them should make first.
+
+### 6. Close (2:30 to 2:55)
+
+Every band in this room already measures what large studies tie to heart disease. Vitals turns that into one thing to do tonight, and then checks that it worked.
+
+It's live at vitals.run. Heart disease is silent until it isn't.
+
+## How it answers the three questions
+
+| Question | The line that answers it | Where it shows |
+| --- | --- | --- |
+| Is it something new? | Weighted by published heart studies, against your own normal, then tested on you. | The sheet behind the number |
+| Does it solve a real user problem? | "I had the number. I had no idea what to do about it." | Number screen: one lever, one action |
+| Could it improve or save lives? | Every lever cites an outcome study, and there is a page to take to a doctor. | Citation chips, Proof screen |
 
 ## Q&A prep
-- Is it a diagnosis? No. It's a wellness strain index weighted by published effect sizes. Thresholds are our design choices, and we tell people to see a clinician.
-- Only 6 days of data? Yes. That's why we score against each person's own baseline, and the evidence weights come from studies of millions.
-- Why not AFib or blood pressure? The band has no ECG and no cuff. We build on what's real and validated.
-- Privacy? Anonymized room board, private per-person links, nothing personal in the public repo.
+
+- **Is this a diagnosis?** No. It's a wellness strain index. It doesn't detect or treat anything, and it tells you to see a clinician for symptoms. The scale is ours, not a validated risk score.
+- **You only have a week of data.** Yes. That's why each person is scored against their own earlier nights, and the weights come from studies of thousands of people, not from our data.
+- **Did you use the SDK?** No. We used the read API: daily summaries for every band in the org, read-only. The band is read through one small module, so the SDK's live stream is the next source to plug in.
+- **Why not the raw waveform, AFib or blood pressure?** The band has no ECG and no cuff, and we would not claim what we can't measure. We built on the signals that have outcome studies behind them.
+- **How is the comparison private?** Each band is stored as a strain number under a salted hash. No user id, name or email. Nothing shows until five bands have a score.
+- **Only 15 of 50 bands?** A band needs four synced nights before it can be scored against its own normal. The rest show up as they sync.
+- **What if the experiment shows nothing?** Then it says so. The screen labels the effect small, medium or large and says one weekend is not proof.
+- **What's next?** Live streaming from the SDK, alerts to someone you choose, and a longer baseline than one week.
+
+## Before you say it
+
+These are Adam's to confirm. None of them is checked by the app.
+
+- "I had no idea what to do about it" is your own experience. Change it if the Sensor Bio app did give you advice.
+- "Some of you are on this list" is only true if judges or the audience wear paired bands. Drop it otherwise.
+- "Number one cause of death" is not sourced anywhere in these notes. Find the source (the WHO cardiovascular disease fact sheet is the usual one) and check it before you say it.
+- The Proof numbers do not exist yet. Sunday's night has to sync first. Open the Proof screen Sunday morning and pick the matching version of section 4.
+- The live count on the Others screen may not be 15 on Sunday. Read the number off the screen.
+
+## Backup if the Wi-Fi dies
+
+The app is installed on the phone and opens offline from the Home Screen. It shows the last copy of each screen it saved. Open all three screens once on Wi-Fi before the pitch so the saved copies are fresh. If it drops, say "this is the saved copy" and carry on.
