@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { beatX, isUnbroken, MAX_SECONDS, MIN_BEATS, MIN_SECONDS, sliceBeats, unitScale, variation } from "./beats";
 import { PRESENTER_BEATS } from "./beats-data";
 import { PRESENTER_SERIES } from "./fixtures";
-import { buildProfile, getFixtureProfile } from "./profile";
+import { buildProfile, getFixtureProfile, withPresenterBeats } from "./profile";
 
 describe("variation between beats", () => {
   it("is zero when every gap is the same", () => {
@@ -96,6 +96,14 @@ describe("who gets a beat view", () => {
   it("a profile built from a live read carries none", () => {
     const live = buildProfile(PRESENTER_SERIES, { source: "live", syncedAt: "2026-12-05T12:00:00.000Z" });
     expect(live.beats).toBeUndefined();
+  });
+
+  it("the presenter's live week carries them only when the night on screen is the recorded night", () => {
+    const live = buildProfile(PRESENTER_SERIES, { source: "live", syncedAt: "2026-12-05T12:00:00.000Z" });
+    const dressed = withPresenterBeats(live);
+    expect(dressed.beats !== undefined).toBe(live.morning.date === PRESENTER_BEATS.hard.night);
+    const otherNight = { ...live, morning: { ...live.morning, date: "2026-12-06" } };
+    expect(withPresenterBeats(otherNight).beats).toBeUndefined();
   });
 
   it("the demo profile carries the stretches for its scored night", () => {

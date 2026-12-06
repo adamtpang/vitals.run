@@ -96,6 +96,14 @@ export function getFixtureProfile(): Profile {
   return { ...buildProfile(PRESENTER_SERIES, { source: "fixture", morning: SCRIPTED_MORNING }), beats: PRESENTER_BEATS };
 }
 
+/**
+ * The presenter's saved pulse recording goes with the presenter's profile whenever the night on screen is the
+ * night it was recorded, whether the week was read live or from the saved copy. No other band ever gets it.
+ */
+export function withPresenterBeats(profile: Profile): Profile {
+  return profile.morning.date === PRESENTER_BEATS.hard.night ? { ...profile, beats: PRESENTER_BEATS } : profile;
+}
+
 /** The date of the scored day with the highest strain. The earliest one wins a tie. */
 function worstNight(days: ScoredDay[]): string | null {
   let worst: ScoredDay | null = null;
@@ -223,7 +231,7 @@ export async function resolveProfile(env: LiveEnv, options: ProfileOptions = {})
   if (!reader) return getFixtureProfile();
   try {
     const rows = await reader.readDays({ firstDay: PRESENTER_SERIES[0].date, ...options });
-    return buildProfile(rows, { source: "live", syncedAt: (options.now ?? new Date()).toISOString(), device: source.label });
+    return withPresenterBeats(buildProfile(rows, { source: "live", syncedAt: (options.now ?? new Date()).toISOString(), device: source.label }));
   } catch {
     return getFixtureProfile();
   }
