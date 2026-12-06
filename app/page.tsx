@@ -78,12 +78,12 @@ export default async function Landing() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-bg),transparent_20%,transparent_80%,var(--color-bg))]" />
           <div className={`${WRAP} relative grid min-h-[calc(100svh-4rem)] items-center gap-10 py-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14`}>
             <div>
-              <p className="text-xs font-semibold tracking-[0.08em] text-teal uppercase">A heart health app for the Sensor Bio band</p>
+              <p className="text-xs font-semibold tracking-[0.08em] text-teal uppercase">Heart disease is the world&apos;s #1 killer</p>
               <h1 className="display mt-4 text-[2.5rem] leading-[1.05] font-semibold sm:text-6xl xl:text-7xl">
-                See what is straining your heart. Get a plan to bring it down.
+                It builds in silence. See what is straining your heart.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-                Vitals reads the Sensor Bio band you already wear. Every number links to the study behind it.
+                Vitals reads your Sensor Bio band and weighs each signal by published heart disease studies. Then it gives you a plan.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <AppLink
@@ -105,6 +105,13 @@ export default async function Landing() {
               </div>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
                 The demo is one real week from one band, no sign-up. Have a private link from the event? Open your own numbers.
+              </p>
+              <p className="mt-3 text-sm text-muted" data-built-on>
+                Built on the{" "}
+                <a href="https://sensorbio.com" target="_blank" rel="noreferrer" className="font-medium text-ink underline underline-offset-4">
+                  Sensor Bio band
+                </a>
+                . Not affiliated with Sensor Bio.
               </p>
             </div>
 

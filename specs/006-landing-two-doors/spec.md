@@ -26,8 +26,10 @@ There is still no self-serve pairing. "Open your band" needs one of the private 
 
 A person lands on vitals.run on a phone and knows what it is before scrolling.
 
-- The headline is short. Proposed: **"See what is straining your heart. Get a plan to bring it down."**
-- One line under it: "Vitals reads the Sensor Bio band you already wear. Every number links to the study behind it."
+- A label above the headline names the problem: "Heart disease is the world's #1 killer" (WHO fact sheet, linked on the Why page).
+- The headline is short: **"It builds in silence. See what is straining your heart."** (Adam's pick, Dec 5. "See your heart disease risk" was turned down: the app is not a risk score.)
+- One line under it: "Vitals reads your Sensor Bio band and weighs each signal by published heart disease studies. Then it gives you a plan."
+- Under the buttons: "Built on the Sensor Bio band", linking to sensorbio.com, with "Not affiliated with Sensor Bio."
 - The long sentence used today moves to the page description (metadata), not the screen.
 - No diagnostic wording. "Straining your heart" refers to the Heart Strain index, as it does today.
 
