@@ -51,7 +51,9 @@ export function coachFacts(context: CoachContext, levers: MetricId[], protocol: 
       ? [
           "What they told Vitals about themselves (their own answers to fixed questions, not measured by the band):",
           ...told.map((line) => `- ${line}`),
-          "Use these to fit your answer: do not suggest a habit they say they already have, and point at what is still open. Their answers do not change the number.",
+          "These are background, and they do not change the number. Do not suggest a habit they say they already have.",
+          "Mention at most one of their answers, in a few words, and only when it helps the question asked. Your answer still stays under 45 words.",
+          "Never turn an answer into a target or a recommendation. How often they train, drink, have caffeine or move is what they do now, not a goal. The only recommendations are the game plan lines above.",
           "Age and gender are context only. The number has no ranges by age or sex, so never compare them to people of their age or gender and never say what is typical for either.",
         ]
       : []),

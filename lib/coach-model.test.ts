@@ -86,5 +86,8 @@ describe("interview answers in the coach's facts", () => {
     expect(withAnswers).toContain("not measured by the band");
     expect(withAnswers).toContain("never compare them to people of their age or gender");
     expect(withAnswers).toContain("do not change the number");
+    expect(withAnswers).toContain("Mention at most one of their answers");
+    expect(withAnswers).toContain("Never turn an answer into a target");
+    expect(withAnswers).toContain("The only recommendations are the game plan lines above");
   });
 });
