@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Link2Off, MoonStar } from "lucide-react";
+import { RememberBand } from "@/components/band-door";
 import { DoctorView } from "@/components/doctor-view";
 import { ExperimentView } from "@/components/experiment-view";
 import { RoomScreen } from "@/components/room-screen";
@@ -30,12 +31,14 @@ function NeedsNights() {
         <MoonStar className="size-7" aria-hidden />
       </span>
       <h1 className="display mt-8 text-4xl">Your score is not ready yet</h1>
-      <p className="mt-3 text-lg text-muted">
-        Vitals could not read enough nights from your band. It needs four synced nights to learn your own normal. Wear the band to sleep,
-        sync it in the Sensor Bio app, and open this link again.
-      </p>
+      <p className="mt-3 text-lg text-muted">Your link works. Vitals needs four synced nights from your band to learn your own normal, and it does not have them yet.</p>
+      <ol className="mt-6 flex flex-col gap-2 text-left text-muted" data-nights-steps>
+        <li>1. Wear the band to sleep.</li>
+        <li>2. Sync it in the Sensor Bio app.</li>
+        <li>3. Open vitals.run on this phone. It remembers your band.</li>
+      </ol>
       <Link href="/demo" className="cta mt-8 inline-flex min-h-12 items-center rounded-full bg-rose px-6 py-3 font-semibold text-bg">
-        See the demo profile
+        See the demo
       </Link>
     </main>
   );
@@ -48,13 +51,30 @@ export async function Participant({ params, view }: { params: Promise<{ token: s
   const key = participantKeyFor(token);
   if (!key) return <NotActive />;
   const profile = key === PRESENTER_KEY ? await getProfile() : await getParticipantProfile(key);
-  if (!profile) return <NeedsNights />;
+  // An active link is remembered on this phone, so vitals.run can take the wearer straight back.
+  const remember = <RememberBand token={token} />;
+  if (!profile)
+    return (
+      <>
+        {remember}
+        <NeedsNights />
+      </>
+    );
   const base = `/p/${token}`;
-  if (view === "room") return <RoomScreen room={await roomFor(profile, key)} base={base} />;
-  if (view === "doctor") return <DoctorView profile={profile} base={base} demo={false} />;
-  return view === "home" ? (
-    <ScoreHome profile={profile} base={base} demo={false} room={await roomFor(profile, key)} />
-  ) : (
-    <ExperimentView profile={profile} base={base} token={token} demo={false} />
+  const screen =
+    view === "room" ? (
+      <RoomScreen room={await roomFor(profile, key)} base={base} />
+    ) : view === "doctor" ? (
+      <DoctorView profile={profile} base={base} demo={false} />
+    ) : view === "home" ? (
+      <ScoreHome profile={profile} base={base} demo={false} room={await roomFor(profile, key)} />
+    ) : (
+      <ExperimentView profile={profile} base={base} token={token} demo={false} />
+    );
+  return (
+    <>
+      {remember}
+      {screen}
+    </>
   );
 }

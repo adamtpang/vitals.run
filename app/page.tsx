@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import Link from "next/link";
+import { BandDoor } from "@/components/band-door";
 import { ArrowRight } from "lucide-react";
 import { DataChip } from "@/components/data-chip";
 import { StrainRing } from "@/components/strain-ring";
@@ -101,13 +102,7 @@ export default async function Landing() {
                   See the demo
                   <ArrowRight className="size-5" aria-hidden />
                 </AppLink>
-                <Link
-                  href="/link"
-                  data-cta
-                  className="cta inline-flex min-h-14 items-center justify-center rounded-full border border-ink/25 px-8 text-lg font-semibold hover:border-ink"
-                >
-                  Open your band
-                </Link>
+                <BandDoor className="cta inline-flex min-h-14 items-center justify-center rounded-full border border-ink/25 px-8 text-lg font-semibold hover:border-ink" />
               </div>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
                 The demo is one real week from one band, no sign-up. Have a private link from the event? Open your own numbers.
