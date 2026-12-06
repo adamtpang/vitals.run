@@ -1,4 +1,4 @@
-# Feature Specification: Light and dark mode, and one decided palette
+# Feature Specification: Fewer words, light and dark mode, and one decided palette
 
 **Feature Branch**: `003-theme-and-palette`
 
@@ -45,7 +45,43 @@ Colour is never the only signal. The word (Steady, Raised, Strained) always sits
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - The app follows the phone, light or dark (Priority: P1)
+### User Story 1 - Fewer words on every screen (Priority: P1, built first)
+
+Added Dec 5 after Adam compared the app with the peer boards: "its too text heavy, the mockups are much more clean." Measured at phone size on `main`: the Number screen shows 80 words before scrolling and 220 in all. Peer score screens show roughly 30 to 45 (an estimate from their App Store screenshots). A mock of the trim, made in a test browser, came to 62 and 128.
+
+**Why this priority**: it is the biggest visible gap to the peers, it carries the least risk, and it leaves less to restyle for dark mode.
+
+**Independent Test**: open the demo on a phone-size screen. Without scrolling you can see the ring, one short line, and the first lever with its action and its switch. No paragraph is visible anywhere on the Number screen.
+
+**The Number screen, before and after**
+
+| Part | Now | After |
+| --- | --- | --- |
+| Under the ring | "Heart Strain 72, higher than 80% of other bands." in large type | "Higher than 80% of other bands" in small quiet type. The full sentence stays in the page for screen readers and the eval. |
+| Sample note | "Your numbers are real. The other 20 bands are samples for now." | Removed here. The header chip already says "Real data, one band", and Others keeps its "Sample bands" label. |
+| First lever, why | a 23-word paragraph | one line of the reading: "25 ms · your normal 45". The paragraph moves into the "how it was made" sheet. |
+| First lever, forecast | a 21-word sentence | on the switch row: "At my normal" and "would be 32". "Arithmetic on this night, not a promise" still shows under the ring whenever a switch is on. |
+| Source on each lever | "Hillebrand 2013 · First CVD event RR 1.35, lowest vs highest HRV" | "Hillebrand 2013 · RR 1.35". Still a link to the paper. The full line stays in the sheet. |
+| Levers 2 and 3 | "72 to 53 at your normal" beside the name | the reading beside the name ("15.3 a min"), and "would be 53" on the switch row |
+| Notes | a 15-word baseline note and an 18-word alerts note | one short line each |
+
+**Acceptance Scenarios**:
+
+1. **Given** the demo on a 390 by 844 screen, **When** it opens, **Then** the first lever's action and switch are visible without scrolling.
+2. **Given** the Number screen, **When** its visible words are counted, **Then** the first screen has 65 or fewer and the whole page 135 or fewer.
+3. **Given** a screen reader or the demo eval, **When** it reads the heading, **Then** it still gets "Heart Strain 72, higher than 80% of other bands."
+4. **Given** any lever, **When** its source tag is tapped, **Then** it opens the paper, and the tag still shows a year and a ratio.
+5. **Given** the "how it was made" sheet, **When** it opens, **Then** each signal's row carries the sentence that left the card.
+6. **Given** a switch that is off, **When** its row shows "would be 32", **Then** turning it on shows the "not a promise" line under the ring.
+
+**Proof and Others (same story, done after the Number screen)**
+
+- Proof: the 34-word definition of small, medium and large moves behind a tap. The 16-word chart legend becomes one short line.
+- Others: the 19-word intro becomes one line. The 17-word statistics sentence goes, because the strip above it already draws the middle half and the median.
+
+**What does not change**: the words the evals read, the honesty lines (shortened or moved, never dropped), the citations as links, and the footer disclaimer.
+
+### User Story 2 - The app follows the phone, light or dark (Priority: P1)
 
 A person with a dark phone opens their link and every app screen is dark: Number, Proof, Others, the "how it was made" sheet and the coach. A person with a light phone sees today's cream screens.
 
@@ -56,11 +92,11 @@ A person with a dark phone opens their link and every app screen is dark: Number
 **Acceptance Scenarios**:
 
 1. **Given** a device set to dark, **When** the Number screen opens, **Then** the background is near black, the text is cream, and cards are a lifted dark glass.
-2. **Given** a device set to light, **When** any app screen opens, **Then** it looks as it does today apart from the status colours in story 2.
+2. **Given** a device set to light, **When** any app screen opens, **Then** it looks as it does today apart from the status colours in story 3.
 3. **Given** either mode, **When** any text or control is measured, **Then** it meets the same contrast bar the accessibility eval already enforces.
 4. **Given** a dark device, **When** the page first loads, **Then** it is dark from the first paint, with no flash of cream.
 
-### User Story 2 - Green, yellow, red for the number (Priority: P1)
+### User Story 3 - Green, yellow, red for the number (Priority: P1)
 
 The ring, the number's word, the number in the sentence, and the chips on Others are green when steady, yellow when raised, red when strained. The what-if follows it: flip a switch and a red 72 becomes a yellow 32, then a green 14.
 
@@ -75,11 +111,11 @@ The ring, the number's word, the number in the sentence, and the chips on Others
 3. **Given** the Others screen, **When** a band is under 34, 34 to 66, or 67 and up, **Then** its chip is green, yellow or red with the matching word.
 4. **Given** any orange element, **When** it is inspected, **Then** it is an action or a "this is yours" mark, never a status.
 
-### User Story 3 - A switch to choose the mode (Priority: P2)
+### User Story 4 - A switch to choose the mode (Priority: P2)
 
 A small control lets a person pick Light, Dark or Auto. The choice is kept on that device only.
 
-**Why this priority**: Adam needs to pick the mode on stage without changing phone settings. It is second because story 1 already works without it.
+**Why this priority**: Adam needs to pick the mode on stage without changing phone settings. It is second because story 2 already works without it.
 
 **Independent Test**: tap the control and choose Dark on a light device. The app turns dark and stays dark after a reload. Choose Auto. It follows the device again.
 
@@ -89,7 +125,7 @@ A small control lets a person pick Light, Dark or Auto. The choice is kept on th
 2. **Given** a chosen mode, **When** the page reloads, **Then** the choice holds and there is no flash of the other mode.
 3. **Given** the choice, **When** storage is checked, **Then** it is on the device only. Nothing is sent anywhere.
 
-### User Story 4 - The landing and hackathon pages in dark (Priority: P3)
+### User Story 5 - The landing and hackathon pages in dark (Priority: P3)
 
 The public pages at `/` and `/hackathon` also get a dark version.
 
@@ -110,6 +146,7 @@ The public pages at `/` and `/hackathon` also get a dark version.
 
 ### Functional Requirements
 
+- **FR-000**: The Number screen MUST show no paragraph. Explanations live in the sheet that opens from the number. Every claim that leaves a card MUST still be reachable in one tap.
 - **FR-001**: Every app screen (Number, Proof, Others, both sheets, the link form, the coach) MUST render in a light and a dark set of colours.
 - **FR-002**: With no choice made, the mode MUST follow the device setting.
 - **FR-003**: A dark device MUST get a dark first paint.
