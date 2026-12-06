@@ -39,7 +39,7 @@ const BEATS: Beat[] = [
   {
     name: "1-landing",
     run: async (page) => {
-      await page.getByRole("link", { name: "See your heart score" }).click();
+      await page.getByRole("link", { name: "See the demo" }).click();
       await page.waitForURL("**/demo", { timeout: 15000 });
       await page.waitForSelector("[data-lever]");
       return (await text(page)).replace(/\s+/g, " ").includes(SENTENCE) || "exact Heart Strain sentence not found";
@@ -186,7 +186,7 @@ async function runViewport(browser: Browser, viewport: (typeof VIEWPORTS)[number
     if (foreign.length) setup = `the document loaded from another origin: ${foreign[0]}`;
     await context.setOffline(true);
     await page.reload();
-    await page.waitForSelector("text=See your heart score", { timeout: 10000 });
+    await page.waitForSelector("text=See the demo", { timeout: 10000 });
   } catch (error) {
     setup = setup ?? `offline reload failed: ${String(error).split("\n")[0]}`;
   }

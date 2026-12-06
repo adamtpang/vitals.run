@@ -1,4 +1,4 @@
-// Suite j. The landing page is one screen: the sentence, a score, one button, then how it works. Playwright. No judge key.
+// Suite j. The landing page is one screen: the headline, a score, two buttons, then how it works. Playwright. No judge key.
 // Rewritten on Dec 5 with Adam's OK for the one-screen landing.
 
 import { chromium, type Browser, type Page } from "playwright";
@@ -6,7 +6,8 @@ import { BASE } from "../server";
 import { percentRow, type Check, type Row } from "../types";
 
 export const SECTIONS = ["top-bar", "hero", "how", "footer"];
-export const SENTENCE = "Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and gives you a plan to bring it down. Your own nights show whether it is working.";
+export const SENTENCE = "See what is straining your heart. Get a plan to bring it down.";
+export const BUTTONS = ["See the demo", "Open your band"];
 
 type Layout = {
   sections: { name: string; top: number; bottom: number; height: number; hasContent: boolean }[];
@@ -47,8 +48,8 @@ function readLayout(page: Page): Promise<Layout> {
     return {
       sections,
       visibleCtas: ctas.length,
-      ctaText: (ctas[0]?.innerText ?? "").trim(),
-      ctaBottom: ctas[0]?.getBoundingClientRect().bottom ?? Infinity,
+      ctaText: ctas.map((cta) => cta.innerText.trim()).join(", "),
+      ctaBottom: ctas.length ? Math.max(...ctas.map((cta) => cta.getBoundingClientRect().bottom)) : Infinity,
       h1: (document.querySelector("h1")?.textContent ?? "").replace(/\s+/g, " ").trim(),
       mockBottom: mock?.getBoundingClientRect().bottom ?? Infinity,
       pageHeight: document.documentElement.scrollHeight,
@@ -109,10 +110,10 @@ async function viewportChecks(browser: Browser, label: string, width: number, he
     await page.waitForSelector('[data-section="hero"]', { timeout: 10000 });
     const layout = await readLayout(page);
     checks.push(orderCheck(`${label}-sections-in-order`, layout));
-    checks.push({ name: `${label}-one-button`, ok: layout.visibleCtas === 1 && layout.ctaText === "See your heart score", note: `${layout.visibleCtas} visible, "${layout.ctaText}"` });
+    checks.push({ name: `${label}-two-buttons`, ok: layout.visibleCtas === 2 && layout.ctaText === BUTTONS.join(", "), note: `${layout.visibleCtas} visible, "${layout.ctaText}"` });
     checks.push({ name: `${label}-the-sentence`, ok: layout.h1 === SENTENCE, note: `h1 is "${layout.h1}"` });
     checks.push({
-      name: `${label}-button-on-first-screen`,
+      name: `${label}-buttons-on-first-screen`,
       ok: layout.ctaBottom <= layout.viewport,
       note: `button bottom ${Math.round(layout.ctaBottom)}, screen ${layout.viewport}`,
     });

@@ -105,7 +105,7 @@ export default function WhyPage() {
             href="/demo"
             className="cta mt-10 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-rose px-7 font-semibold text-bg hover:brightness-110"
           >
-            See your heart score
+            See the demo
             <ArrowRight className="size-4" aria-hidden />
           </Link>
         </section>

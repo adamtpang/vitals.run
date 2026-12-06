@@ -7,7 +7,7 @@ import { CITATIONS } from "@/lib/citations";
 import { getProfile } from "@/lib/profile-source";
 import { actionForLever } from "@/lib/protocol";
 import { roomFor } from "@/lib/room-source";
-import { METRICS } from "@/lib/score";
+import { METRICS, strainWord } from "@/lib/score";
 import { PRESENTER_KEY } from "@/lib/tokens";
 import { loopingPulse, tracePath } from "@/lib/waveform";
 
@@ -49,7 +49,7 @@ function HeroWave() {
   );
 }
 
-// One screen: the sentence, a score read from a real band, one button. Then how it works, in three lines.
+// One screen: the headline, a score read from a real band, two buttons (the demo, your own band). Then how it works, in three lines.
 export default async function Landing() {
   const profile = await getProfile();
   const room = await roomFor(profile, PRESENTER_KEY);
@@ -69,14 +69,6 @@ export default async function Landing() {
             <PulseMark />
             Vitals
           </Link>
-          <nav aria-label="Site" className="ml-auto flex items-center gap-5 sm:gap-7">
-            <Link href="/hackathon" data-nav="hackathon" className="inline-flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
-              Hackathon
-            </Link>
-            <Link href="/link" className="inline-flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
-              I have a link
-            </Link>
-          </nav>
         </div>
       </header>
 
@@ -86,22 +78,34 @@ export default async function Landing() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-bg),transparent_20%,transparent_80%,var(--color-bg))]" />
           <div className={`${WRAP} relative grid min-h-[calc(100svh-4rem)] items-center gap-10 py-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14`}>
             <div>
-              <p className="text-xs font-semibold tracking-[0.08em] text-teal uppercase">Heart health, from the band you already wear</p>
-              <h1 className="display mt-4 text-[2rem] leading-[1.1] font-semibold sm:text-5xl xl:text-6xl">
-                Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and gives you a plan to bring it down. Your own nights show whether it is working.
+              <p className="text-xs font-semibold tracking-[0.08em] text-teal uppercase">A heart health app for the Sensor Bio band</p>
+              <h1 className="display mt-4 text-[2.5rem] leading-[1.05] font-semibold sm:text-6xl xl:text-7xl">
+                See what is straining your heart. Get a plan to bring it down.
               </h1>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+                Vitals reads the Sensor Bio band you already wear. Every number links to the study behind it.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <AppLink
                   id="hero-cta"
                   href="/demo"
                   data-cta
                   className="cta inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-rose px-8 text-lg font-semibold text-bg hover:brightness-110"
                 >
-                  See your heart score
+                  See the demo
                   <ArrowRight className="size-5" aria-hidden />
                 </AppLink>
-                <p className="text-sm text-muted">One real week from one band. No sign-up.</p>
+                <Link
+                  href="/link"
+                  data-cta
+                  className="cta inline-flex min-h-14 items-center justify-center rounded-full border border-ink/25 px-8 text-lg font-semibold hover:border-ink"
+                >
+                  Open your band
+                </Link>
               </div>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
+                The demo is one real week from one band, no sign-up. Have a private link from the event? Open your own numbers.
+              </p>
             </div>
 
             <figure data-phone-mock className="phone-frame mx-auto w-full max-w-[19.5rem] rounded-[2.4rem] bg-bg p-5">
@@ -109,7 +113,7 @@ export default async function Landing() {
                 <span>{profile.morning.title}</span>
                 <DataChip profile={profile} />
               </div>
-              <StrainRing strain={score.heartStrain} className="mx-auto mt-3 w-40 xl:w-44" />
+              <StrainRing strain={score.heartStrain} word={strainWord(score.heartStrain)} className="mx-auto mt-3 w-44 xl:w-48" />
               <p className="mt-2 text-center text-sm leading-snug font-semibold">
                 Heart Strain {score.heartStrain}
                 {room.percentWorse !== null && <>, higher than {room.percentWorse}% of other bands</>}.
