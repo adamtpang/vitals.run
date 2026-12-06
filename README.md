@@ -2,11 +2,11 @@
 
 Heart disease is silent until it isn't. Vitals reads a Sensor Bio band's resting heart rate, heart rate variability, sleep, overnight oxygen, breathing, and steps, scores them against your own baseline with weights from published studies, and ranks the few daily changes that would move that score the most. A game plan turns those levers into a short list you check off on any day, then shows the score and the underlying signals night by night.
 
-Vitals is a heart health app built on the Sensor Bio band. It reads the band, shows the one thing straining your heart most, and gives you a plan to bring it down. Your own nights show whether it is working. Live at [vitals.run](https://vitals.run).
+Vitals is a heart health app built on the Sensor Bio band. It reads the band, shows one number, Heart Recovery (0 to 100, higher is better), names the one thing holding it back most, and gives you a plan to bring it up. Your own nights show whether it is working. Live at [vitals.run](https://vitals.run).
 
 Built at SHP x Sensor Bio "Hack the Waveform" (Austin, December 4 to 6, 2026).
 
-This is a wellness strain index. It is not a diagnosis, not a medical device, and not a validated risk score. See a clinician for symptoms.
+This is a wellness index. It is not a diagnosis, not a medical device, and not a validated risk score. See a clinician for symptoms.
 
 ## Layout
 

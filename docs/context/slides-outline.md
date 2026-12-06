@@ -1,5 +1,7 @@
 # Vitals: the 3-minute pitch
 
+Wording updated Dec 6, 2026 (afternoon): the number is now Heart Recovery, higher is better, so 72 is said as 28 and "72 becomes 32" as "28 becomes 68". Only names and numbers changed, the script is otherwise the morning version.
+
 Rewritten Dec 6, 2026 for what is live: the study link under the top signal, the beats before the plan, the Data panel on Others, and the new landing headline. The Dec 5 version opened the plan before the beats and never said how the data was read.
 
 Format: 3 minute pitch, 2 minute Q&A. Devpost scores Creativity 35, SDK and biometric data 25, Working demo 20, Polish 20, and ties go to Creativity. The kickoff deck asks Inventive, Innovative, Health outcome. So the study link and the real beats come first, and the data use is said out loud.
@@ -8,7 +10,7 @@ The script is about 400 words. At a normal speaking pace that leaves around 15 s
 
 ## The one sentence
 
-Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and gives you a plan to bring it down. Your own nights show whether it is working.
+Vitals reads your Sensor Bio band, shows how well your heart recovered overnight and the one thing holding it back most, and gives you a plan to bring the number up. Your own nights show whether it is working.
 
 ## Script
 
@@ -30,7 +32,7 @@ And heart disease is the world's number one killer. It builds for years without 
 
 [Open vitals.run. Tap "See the demo".]
 
-So I built Vitals on the Sensor Bio band. One number, Heart Strain 72. One thing to change first, my overnight HRV.
+So I built Vitals on the Sensor Bio band. One number, Heart Recovery 28 out of 100. Higher is better. One thing to change first, my overnight HRV.
 
 [Point at "Why it counts: Hillebrand 2013".]
 
@@ -44,7 +46,7 @@ And these are my real heartbeats that night, from the band's raw recording. Almo
 
 [Tap Plan.]
 
-Then it gives me a plan built from the number. HRV is worth up to 40 of my 72, so the HRV habits come first. If HRV gets back to my normal, 72 becomes 32. That's arithmetic, not a promise.
+Then it gives me a plan built from the number. HRV is holding back up to 40 points, so the HRV habits come first. If HRV gets back to my normal, 28 becomes 68. That's arithmetic, not a promise.
 
 **If I have not started the plan:** Ticking a box never moves the score. Only my own nights do. I haven't started yet, so the app claims nothing. The result shows up two nights after my first tick.
 
@@ -76,15 +78,16 @@ Heart disease takes years. Start tonight. It's live at vitals.run.
 
 ## Q&A prep
 
-- **Is this a diagnosis?** No. It's a wellness strain index. It doesn't detect or treat anything, and it tells you to see a clinician for symptoms. The scale is ours, not a validated risk score.
+- **Is this a diagnosis?** No. It's a wellness index. It doesn't detect or treat anything, and it tells you to see a clinician for symptoms. The scale is ours, not a validated risk score.
 - **You only have a week of data.** Yes. That's why each person is scored against their own earlier nights, and the weights come from studies of thousands of people, not from our data.
 - **Did you use the SDK or the raw data?** The API and the raw recording, not the live SDK. *[Tap the number, then "See the beats".]* Daily summaries come from the read API for every paired band, read-only. For my own band I also read the raw recording: 110,284 heartbeats with the gap between each, and the pulse waveform. The live SDK is for native phone apps and this is a web app, so that stream is the next source to plug in.
 - **Why not AFib or blood pressure from the waveform?** The band has no ECG and no cuff, and we would not claim what we can't measure. The waveform is there to show the heartbeats under the HRV number, nothing more. The score is built on the signals that have outcome studies.
 - **Why is the beat view 18 and 43 when the HRV says 25 and 45?** The 25 and 45 are the platform's figures for the whole night. The beat view is 15 seconds of each night, worked out from the band's own beat gaps, and it is labeled that way.
-- **How is the comparison private?** Each band is stored as a strain number under a salted hash. No user id, name or email. Nothing shows until five bands have a score.
+- **How is the comparison private?** Each band is stored as one number under a salted hash. No user id, name or email. Nothing shows until five bands have a score.
 - **Only 15 of 50 bands?** A band needs four synced nights before it can be scored against its own normal. The rest show up as they sync.
-- **Is 72 to 32 a prediction?** No. It's arithmetic. It's what the number would be if that one signal sat at my normal. Whether lights out by 10 gets me there is what my own nights on the plan will show.
-- **Is the coach AI?** Yes. *[Tap "Ask the coach", then "Why did I get this number?"]* A small Claude model writes the answer, but it only gets my one night of numbers and the cited studies, with no name or account. Medical questions never reach it. They go straight to "contact a clinician". If the model is down, the app falls back to answers it works out itself.
+- **Why is your 28 the same as the band's own recovery score of 28?** Coincidence on that night. Heart Recovery is Vitals' own number, built from my signals against my own normal with study weights. It is not the band maker's recovery score.
+- **Is 28 to 68 a prediction?** No. It's arithmetic. It's what the number would be if that one signal sat at my normal. Whether lights out by 10 gets me there is what my own nights on the plan will show.
+- **Is the coach AI?** Yes. *[Tap "Ask the coach", then "Why did I get this number?"]* A small Claude model writes the answer, but it only gets my one night of numbers, my answers to the seven setup questions, and the cited studies, with no name or account. Medical questions never reach it. They go straight to "contact a clinician". If the model is down, the app falls back to answers it works out itself.
 - **What if the plan changes nothing?** Then it says so. The screen labels the effect small, medium or large and says a few nights on one person is not proof.
 - **What's next?** Live streaming from the SDK, alerts to someone you choose, and a longer baseline than one week.
 
@@ -96,7 +99,9 @@ These are Adam's to confirm. None of them is checked by the app.
 - "Some of you are on this list" is only true if judges or the audience wear paired bands. Drop it otherwise.
 - "Number one cause of death" is sourced as of Dec 5: the WHO cardiovascular diseases fact sheet says CVDs are the leading cause of death globally, an estimated 19.8 million deaths in 2022, about 32% of all deaths. The /why page links to it. Say "cardiovascular disease" or "heart disease and stroke" if you quote the number, because 19.8 million covers both.
 - The Plan screen (spec 004, Dec 5) has no fixed dates. It shows an effect only after you tick an item and two nights sync after that day. Tick only what you really did. Open the Plan screen Sunday morning and pick the matching version of section 4.
-- "72 becomes 32" is the demo week. The card now shows "would be 32" on the switch row, and the full "72 becomes 32" line appears under the ring once the switch is on.
+- "28 becomes 68" is the demo week. The screens were flipped to Heart Recovery on Dec 6, so read the numbers off the screen and check the "At my normal" row on your phone before you say the line.
+- The hook says "my recovery was 70, then 28". That is the band's own recovery score. Vitals' Heart Recovery is also 28 on that night, by coincidence. If that confuses the room, say "the band's recovery score" in the hook.
+- The Plan screen now opens with seven setup questions (age, gender, five habits) if you have not answered them on that phone. Answer them before the pitch, or they will be the first thing on the Plan tab.
 - The "At my normal" switch is new on December 5 (spec 002). Flipping it shows the same arithmetic as the sentence, on the big number. Tapping the number to open the sheet turns every switch off, so flip first, then tap. If the switch has not been tried on your phone on the live site, skip the flip and just say the line.
 - The "See the beats" line is new on December 5 and swaps in for "This one is 8 studies and about 22,000 people", which moved to Q&A. Say it only if the beat view has been opened on your phone on the live site. It is a draft in your voice, so change the words if they are not yours.
 - The coach is not in the 3 minutes. It is a Q&A move. It is a real model now (Claude Haiku 5.5), so it can say something wrong. Tap one of the preset questions, which were tested, and do not type a new one live.

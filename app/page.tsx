@@ -91,7 +91,7 @@ export default async function Landing() {
                 Heart disease takes years. Start tonight.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-                Vitals reads your Sensor Bio band, shows what is straining your heart, and gives you a plan to bring it down.
+                Vitals reads your Sensor Bio band, shows how well your heart recovered overnight, and gives you a plan to bring that number up.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <AppLink
