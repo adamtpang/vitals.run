@@ -54,3 +54,6 @@ __pycache__/
 .claude/
 
 evals/screens/
+
+# Screenshots of other apps, kept on this machine for study only. Not ours to publish.
+docs/reference/peers/
