@@ -2,6 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import { useCheckins } from "@/components/checkins";
+import { FoldCard } from "@/components/fold";
 import { TONE_TEXT, strainTone } from "@/components/strain-ring";
 import type { Plan } from "@/lib/plan";
 import { MONTH_DAYS, checkpoints, monthDays, planDay } from "@/lib/plan-month";
@@ -25,18 +26,19 @@ export function PlanMonth({ plan }: { plan: Plan }) {
   const kept = days.filter((day) => day.state !== "ahead" && day.share === 1).length;
 
   return (
-    <section className="surface mt-6 rounded-3xl p-5 xl:p-6" aria-labelledby="month-title" data-plan-month>
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id="month-title" className="text-xl font-semibold tracking-tight">
-          30 days
-        </h2>
-        <span className="num text-sm text-muted" data-month-day>
+    <FoldCard
+      title="30 days"
+      className="mt-6"
+      data-plan-month
+      aside={
+        <span className="num shrink-0 text-sm text-muted" data-month-day>
           {dayNumber === null ? "Not started" : dayNumber > MONTH_DAYS ? "30 days done" : `Day ${dayNumber} of ${MONTH_DAYS}`}
         </span>
-      </div>
+      }
+    >
 
       {plan.full < plan.first && (
-        <div className="mt-4" data-month-target>
+        <div data-month-target>
           <p className="num flex items-center gap-3 text-3xl font-semibold tracking-tight">
             <span className="text-muted">{plan.real}</span>
             <ArrowRight className="size-5 text-muted" aria-hidden />
@@ -123,6 +125,6 @@ export function PlanMonth({ plan }: { plan: Plan }) {
       <p className="mt-5 text-xs leading-relaxed text-muted" data-month-limit>
         Ticking a day never moves your number. Only your nights do.
       </p>
-    </section>
+    </FoldCard>
   );
 }

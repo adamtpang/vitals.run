@@ -39,11 +39,9 @@ export function CoachDrawer({ children }: { children: ReactNode }) {
           >
             <X className="size-5" aria-hidden />
           </button>
-          <p className="text-xs font-semibold tracking-[0.08em] text-teal uppercase">Coach</p>
-          <h2 id="coach-title" className="display mt-2 pr-10 text-2xl leading-tight font-semibold sm:text-3xl">
+          <h2 id="coach-title" className="display pr-10 text-2xl leading-tight font-semibold sm:text-3xl">
             Ask about your number
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted">Why you got it, what would move it, and the studies behind it. Wellness only.</p>
           {children}
         </div>
       </dialog>

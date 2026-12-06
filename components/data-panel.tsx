@@ -1,3 +1,4 @@
+import { FoldCard } from "@/components/fold";
 import { PRESENTER_BEATS } from "@/lib/beats-data";
 import type { RoomContext } from "@/lib/room-source";
 import { METRICS } from "@/lib/score";
@@ -38,12 +39,8 @@ export function DataPanel({ room }: { room: RoomContext }) {
     { term: "Not used", detail: "The live SDK stream. It needs a phone app, and Vitals is a web app." },
   ];
   return (
-    <section className="surface mt-8 rounded-3xl p-5 xl:p-6" aria-labelledby="data-title" data-data-panel>
-      <h2 id="data-title" className="text-lg font-semibold">
-        Where the numbers come from
-      </h2>
-      <p className="mt-1 text-sm text-muted">Everything in Vitals is read from Sensor Bio bands.</p>
-      <dl className="mt-4 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-[9rem_1fr]">
+    <FoldCard title="Where the numbers come from" sub="Everything in Vitals is read from Sensor Bio bands." className="mt-8" data-data-panel>
+      <dl className="grid gap-x-8 gap-y-3 text-sm sm:grid-cols-[9rem_1fr]">
         {rows.map((row) => (
           <div key={row.term} className="contents">
             <dt className="font-semibold">{row.term}</dt>
@@ -51,6 +48,6 @@ export function DataPanel({ room }: { room: RoomContext }) {
           </div>
         ))}
       </dl>
-    </section>
+    </FoldCard>
   );
 }

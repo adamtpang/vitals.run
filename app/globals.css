@@ -795,3 +795,19 @@ body:has([data-tabbar]) {
     color: #ff8f86;
   }
 }
+
+/* Folds: details that stay closed until asked for. The chevron turns when one opens. */
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+.fold-chevron {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.fold[open] > summary .fold-chevron {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold-chevron {
+    transition: none;
+  }
+}

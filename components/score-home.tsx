@@ -6,6 +6,7 @@ import { Chip } from "@/components/chip";
 import { CoachDrawer } from "@/components/coach-drawer";
 import { CoachPanel } from "@/components/coach-panel";
 import { DataChip } from "@/components/data-chip";
+import { Fold } from "@/components/fold";
 import { HowMade } from "@/components/how-made";
 import { PulseTerrain } from "@/components/pulse-terrain";
 import { TONE_TEXT, strainTone } from "@/components/strain-ring";
@@ -46,32 +47,33 @@ function OffNormalBar({ z }: { z: number }) {
 /** Lever one: the one thing, last night's reading, and the one action. The why is in the sheet behind the number. */
 function FirstLever({ lever, base, reading }: { lever: Lever; base: string; reading?: Reading }) {
   return (
-    <li className="pb-5" data-lever="first">
+    <div data-lever="first">
       <p className="text-xs font-semibold tracking-[0.08em] text-rose uppercase">Change this first</p>
       <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="display text-3xl leading-tight font-semibold xl:text-4xl">{METRICS[lever.metric].label}</h3>
         <p className="num text-sm text-muted">{lever.nearBaseline || !reading ? "Near your normal" : <ReadingLine reading={reading} />}</p>
       </div>
       <OffNormalBar z={lever.z} />
-      <p className="mt-2 flex flex-wrap items-center gap-x-1.5 text-xs text-muted" data-first-source>
-        <span>Why it counts:</span>
-        <CitationChip lever={lever} />
-      </p>
       {!lever.nearBaseline && (
         <p className="mt-3">
           <span className="block text-xs font-medium text-muted">Try tonight</span>
           <span className="mt-0.5 block text-lg font-semibold">{actionForLever(lever.metric).line}</span>
         </p>
       )}
-      <WhatIfSwitch metric={lever.metric} className="mt-2" />
       <Link
         href={`${base}/experiment`}
-        className="cta mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-rose px-6 font-semibold text-bg hover:brightness-110"
+        className="cta mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-rose px-6 font-semibold text-bg hover:brightness-110"
       >
         See your game plan
         <ArrowRight className="size-4" aria-hidden />
       </Link>
-    </li>
+      <Fold label="Why it counts" className="mt-1">
+        <p data-first-source>
+          <CitationChip lever={lever} />
+        </p>
+        <WhatIfSwitch metric={lever.metric} />
+      </Fold>
+    </div>
   );
 }
 
@@ -170,20 +172,21 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
             <h2 id="levers-title" className="sr-only">
               What to change first
             </h2>
-            <ol className="divide-y divide-line">
-              {score.levers.map((lever, i) =>
-                i === 0 ? (
-                  <FirstLever key={lever.metric} lever={lever} base={base} reading={reading(lever.metric)} />
-                ) : (
-                  <NextLever key={lever.metric} lever={lever} rank={i + 1} reading={reading(lever.metric)} />
-                ),
-              )}
-            </ol>
+            {score.levers[0] && <FirstLever lever={score.levers[0]} base={base} reading={reading(score.levers[0].metric)} />}
 
             <CoachDrawer>
               <CoachPanel levers={adverse} protocol={profile.protocol} context={coachContext(profile)} chatOnly token={demo ? DEMO_TOKEN : base.slice("/p/".length)} />
             </CoachDrawer>
-            <div data-notes className="mt-5 border-t border-line pt-4">
+            {score.levers.length > 1 && (
+              <Fold label={score.levers.length === 2 ? "1 more signal" : `${score.levers.length - 1} more signals`} className="mt-3">
+                <ol className="divide-y divide-line">
+                  {score.levers.slice(1).map((lever, i) => (
+                    <NextLever key={lever.metric} lever={lever} rank={i + 2} reading={reading(lever.metric)} />
+                  ))}
+                </ol>
+              </Fold>
+            )}
+            <Fold label="Alerts and notes" data-notes>
             <p className="text-sm">
               {streak !== "none" ? (
                 <>
@@ -199,7 +202,7 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
               </p>
             )}
             <AlertsButton token={demo ? DEMO_TOKEN : base.slice("/p/".length)} />
-            </div>
+            </Fold>
           </section>
         </div>
       </main>

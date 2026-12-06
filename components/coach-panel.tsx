@@ -10,7 +10,7 @@ import { HEART_BASICS_SHORT } from "@/lib/heart-basics";
 import type { Action } from "@/lib/protocol";
 import type { MetricId } from "@/lib/score";
 
-const PROMPTS = ["Why did I get this number?", "What if I fix my top lever?", "What should I do tonight?", "Which studies is this based on?", "Is this serious?"];
+const PROMPTS = ["Why did I get this number?", "What should I do tonight?", "Is this serious?"];
 
 const NOTES = {
   model: "Written by an AI model (Claude) from your own numbers and the cited studies. It can be wrong. Not medical advice.",
@@ -69,7 +69,8 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false, token 
 
   return (
     <div className={chatOnly ? "mt-5 flex flex-col gap-5" : "mt-8 flex flex-col gap-6 xl:grid xl:grid-cols-[1fr_1.15fr] xl:items-start xl:gap-10"}>
-      <section className={chatOnly ? "border-t border-line pt-5" : "surface rounded-3xl p-5 xl:sticky xl:top-8 xl:p-8"}>
+      {!chatOnly && (
+      <section className="surface rounded-3xl p-5 xl:sticky xl:top-8 xl:p-8">
         <h2 className="text-sm font-medium text-muted">Your game plan</h2>
         <ol className="mt-4 flex flex-col gap-3 text-lg font-medium xl:text-xl">
           {protocol.map((action, i) => (
@@ -81,14 +82,17 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false, token 
         </ol>
         <p className="mt-6 text-sm leading-relaxed text-muted">{HEART_BASICS_SHORT}</p>
       </section>
+      )}
 
       <section className={chatOnly ? "order-first flex flex-col" : "surface order-first flex flex-col rounded-3xl xl:order-none"} aria-label="Coach chat">
-        <div className={chatOnly ? "flex flex-col gap-4 pb-5" : "flex flex-col gap-4 p-5 xl:p-6"} role="log" aria-live="polite">
-          <Bubble>
-            <p className="leading-relaxed">
-              I can explain your number, what would move it, tonight&apos;s plan and the studies behind them. Pick a question, or type your own.
-            </p>
-          </Bubble>
+        <div className={chatOnly ? (turns.length > 0 ? "flex flex-col gap-4 pb-5" : "") : "flex flex-col gap-4 p-5 xl:p-6"} role="log" aria-live="polite">
+          {!chatOnly && (
+            <Bubble>
+              <p className="leading-relaxed">
+                I can explain your number, what would move it, tonight&apos;s plan and the studies behind them. Pick a question, or type your own.
+              </p>
+            </Bubble>
+          )}
 
           {turns.map((turn) => (
             <div key={turn.id} className="flex flex-col gap-4">
@@ -98,16 +102,21 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false, token 
               <Bubble clinician={turn.reply?.clinician ?? false} source={turn.reply ? (turn.reply.model ? "model" : "scripted") : "pending"}>
                 <p className="leading-relaxed">{turn.reply ? turn.reply.text : <span className="text-muted">Reading your numbers...</span>}</p>
                 {turn.reply && turn.reply.citationIds.length > 0 && (
-                  <p className="mt-3 flex flex-wrap gap-2">
-                    {turn.reply.citationIds.map((id) => {
-                      const source = citation(id);
-                      return (
-                        <a key={id} href={source.href} target="_blank" rel="noreferrer" title={source.caveat}>
-                          <Chip tone="teal">{shortRef(source)}</Chip>
-                        </a>
-                      );
-                    })}
-                  </p>
+                  <details className="mt-2 text-sm text-muted" data-coach-sources>
+                    <summary className="inline-flex min-h-9 cursor-pointer items-center text-xs underline underline-offset-4">
+                      {turn.reply.citationIds.length === 1 ? "1 study" : `${turn.reply.citationIds.length} studies`}
+                    </summary>
+                    <p className="mt-1 flex flex-wrap gap-2">
+                      {turn.reply.citationIds.map((id) => {
+                        const source = citation(id);
+                        return (
+                          <a key={id} href={source.href} target="_blank" rel="noreferrer" title={source.caveat}>
+                            <Chip tone="teal">{shortRef(source)}</Chip>
+                          </a>
+                        );
+                      })}
+                    </p>
+                  </details>
                 )}
               </Bubble>
             </div>
@@ -115,7 +124,7 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false, token 
           <div ref={end} />
         </div>
 
-        <div className={chatOnly ? "border-t border-line pt-4" : "border-t border-line p-4 xl:p-5"}>
+        <div className={chatOnly ? (turns.length > 0 ? "border-t border-line pt-4" : "") : "border-t border-line p-4 xl:p-5"}>
           <div className="flex flex-wrap gap-2">
             {PROMPTS.map((prompt) => (
               <button

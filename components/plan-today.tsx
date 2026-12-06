@@ -30,6 +30,16 @@ function GroupHead({ group }: { group: PlanGroup }) {
           {signal.study}
           <ArrowUpRight className="size-3.5" aria-hidden />
         </a>
+        {group.items.flatMap((item) =>
+          item.evidence.map((evidence) => (
+            <p key={evidence.href} className="mb-2 text-xs leading-relaxed" data-plan-evidence>
+              <span className="font-medium text-ink">{item.line}.</span> {evidence.line}{" "}
+              <a href={evidence.href} target="_blank" rel="noreferrer" className="whitespace-nowrap underline underline-offset-4 hover:text-ink">
+                The study
+              </a>
+            </p>
+          )),
+        )}
       </details>
     </div>
   );
@@ -118,14 +128,6 @@ export function PlanToday({ plan }: { plan: Plan }) {
                         {item.emoji}
                       </span>
                     </label>
-                    {item.evidence.map((evidence) => (
-                      <p key={evidence.href} className="mt-1.5 px-1 text-xs leading-relaxed text-muted" data-plan-evidence>
-                        {evidence.line}{" "}
-                        <a href={evidence.href} target="_blank" rel="noreferrer" className="whitespace-nowrap underline underline-offset-4 hover:text-ink">
-                          The study
-                        </a>
-                      </p>
-                    ))}
                   </li>
                 );
               })}
