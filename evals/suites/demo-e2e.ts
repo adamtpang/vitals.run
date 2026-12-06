@@ -6,7 +6,7 @@ import { chromium, devices, type Browser, type BrowserContextOptions, type Page 
 import { BASE } from "../server";
 import type { Row } from "../types";
 
-const SENTENCE = "Heart Strain 72, worse than 80% of the room.";
+const SENTENCE = "Heart Strain 72, higher than 80% of other bands.";
 const { defaultBrowserType: _ignored, ...iphone14 } = devices["iPhone 14"];
 void _ignored;
 
@@ -64,7 +64,7 @@ const BEATS: Beat[] = [
       if (result.count !== 3) return `expected 3 levers, saw ${result.count}`;
       if (!result.chips.every((chip) => /\b(19|20)\d{2}\b/.test(chip) && /\b(RR|HR)\s?\d/.test(chip))) return "a lever is missing its study or effect size";
       if (!/Change this first/i.test(result.first) || !/Try tonight/i.test(result.first)) return "the first lever has no single action";
-      return result.tabs.join(",") === "Number,Proof,Room" || `tabs are ${result.tabs.join(",")}`;
+      return result.tabs.join(",") === "Number,Proof,Others" || `tabs are ${result.tabs.join(",")}`;
     },
   },
   {
@@ -134,8 +134,8 @@ const BEATS: Beat[] = [
       if (result.own !== 1) return `expected one own row, saw ${result.own}`;
       if (!/Middle half/.test(result.spread)) return "no percentile spread";
       if (!result.top.includes("#1")) return "no #1 lever";
-      // Fixture mode has no real room. It must say so.
-      if (result.source !== "sample" || !/Sample room/.test(result.sourceText)) return "the sample room is not labeled as a sample";
+      // Fixture mode has no real bands to compare with. It must say so.
+      if (result.source !== "sample" || !/Sample bands/.test(result.sourceText)) return "the sample bands are not labeled as samples";
       return !/@/.test(result.body) || "an address is on the room board";
     },
   },

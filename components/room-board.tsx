@@ -59,7 +59,7 @@ export function RoomBoard({ view }: { view: RoomView }) {
           <Users className="size-6" aria-hidden />
         </span>
         <p className="mt-5 text-xl font-semibold tracking-tight">Not enough bands yet.</p>
-        <p className="mt-2 max-w-sm text-muted">The room shows up once {K_ANON} bands have a score. Until then nothing about a small group is shown.</p>
+        <p className="mt-2 max-w-sm text-muted">Other bands show up once {K_ANON} have a score. Until then nothing about a small group is shown.</p>
         <p className="mt-6 flex items-center gap-2" aria-label={`${view.total} of ${K_ANON} bands`}>
           {Array.from({ length: K_ANON }, (_, i) => (
             <span key={i} className={`size-3 rounded-full ${i < view.total ? "bg-teal" : "bg-track"}`} />
@@ -120,7 +120,7 @@ export function RoomBoard({ view }: { view: RoomView }) {
             </text>
           </svg>
           <p className="mt-1 text-sm" data-room="spread">
-            Middle half of the room: <span className="num font-semibold">{spread.p25}</span> to <span className="num font-semibold">{spread.p75}</span>.
+            Middle half of all bands: <span className="num font-semibold">{spread.p25}</span> to <span className="num font-semibold">{spread.p75}</span>.
             Median <span className="num font-semibold">{spread.median}</span>. Range <span className="num">{spread.min}</span> to{" "}
             <span className="num">{spread.max}</span>.
           </p>
@@ -142,8 +142,8 @@ export function RoomBoard({ view }: { view: RoomView }) {
         </div>
       </section>
 
-      <section className="mt-8 xl:mt-0" aria-label="Top levers in the room">
-        <h2 className="text-sm font-medium text-muted">What the room should change first</h2>
+      <section className="mt-8 xl:mt-0" aria-label="Top levers across all bands">
+        <h2 className="text-sm font-medium text-muted">What most bands should change first</h2>
         <ul className="mt-3 flex flex-col gap-3">
           {tally.map((item, i) => (
             <li key={item.metric} className="surface rounded-2xl p-4" data-tally={item.metric}>

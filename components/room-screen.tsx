@@ -5,7 +5,7 @@ import { TabBar } from "@/components/tab-bar";
 import { clockLabel } from "@/lib/format";
 import type { RoomContext } from "@/lib/room-source";
 
-// Screen three, the room. Real anonymous bands when enough of them have a score, the labeled sample room otherwise.
+// Screen three, the other bands. Real anonymous bands when enough of them have a score, labeled samples otherwise.
 export function RoomScreen({ room, base }: { room: RoomContext; base: string }) {
   const { view } = room;
   return (
@@ -16,15 +16,15 @@ export function RoomScreen({ room, base }: { room: RoomContext; base: string }) 
             Vitals
           </Link>
           <span data-room-source={room.live ? "live" : "sample"}>
-            <Chip tone={room.live ? "teal" : "quiet"}>{room.live && room.at ? `Live room, read ${clockLabel(room.at)}` : "Sample room"}</Chip>
+            <Chip tone={room.live ? "teal" : "quiet"}>{room.live && room.at ? `Live, read ${clockLabel(room.at)}` : "Sample bands"}</Chip>
           </span>
         </header>
 
-        <h1 className="display mt-6 text-4xl xl:text-6xl">The room</h1>
+        <h1 className="display mt-6 text-4xl xl:text-6xl">Other bands</h1>
         <p className="mt-2 text-muted" data-room-count>
           {room.live ? (
             <>
-              <span className="num">{view.total}</span> real Sensor Bio bands with enough nights to score
+              <span className="num">{view.total}</span> real bands with enough nights to score, yours included
               {room.asked ? (
                 <>
                   , of <span className="num">{room.asked}</span> paired

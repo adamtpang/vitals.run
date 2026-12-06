@@ -259,7 +259,7 @@ describe("protocol", () => {
 describe("fixture", () => {
   const profile = getFixtureProfile();
 
-  it("opens on Heart Strain 72, worse than 80% of the room", () => {
+  it("opens on Heart Strain 72, higher than 80% of other bands", () => {
     expect(profile.morning.score.heartScore).toBe(28);
     expect(profile.morning.score.heartStrain).toBe(72);
     expect(profile.room.percentWorse).toBe(80);

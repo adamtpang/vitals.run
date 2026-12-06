@@ -33,14 +33,14 @@ npm test          # scoring engine, 32 tests
 npm run dev       # http://localhost:3000
 ```
 
-No env vars are needed for the demo. `/demo` runs on the fixture, which is one band's real week, and those screens are labeled "Real data, one band". Without live mode the room is sample bands and is labeled "Sample room".
+No env vars are needed for the demo. `/demo` runs on the fixture, which is one band's real week, and those screens are labeled "Real data, one band". Without live mode the other bands are samples and are labeled "Sample bands".
 
 Live mode: set `VITALS_DATA_SOURCE=live`, `SENSORBIO_API_KEY` and `SENSORBIO_USER_ID` on the server. The app then reads that one band's daily summaries (scores, sleep, steps) over HTTP/2, read-only, with a 5 second limit, and the chip reads "Live from Sensor Bio, synced <time>". If the key is missing or the call fails, it shows the fixture.
 
 ## What works today
 
-- Three screens. Number: one Heart Strain score, the one thing to change, one action. Tap the number to see how it was made: each signal, this band's own normal, how much it counts, and the study behind that weight. Proof: the 48-hour experiment with check-ins, charts, effect sizes and a page to take to a doctor. Room: every scored band as "Band N" with its last nights and a Calm, Watch or Strained status.
-- The real room. In live mode the 15-minute check also rebuilds an anonymous snapshot of every paired band, at most every 45 minutes (`lib/room-live.ts`). It keeps a Heart Strain, a top lever and a short history per band, under a salted hash, never a user id or a name. The room shows real bands once five have a score, and is labeled "Live room". Until then it is the labeled sample room.
+- Three screens. Number: one Heart Strain score, the one thing to change, one action. Tap the number to see how it was made: each signal, this band's own normal, how much it counts, and the study behind that weight. Proof: the 48-hour experiment with check-ins, charts, effect sizes and a page to take to a doctor. Others: every scored band as "Band N" with its last nights and a Calm, Watch or Strained status.
+- Real bands to compare with. In live mode the 15-minute check also rebuilds an anonymous snapshot of every paired band, at most every 45 minutes (`lib/room-live.ts`). It keeps a Heart Strain, a top lever and a short history per band, under a salted hash, never a user id or a name. The Others screen shows real bands once five have a score, and is labeled "Live". Until then it shows labeled samples.
 - The Heart Score engine in `lib/score.ts`, with every effect size in `lib/citations.ts`.
 - A swappable wearable source in `lib/sources/`. Sensor Bio is the one source today. Set `VITALS_WEARABLE` to pick another once it is written.
 - Participant links at `/p/<token>`. Tokens live in `data/tokens.json` (git-ignored) or the `VITALS_TOKENS_JSON` env var.

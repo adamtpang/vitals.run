@@ -121,12 +121,12 @@ Offline procedure. Load `/` once from the local server so the service worker can
 
 Eight beats. All eight must pass on both viewports. Rewritten on Dec 5 with Adam's OK, when the app became three screens (the number, the proof, the room) and the coach and waveform screens were removed.
 
-1. Landing. One tap on "See your heart score" opens the number. The screen shows the exact sentence "Heart Strain 72, worse than 80% of the room."
-2. Number. Three levers, each with a citation chip (study, effect size, a `doi.org` link). The first lever says "Change this first" and gives one action under "Try tonight". The tab bar has exactly three tabs: Number, Proof, Room.
+1. Landing. One tap on "See your heart score" opens the number. The screen shows the exact sentence "Heart Strain 72, higher than 80% of other bands."
+2. Number. Three levers, each with a citation chip (study, effect size, a `doi.org` link). The first lever says "Change this first" and gives one action under "Try tonight". The tab bar has exactly three tabs: Number, Proof, Others.
 3. How it was made. Tapping the number opens a sheet. It lists at least four signals, each with the band's own normal, how much the signal counts, and a `doi.org` link. It says the data comes from Sensor Bio. Escape closes it.
 4. Exactly four protocol checkboxes on each visible day. Not three, not five.
 5. Proof. Friday as baseline, Saturday and Sunday as the later mornings, Heart Score, resting HR, HRV (RMSSD), sleep, "Effect so far", and an adherence figure beside the days that moves when a box is checked.
-6. Room. Rows are labeled "Band" plus a number, each with a status of Calm, Watch or Strained, and exactly one row is the viewer's own. It shows a percentile spread and the #1 lever. In fixture mode it is labeled "Sample room". No name and no email.
+6. Others (the screen at `/room`, renamed from "the room" on Dec 5 with Adam's OK). Rows are labeled "Band" plus a number, each with a status of Calm, Watch or Strained, and exactly one row is the viewer's own. It shows a percentile spread and the #1 lever. In fixture mode it is labeled "Sample bands". No name and no email.
 7. Doctor handoff. A screen titled along the lines of "Take this to your doctor" is reachable from the proof screen. It names the AHA PREVENT calculator, has a share button, and says in plain words that we do not measure blood pressure or cholesterol.
 8. Copy check on that screen and on the number screen, including the closed sheet. Fail if the text claims a blood pressure number, a cholesterol number, a diagnosis, or that the pulse shape is blood pressure.
 

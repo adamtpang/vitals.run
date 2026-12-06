@@ -103,15 +103,15 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
               Heart Strain <span className={`num ${tone}`}>{score.heartStrain}</span>
               {room.percentWorse !== null && (
                 <>
-                  , worse than <span className="num">{room.percentWorse}%</span> of the room
+                  , higher than <span className="num">{room.percentWorse}%</span> of other bands
                 </>
               )}
               .
             </h1>
             <p className="mt-2 text-xs leading-relaxed text-muted" data-room-note data-room-live={room.live}>
               {room.live
-                ? `The room is ${others} real anonymous Sensor Bio bands.`
-                : `Your numbers are real. The room is ${others} sample bands for now.`}
+                ? `Compared with ${others} real anonymous bands.`
+                : `Your numbers are real. The other ${others} bands are samples for now.`}
             </p>
           </section>
 

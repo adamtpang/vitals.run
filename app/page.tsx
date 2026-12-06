@@ -107,7 +107,7 @@ export default async function Landing() {
               <StrainRing strain={score.heartStrain} className="mx-auto mt-3 w-40 xl:w-44" />
               <p className="mt-2 text-center text-sm leading-snug font-semibold">
                 Heart Strain {score.heartStrain}
-                {room.percentWorse !== null && <>, worse than {room.percentWorse}% of the room</>}.
+                {room.percentWorse !== null && <>, higher than {room.percentWorse}% of other bands</>}.
               </p>
               <div className="featured mt-4 rounded-2xl p-3.5">
                 <p className="text-xs text-muted">Change this first</p>

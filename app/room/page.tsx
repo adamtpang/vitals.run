@@ -4,7 +4,7 @@ import { getProfile } from "@/lib/profile-source";
 import { roomFor } from "@/lib/room-source";
 import { PRESENTER_KEY } from "@/lib/tokens";
 
-export const metadata: Metadata = { title: "The room | Vitals" };
+export const metadata: Metadata = { title: "Other bands | Vitals" };
 
 export default async function Room() {
   const profile = await getProfile();

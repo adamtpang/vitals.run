@@ -8,12 +8,12 @@ export function roomHref(base: string): string {
   return base === "/demo" ? "/room" : `${base}/room`;
 }
 
-// The app's three screens: the number, the proof, the room. Rendered outside <main>.
+// The app's three screens: the number, the proof, the other bands. Rendered outside <main>.
 export function TabBar({ base = "/demo", active }: { base?: string; active: Tab }) {
   const tabs = [
     { id: "today", label: "Number", href: base, Icon: HeartPulse },
     { id: "experiment", label: "Proof", href: `${base}/experiment`, Icon: FlaskConical },
-    { id: "room", label: "Room", href: roomHref(base), Icon: Users },
+    { id: "room", label: "Others", href: roomHref(base), Icon: Users },
   ] as const;
   return (
     <nav
