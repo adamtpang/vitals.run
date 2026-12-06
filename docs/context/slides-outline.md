@@ -1,10 +1,10 @@
 # Vitals: the 3-minute pitch
 
-Rewritten Dec 5, 2026 for the three-screen app. The earlier outline ("Silent Strain", with a coach and a waveform) no longer matches what ships.
+Rewritten Dec 6, 2026 for what is live: the study link under the top signal, the beats before the plan, the Data panel on Others, and the new landing headline. The Dec 5 version opened the plan before the beats and never said how the data was read.
 
-Format: 3 minute pitch, 2 minute Q&A, majority vote. Judged on Inventive ("Is it something new?"), Innovative ("Does it solve a real user problem?"), Health outcome ("Could it improve or save lives?").
+Format: 3 minute pitch, 2 minute Q&A. Devpost scores Creativity 35, SDK and biometric data 25, Working demo 20, Polish 20, and ties go to Creativity. The kickoff deck asks Inventive, Innovative, Health outcome. So the study link and the real beats come first, and the data use is said out loud.
 
-The script is about 420 words. At a normal speaking pace that leaves around 10 to 15 seconds for taps and pauses, so it is tight. If you run long, cut the forecast line in section 3 first. Say it out loud with a timer before Sunday.
+The script is about 400 words. At a normal speaking pace that leaves around 15 seconds for taps. If you run long, cut the Hillebrand line in section 3 first, then "That's arithmetic, not a promise." Say it out loud with a timer twice.
 
 ## The one sentence
 
@@ -20,57 +20,51 @@ On Tuesday my recovery was 70. Two days later it was 28. My HRV had halved, 50 d
 
 I had the number. I had no idea what to do about it.
 
-### 2. Problem (0:25 to 0:45)
+### 2. Problem (0:25 to 0:40)
 
-That's the problem with every wearable. You get a score. You don't get the one thing to change.
+That's every wearable. You get a score. You don't get the one thing to change, or where the score came from.
 
-And it matters, because heart disease is the number one cause of death and it builds for years without a symptom.
+And heart disease is the world's number one killer. It builds for years without a symptom.
 
-### 3. Number (0:45 to 1:25)
+### 3. Number and beats (0:40 to 1:25)
 
-[Open vitals.run. Tap "See your heart score".]
+[Open vitals.run. Tap "See the demo".]
 
-So I built Vitals on the Sensor Bio band. One number, Heart Strain 72. One thing to change first, my overnight HRV. One action, lights out by 10.
+So I built Vitals on the Sensor Bio band. One number, Heart Strain 72. One thing to change first, my overnight HRV.
 
-[Flip "At my normal" under Overnight HRV. The page returns to the number and it counts down.]
+[Point at "Why it counts: Hillebrand 2013".]
 
-And it tells me what that's worth. If my HRV gets back to my normal, 72 becomes 32.
+Every signal links to the study behind it. Nothing here is a black box.
 
-[Tap the number.]
+[Point at the pulse behind the gauge. Tap the number, then "See the beats".]
 
-And this is how it got there. Each signal is compared with my own normal, not an average person's. My HRV was 25 against a normal of 45. How much each signal counts comes from a published study.
+And these are my real heartbeats that night, from the band's raw recording. Almost flat on the bad night. Moving on a normal one.
 
-[Tap "See the beats".]
-
-And these are my real heartbeats, from the band's raw recording. Almost flat on the bad night. Moving on a normal one.
-
-### 4. Plan (1:25 to 2:05)
+### 4. Plan (1:25 to 2:00)
 
 [Tap Plan.]
 
-Then it gives me a plan, built from the number. HRV is worth up to 40 of my 72, so the habits aimed at HRV come first. Start any day.
+Then it gives me a plan built from the number. HRV is worth up to 40 of my 72, so the HRV habits come first. If HRV gets back to my normal, 72 becomes 32. That's arithmetic, not a promise.
 
-[Point at the effect cards.]
+**If I have not started the plan:** Ticking a box never moves the score. Only my own nights do. I haven't started yet, so the app claims nothing. The result shows up two nights after my first tick.
 
-**If I ticked items and two nights have synced since:** I started on [day on screen]. Here's what my heart did since. [Read the two numbers on the screen.] One person, a few nights. It's not proof. It's the first time an app showed me my own before and after.
+**If I ticked items and two nights have synced since:** I started on [day on screen]. Here's what my heart did since. [Read the two numbers on the screen.] One person, a few nights. It's not proof.
 
-**If I have not started, or it shows no change:** Here are my two hard nights against my normal. HRV down 18. That's the size of the hole. I haven't started the plan yet, so the app claims nothing. The result shows up here two nights after I tick the first box.
-
-### 5. Others (2:05 to 2:30)
+### 5. Others and data (2:00 to 2:35)
 
 [Tap Others.]
 
-And it isn't just me. These are 15 real bands from this weekend, read live from Sensor Bio. No names, ever. Some of you are on this list.
+And it isn't just me. These are [read the number] real bands from this weekend, read live from Sensor Bio. No names, ever.
 
-[Point at the top lever.]
+[Scroll to "Where the numbers come from".]
 
-This is the one change most of them should make first.
+Here's exactly what we used. The read API for every band, and the raw pulse recording from mine, 110,000 heartbeats. Not the live SDK stream. That needs a phone app, and it's the next thing to plug in.
 
-### 6. Close (2:30 to 2:55)
+### 6. Close (2:35 to 2:55)
 
-Every band in this room already measures what large studies tie to heart disease. Vitals turns that into one thing to do tonight, and then checks that it worked.
+Every band in this room already measures what large studies tie to heart health. Vitals turns that into one thing to do tonight, and shows you whether it worked.
 
-It's live at vitals.run. Heart disease is silent until it isn't.
+Heart disease takes years. Start tonight. It's live at vitals.run.
 
 ## How it answers the three questions
 
