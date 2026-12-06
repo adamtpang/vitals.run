@@ -2,9 +2,9 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { Fold } from "@/components/fold";
-import { QUESTIONS, answeredAll, cleanAnswers, lifestyleRead, nextQuestion, type Answers } from "@/lib/lifestyle";
+import { ABOUT, ALL, answeredAll, cleanAnswers, lifestyleRead, nextQuestion, previousQuestion, type Answers } from "@/lib/lifestyle";
 
-// The onboarding interview: five questions, one at a time. The answers are kept in this browser only.
+// The onboarding interview: age and gender, then five habit questions, one at a time. The answers are kept in this browser only.
 // Nothing is sent to the server or to the coach, and "Start over" clears them.
 const KEY = "vitals:lifestyle";
 const EVENT = "vitals:lifestyle-change";
@@ -53,16 +53,21 @@ export function useAnswers(): Answers {
   }, [raw]);
 }
 
-// Sits above today's habits. One question at a time until all five are answered, then one quiet line.
+// Sits above today's habits. One question at a time until all are answered, then one quiet line.
 export function LifestyleCard() {
   const answers = useAnswers();
   const question = nextQuestion(answers);
-  const done = QUESTIONS.length - QUESTIONS.filter((q) => answers[q.id] === undefined).length;
+  const done = ALL.filter((q) => answers[q.id] !== undefined).length;
 
   if (!question && answeredAll(answers)) {
     const read = lifestyleRead(answers);
     return (
       <Fold label="About you" className="mb-3" data-lifestyle="done">
+        {read.about.length > 0 && (
+          <p className="mb-2 text-sm leading-relaxed text-muted" data-lifestyle-about>
+            {read.about.join(". ")}.
+          </p>
+        )}
         {read.strengths.length > 0 && (
           <p className="text-sm leading-relaxed" data-lifestyle-strengths>
             <span className="font-semibold">Already yours:</span> <span className="text-muted">{read.strengths.join(", ").toLowerCase()}.</span>
@@ -75,7 +80,7 @@ export function LifestyleCard() {
             ))}
           </ul>
         )}
-        <p className="mt-2 text-xs leading-relaxed text-muted">Your answers stay on this phone. They fit the plan. They never change your number.</p>
+        <p className="mt-2 text-xs leading-relaxed text-muted">Your answers stay on this phone. Your habits fit the plan. Nothing here changes your number, and age and gender are not used for anything yet.</p>
         <button type="button" onClick={() => write(null)} className="mt-1 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-ink" data-lifestyle-reset>
           Start over
         </button>
@@ -84,17 +89,18 @@ export function LifestyleCard() {
   }
   if (!question) return null;
 
-  const previous = QUESTIONS[done - 1];
+  const previous = previousQuestion(answers, question);
+  const about = ABOUT.some((q) => q.id === question.id);
   return (
     <section className="surface mb-6 rounded-3xl p-5 xl:p-6" aria-labelledby="lifestyle-title" data-lifestyle="asking">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-xs font-semibold tracking-[0.08em] text-rose uppercase">Make this plan yours</p>
         <span className="num text-xs text-muted" data-lifestyle-step>
-          {done + 1} of {QUESTIONS.length}
+          {done + 1} of {ALL.length}
         </span>
       </div>
       <span className="mt-3 block h-1 overflow-hidden rounded-full bg-track" aria-hidden>
-        <span className="day-fill block h-full w-full rounded-full bg-rose" style={{ transform: `scaleX(${done / QUESTIONS.length})` }} />
+        <span className="day-fill block h-full w-full rounded-full bg-rose" style={{ transform: `scaleX(${done / ALL.length})` }} />
       </span>
       <h2 id="lifestyle-title" className="mt-4 text-xl leading-snug font-semibold tracking-tight" aria-live="polite">
         {question.ask}
@@ -113,7 +119,7 @@ export function LifestyleCard() {
         ))}
       </div>
       <p className="mt-3 flex flex-wrap items-center justify-between gap-x-3 text-xs leading-relaxed text-muted">
-        <span>Kept on this phone only. It fits the plan, never your number.</span>
+        <span>{about ? "Kept on this phone only. Not used in your number." : "Kept on this phone only. It fits the plan, never your number."}</span>
         {previous && (
           <button
             type="button"

@@ -1,7 +1,8 @@
-// The five onboarding questions and what each answer does to the game plan.
+// The onboarding questions: two about the person (age, gender), then five about habits and what each answer does to the game plan.
 // Pure, so the browser can run it on answers it keeps itself. The answers never leave the phone.
 // An answer can only take a habit out of the plan, because the person already does it.
 // It never changes the number, and it never adds a claim about the person.
+// Age and gender are context only. Nothing reads them yet, because the score has no sourced ranges by age or sex.
 
 import type { Plan, PlanItem } from "./plan";
 import type { ActionId } from "./protocol";
@@ -85,13 +86,49 @@ export const QUESTIONS: Question[] = [
   },
 ];
 
-export type Answers = Partial<Record<QuestionId, string>>;
+export type AboutId = "age" | "gender";
+
+export type AboutQuestion = { id: AboutId; ask: string; options: Option[]; /** How a real answer reads back. */ label: string };
+
+/** The answer that means the person would rather not say. It is stored so the question is not asked again. */
+export const SKIP = "skip";
+
+export const ABOUT: AboutQuestion[] = [
+  {
+    id: "age",
+    ask: "How old are you?",
+    options: [
+      { id: "under-30", label: "Under 30" },
+      { id: "30-44", label: "30 to 44" },
+      { id: "45-59", label: "45 to 59" },
+      { id: "60-plus", label: "60 or older" },
+      { id: SKIP, label: "Prefer not to say" },
+    ],
+    label: "Age",
+  },
+  {
+    id: "gender",
+    ask: "What is your gender?",
+    options: [
+      { id: "woman", label: "Woman" },
+      { id: "man", label: "Man" },
+      { id: "other", label: "Non-binary or another" },
+      { id: SKIP, label: "Prefer not to say" },
+    ],
+    label: "Gender",
+  },
+];
+
+/** Every question in the order it is asked. */
+export const ALL: (AboutQuestion | Question)[] = [...ABOUT, ...QUESTIONS];
+
+export type Answers = Partial<Record<QuestionId | AboutId, string>>;
 
 /** Keeps only known questions with a known option. Anything else in storage is dropped. */
 export function cleanAnswers(raw: unknown): Answers {
   if (!raw || typeof raw !== "object") return {};
   const out: Answers = {};
-  for (const question of QUESTIONS) {
+  for (const question of ALL) {
     const value = (raw as Record<string, unknown>)[question.id];
     if (typeof value === "string" && question.options.some((o) => o.id === value)) out[question.id] = value;
   }
@@ -99,12 +136,18 @@ export function cleanAnswers(raw: unknown): Answers {
 }
 
 export function answeredAll(answers: Answers): boolean {
-  return QUESTIONS.every((q) => answers[q.id] !== undefined);
+  return ALL.every((q) => answers[q.id] !== undefined);
 }
 
-/** The first question with no answer yet, or null when all five are answered. */
-export function nextQuestion(answers: Answers): Question | null {
-  return QUESTIONS.find((q) => answers[q.id] === undefined) ?? null;
+/** The first question with no answer yet, or null when all are answered. */
+export function nextQuestion(answers: Answers): AboutQuestion | Question | null {
+  return ALL.find((q) => answers[q.id] === undefined) ?? null;
+}
+
+/** The last answered question that comes before this one, for Back. Null on the first. */
+export function previousQuestion(answers: Answers, current: { id: string }): AboutQuestion | Question | null {
+  const at = ALL.findIndex((q) => q.id === current.id);
+  return ALL.slice(0, at).reverse().find((q) => answers[q.id] !== undefined) ?? null;
 }
 
 /** Habits the person says they already do. */
@@ -113,9 +156,13 @@ export function habitsAlready(answers: Answers): ActionId[] {
 }
 
 /** What the person told us, read back: what they already do, and what they said they do not. */
-export function lifestyleRead(answers: Answers): { strengths: string[]; open: string[] } {
+export function lifestyleRead(answers: Answers): { about: string[]; strengths: string[]; open: string[] } {
   const answered = QUESTIONS.filter((q) => answers[q.id] !== undefined);
   return {
+    // "Prefer not to say" reads back as nothing.
+    about: ABOUT.filter((q) => answers[q.id] !== undefined && answers[q.id] !== SKIP).map(
+      (q) => `${q.label}: ${(q.options.find((o) => o.id === answers[q.id]) as Option).label.toLowerCase()}`,
+    ),
     strengths: answered.filter((q) => answers[q.id] === q.already).map((q) => q.strength),
     open: answered
       .filter((q) => answers[q.id] !== q.already)

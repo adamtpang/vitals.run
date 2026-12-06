@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { QUESTIONS, answeredAll, cleanAnswers, habitsAlready, lifestyleRead, nextQuestion, personalPlan } from "./lifestyle";
+import { ABOUT, ALL, QUESTIONS, SKIP, answeredAll, cleanAnswers, habitsAlready, lifestyleRead, nextQuestion, personalPlan, previousQuestion } from "./lifestyle";
 import { planFor } from "./plan";
 import { getFixtureProfile } from "./profile";
 import { ACTION_IDS } from "./protocol";
@@ -19,11 +19,30 @@ describe("the five questions", () => {
   });
 
   it("walks them in order and knows when they are done", () => {
-    expect(nextQuestion({})?.id).toBe("alcohol");
-    expect(nextQuestion({ alcohol: "never" })?.id).toBe("caffeine");
-    const all = Object.fromEntries(QUESTIONS.map((q) => [q.id, q.options[1].id]));
+    expect(nextQuestion({})?.id).toBe("age");
+    expect(nextQuestion({ age: "30-44" })?.id).toBe("gender");
+    expect(nextQuestion({ age: "30-44", gender: SKIP })?.id).toBe("alcohol");
+    expect(nextQuestion({ age: "30-44", gender: SKIP, alcohol: "never" })?.id).toBe("caffeine");
+    const habits = Object.fromEntries(QUESTIONS.map((q) => [q.id, q.options[1].id]));
+    expect(answeredAll(habits)).toBe(false);
+    const all = Object.fromEntries(ALL.map((q) => [q.id, q.options[1].id]));
     expect(answeredAll(all)).toBe(true);
     expect(nextQuestion(all)).toBeNull();
+  });
+
+  it("asks age and gender first, each with a way not to say", () => {
+    expect(ABOUT.map((q) => q.id)).toEqual(["age", "gender"]);
+    expect(ALL.slice(0, 2)).toEqual(ABOUT);
+    for (const q of ABOUT) expect(q.options.map((o) => o.id)).toContain(SKIP);
+  });
+
+  it("goes back to the last answered question before this one", () => {
+    expect(previousQuestion({}, ALL[0])).toBeNull();
+    expect(previousQuestion({ age: SKIP }, ALL[1])?.id).toBe("age");
+    // Someone who answered the five habit questions before age and gender existed: nothing comes before age.
+    const habits = Object.fromEntries(QUESTIONS.map((q) => [q.id, q.options[1].id]));
+    expect(previousQuestion(habits, ALL[0])).toBeNull();
+    expect(previousQuestion({ ...habits, age: "45-59" }, ALL[1])?.id).toBe("age");
   });
 
   it("drops anything in storage that is not a known answer", () => {
@@ -70,5 +89,16 @@ describe("reading the answers back", () => {
     const read = lifestyleRead({ alcohol: "never", caffeine: "often" });
     expect(read.strengths).toEqual(["No evening alcohol"]);
     expect(read.open).toEqual(["Do you have caffeine after 2 PM: most days"]);
+    expect(read.about).toEqual([]);
+  });
+
+  it("reads age and gender back, and leaves out prefer not to say", () => {
+    expect(lifestyleRead({ age: "30-44", gender: "woman" }).about).toEqual(["Age: 30 to 44", "Gender: woman"]);
+    expect(lifestyleRead({ age: SKIP, gender: "man" }).about).toEqual(["Gender: man"]);
+  });
+
+  it("never lets age or gender touch the plan", () => {
+    expect(personalPlan(plan, { age: "60-plus", gender: "woman" }).plan).toBe(plan);
+    expect(habitsAlready({ age: "60-plus", gender: "man" })).toEqual([]);
   });
 });
