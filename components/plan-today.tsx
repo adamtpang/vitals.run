@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, type CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, CloudCheck, CloudOff } from "lucide-react";
 import { useCheckins } from "@/components/checkins";
 import { TONE_TEXT, strainTone } from "@/components/strain-ring";
@@ -45,9 +46,21 @@ export function PlanToday({ plan }: { plan: Plan }) {
   const started = planStart(done) !== null;
   const week = today ? lastDays(today) : [];
   const top = plan.groups[0]?.signal;
+  const [cheer, setCheer] = useState(false);
+
+  /** Ticking the last open box is the finish: a longer buzz and one hop from every emoji. */
+  function tick(itemId: string, value: boolean) {
+    const finishing = value && !todayDone?.[itemId] && count === ids.length - 1;
+    toggle(itemId, value);
+    if (!finishing) return;
+    navigator.vibrate?.([14, 50, 14, 50, 36]);
+    setCheer(true);
+    window.setTimeout(() => setCheer(false), 1400);
+  }
+
 
   return (
-    <section className="surface rounded-3xl p-5 xl:p-6" aria-labelledby="today-title" data-plan-today>
+    <section className="surface rounded-3xl p-5 xl:p-6" aria-labelledby="today-title" data-plan-today data-plan-cheer={cheer}>
       {top && (
         <div className="mb-5 border-b border-line pb-5" data-plan-target>
           <p className="text-xs font-semibold tracking-[0.08em] text-rose uppercase">First target</p>
@@ -81,6 +94,7 @@ export function PlanToday({ plan }: { plan: Plan }) {
             <ol className="mt-2 flex flex-col gap-2.5">
               {group.items.map((item) => {
                 const id = `plan-${item.id}`;
+                const order = ids.indexOf(item.id);
                 return (
                   <li key={item.id}>
                     <label
@@ -92,7 +106,7 @@ export function PlanToday({ plan }: { plan: Plan }) {
                           id={id}
                           type="checkbox"
                           checked={todayDone?.[item.id] ?? false}
-                          onChange={(event) => toggle(item.id, event.target.checked)}
+                          onChange={(event) => tick(item.id, event.target.checked)}
                           className="check-box peer size-8 cursor-pointer appearance-none rounded-xl border-2 border-muted/60 bg-bg checked:border-good checked:bg-good"
                         />
                         <svg viewBox="0 0 24 24" className="check-mark pointer-events-none absolute size-5" fill="none" aria-hidden>
@@ -100,7 +114,7 @@ export function PlanToday({ plan }: { plan: Plan }) {
                         </svg>
                       </span>
                       <span className="plan-line min-w-0 flex-1 text-base leading-snug font-medium">{item.line}</span>
-                      <span className="plan-emoji shrink-0 text-2xl" aria-hidden>
+                      <span className="plan-emoji shrink-0 text-2xl" style={{ "--i": order } as CSSProperties} aria-hidden>
                         {item.emoji}
                       </span>
                     </label>

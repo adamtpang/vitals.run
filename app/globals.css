@@ -396,6 +396,70 @@ body:has([data-tabbar]) {
   transition: transform 300ms var(--ease-out-calm);
 }
 
+/* Moving between Number, Plan and Others: a short cross-fade. The tab bar is its own layer and does not move. */
+[data-tabbar] {
+  view-transition-name: tabbar;
+}
+
+::view-transition-group(*) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease-out-calm);
+}
+
+::view-transition-old(tabbar),
+::view-transition-new(tabbar) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* The finish moment: every emoji hops once, one after the other, when the last box is ticked. */
+@keyframes plan-cheer {
+  0% {
+    translate: 0 0;
+  }
+  35% {
+    translate: 0 -10px;
+  }
+  70% {
+    translate: 0 2px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+[data-plan-cheer="true"] .plan-emoji {
+  animation: plan-cheer 520ms var(--ease-out-calm) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+@keyframes plan-glow {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-good-soft);
+  }
+  100% {
+    box-shadow: 0 0 0 18px transparent;
+  }
+}
+
+[data-plan-cheer="true"] {
+  animation: plan-glow 900ms var(--ease-out-calm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-plan-cheer="true"],
+  [data-plan-cheer="true"] .plan-emoji {
+    animation: none;
+  }
+}
+
 /* Game plan rows: the emoji sits grey until its box is ticked, then wakes up. */
 .plan-row:active {
   transform: scale(0.985);

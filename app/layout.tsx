@@ -16,11 +16,12 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Vitals", statusBarStyle: "default" },
   openGraph: {
     title: "Vitals",
-    description: "Heart disease is silent until it isn't. See your heart score.",
+    description: "Heart disease takes years. Start tonight. See what is straining your heart, from the Sensor Bio band you already wear.",
     url: "/",
     siteName: "Vitals",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

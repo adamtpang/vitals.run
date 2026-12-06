@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AlertsButton } from "@/components/alerts-button";
@@ -122,7 +123,8 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
 
   return (
     <WhatIfProvider table={whatIfTable(score)}>
-      <main className="score-glow mx-auto max-w-2xl px-5 pt-6 pb-10 xl:max-w-[70rem] xl:px-8">
+      <ViewTransition>
+<main className="score-glow mx-auto max-w-2xl px-5 pt-6 pb-10 xl:max-w-[70rem] xl:px-8">
         <header className="flex flex-wrap items-center gap-2">
           <Link href="/" className="mr-auto inline-flex min-h-11 min-w-11 items-center text-lg font-semibold tracking-tight hover:text-rose">
             Vitals
@@ -200,6 +202,7 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
           </section>
         </div>
       </main>
+</ViewTransition>
       <TabBar base={base} active="today" />
     </WhatIfProvider>
   );

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T05:10:59.468Z",
+  "generatedAt": "2026-12-06T05:28:25.388Z",
   "rows": [
     {
       "eval": "scoring",
@@ -59,11 +59,11 @@
     },
     {
       "eval": "pwa-performance",
-      "score": 95,
+      "score": 94,
       "threshold": 90,
       "pass": "pass",
       "blocking": true,
-      "details": "landing 95, score 95. landing: largest-contentful-paint=0.82, max-potential-fid=0.83, unused-javascript=0 | score: largest-contentful-paint=0.82, label-content-name-mismatch=0, unused-javascript=0"
+      "details": "landing 96, score 94. landing: largest-contentful-paint=0.82, unused-javascript=0 | score: largest-contentful-paint=0.77, label-content-name-mismatch=0, unused-javascript=0"
     },
     {
       "eval": "pwa-accessibility",
@@ -71,23 +71,23 @@
       "threshold": 95,
       "pass": "pass",
       "blocking": true,
-      "details": "landing 100, score 100. landing: largest-contentful-paint=0.82, max-potential-fid=0.83, unused-javascript=0 | score: largest-contentful-paint=0.82, label-content-name-mismatch=0, unused-javascript=0"
+      "details": "landing 100, score 100. landing: largest-contentful-paint=0.82, unused-javascript=0 | score: largest-contentful-paint=0.77, label-content-name-mismatch=0, unused-javascript=0"
     },
     {
       "eval": "pwa-lcp-landing",
-      "score": 0.99,
+      "score": 0.94,
       "threshold": 1.5,
       "pass": "pass",
       "blocking": true,
-      "details": "0.99 s with applied throttling. Simulated estimate: 2.82 s."
+      "details": "0.94 s with applied throttling. Simulated estimate: 2.82 s."
     },
     {
       "eval": "pwa-lcp-score",
-      "score": 1,
+      "score": 1.12,
       "threshold": 1.5,
       "pass": "pass",
       "blocking": true,
-      "details": "1 s with applied throttling. Simulated estimate: 2.83 s."
+      "details": "1.12 s with applied throttling. Simulated estimate: 3.02 s."
     },
     {
       "eval": "privacy",

@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { Chip } from "@/components/chip";
 import { RoomBoard } from "@/components/room-board";
@@ -10,7 +11,8 @@ export function RoomScreen({ room, base }: { room: RoomContext; base: string }) 
   const { view } = room;
   return (
     <>
-      <main className="mx-auto max-w-2xl px-5 pt-6 pb-14 xl:max-w-7xl xl:px-10">
+      <ViewTransition>
+<main className="mx-auto max-w-2xl px-5 pt-6 pb-14 xl:max-w-7xl xl:px-10">
         <header className="flex flex-wrap items-center gap-2">
           <Link href="/" className="mr-auto inline-flex min-h-11 min-w-11 items-center text-lg font-semibold tracking-tight hover:text-rose">
             Vitals
@@ -41,6 +43,7 @@ export function RoomScreen({ room, base }: { room: RoomContext; base: string }) 
 
         <RoomBoard view={view} />
       </main>
+</ViewTransition>
       <TabBar base={base} active="room" />
     </>
   );

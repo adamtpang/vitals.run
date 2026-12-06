@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { TabBar } from "@/components/tab-bar";
 import { CheckinsProvider } from "@/components/checkins";
@@ -27,7 +28,8 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
 
   return (
     <CheckinsProvider token={token} demo={demo}>
-    <main className="mx-auto max-w-2xl px-5 pt-8 pb-14 xl:max-w-7xl xl:px-10">
+    <ViewTransition>
+<main className="mx-auto max-w-2xl px-5 pt-8 pb-14 xl:max-w-7xl xl:px-10">
       <header className="flex flex-wrap items-center gap-2">
         <Link href="/" className="mr-auto inline-flex min-h-11 min-w-11 items-center text-lg font-semibold tracking-tight hover:text-rose">
           Vitals
@@ -95,6 +97,7 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
         <ArrowRight className="size-5 shrink-0 text-muted" aria-hidden />
       </Link>
     </main>
+</ViewTransition>
     <TabBar base={base} active="experiment" />
     </CheckinsProvider>
   );
