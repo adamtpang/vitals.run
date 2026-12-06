@@ -5,7 +5,7 @@
 import { citation, shortRef } from "./citations";
 import { whatIfKey, whatIfTable } from "./forecast";
 import { LEVER_WHY } from "./lever-copy";
-import { targetsOf, type Action } from "./protocol";
+import { evidenceFor, targetsOf, type Action, type Evidence } from "./protocol";
 import { METRICS, type MetricId, type NightScore } from "./score";
 import type { Normal } from "./plan-progress";
 import type { Baseline } from "./score";
@@ -13,7 +13,7 @@ import type { Baseline } from "./score";
 /** A signal that is off normal, and the points of Heart Strain it accounts for on this night. */
 export type PlanSignal = { metric: MetricId; label: string; points: number; why: string; study: string; href: string };
 
-export type PlanItem = { id: string; line: string; emoji: string };
+export type PlanItem = { id: string; line: string; emoji: string; evidence: Evidence[] };
 
 /** Habits aimed at one signal. The last group has no signal: habits that apply to everyone. */
 export type PlanGroup = { signal?: PlanSignal; items: PlanItem[] };
@@ -24,6 +24,8 @@ export type Plan = {
   /** Heart Strain with only the biggest signal in the plan back at this person's normal. Arithmetic, not a forecast of what a habit does. */
   first: number;
   groups: PlanGroup[];
+  /** Signals that are off normal and have no habit aimed at them, because no trial supports one. */
+  uncovered: PlanSignal[];
 };
 
 const EMOJI: Record<string, string> = {
@@ -31,7 +33,8 @@ const EMOJI: Record<string, string> = {
   wake: "⏰",
   steps: "🚶",
   "no-hard": "🧘",
-  "no-late": "☕",
+  "no-late": "🍷",
+  "no-caffeine": "☕",
   wear: "⌚",
 };
 
@@ -59,7 +62,7 @@ export function planFor(score: NightScore, protocol: Action[]): Plan {
   const bySignal = new Map<MetricId, PlanItem[]>();
   const basics: PlanItem[] = [];
   for (const action of protocol) {
-    const item: PlanItem = { id: action.id, line: action.line, emoji: EMOJI[action.id] ?? "✅" };
+    const item: PlanItem = { id: action.id, line: action.line, emoji: EMOJI[action.id] ?? "✅", evidence: evidenceFor(action.id) };
     const aims = targetsOf(action.id);
     const candidates = signals.filter((s) => aims.includes(s.metric));
     const aimed = candidates.find((s) => !bySignal.has(s.metric)) ?? candidates[0];
@@ -70,7 +73,8 @@ export function planFor(score: NightScore, protocol: Action[]): Plan {
   const groups: PlanGroup[] = signals.filter((s) => bySignal.has(s.metric)).map((signal) => ({ signal, items: bySignal.get(signal.metric) as PlanItem[] }));
   if (basics.length > 0) groups.push({ items: basics });
   const top = groups[0]?.signal;
-  return { real: table.real, first: top ? table.real - top.points : table.real, groups };
+  const uncovered = signals.filter((s) => !bySignal.has(s.metric));
+  return { real: table.real, first: top ? table.real - top.points : table.real, groups, uncovered };
 }
 
 /** A band's own normal in the shape the progress code reads. */

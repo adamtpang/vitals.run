@@ -118,6 +118,14 @@ export function PlanToday({ plan }: { plan: Plan }) {
                         {item.emoji}
                       </span>
                     </label>
+                    {item.evidence.map((evidence) => (
+                      <p key={evidence.href} className="mt-1.5 px-1 text-xs leading-relaxed text-muted" data-plan-evidence>
+                        {evidence.line}{" "}
+                        <a href={evidence.href} target="_blank" rel="noreferrer" className="whitespace-nowrap underline underline-offset-4 hover:text-ink">
+                          The study
+                        </a>
+                      </p>
+                    ))}
                   </li>
                 );
               })}
@@ -125,6 +133,12 @@ export function PlanToday({ plan }: { plan: Plan }) {
           </div>
         ))}
       </div>
+
+      {plan.uncovered.length > 0 && (
+        <p className="mt-5 text-xs leading-relaxed text-muted" data-plan-uncovered>
+          No habit here for {plan.uncovered.map((s) => `${phrase(s.label)} (up to \u2212${s.points})`).join(" or ")}. We found no trial showing a habit moves it.
+        </p>
+      )}
 
       {started ? (
         <ol className="mt-6 grid grid-cols-7 gap-1.5" aria-label="Last 7 days" data-plan-week>

@@ -243,8 +243,9 @@ describe("room percent", () => {
 
 describe("protocol", () => {
   it("is exactly four actions", () => {
-    expect(protocolFor(["hrv", "resp", "rhr"]).map((a) => a.id)).toEqual(["lights-out", "wake", "no-hard", "no-late"]);
-    expect(protocolFor(["steps"]).map((a) => a.id)).toEqual(["lights-out", "steps", "no-hard", "wear"]);
+    expect(protocolFor(["hrv", "resp", "rhr"]).map((a) => a.id)).toEqual(["no-late", "wake", "no-hard", "wear"]);
+    expect(protocolFor(["steps"]).map((a) => a.id)).toEqual(["wake", "lights-out", "steps", "wear"]);
+    expect(protocolFor(["sleepDuration"]).map((a) => a.id)).toEqual(["wake", "lights-out", "no-caffeine", "wear"]);
   });
 
   it("falls back when no lever matches", () => {
@@ -252,8 +253,10 @@ describe("protocol", () => {
   });
 
   it("gives each lever one action and computes adherence", () => {
-    expect(actionForLever("resp").id).toBe("no-late");
-    expect(adherencePercent(protocolFor(["hrv", "rhr"]), { "lights-out": true, wake: true })).toBe(50);
+    // No trial was found for breathing rate, so it gets no habit of its own.
+    expect(actionForLever("resp").id).toBe("wear");
+    expect(actionForLever("hrv").id).toBe("no-late");
+    expect(adherencePercent(protocolFor(["hrv", "rhr"]), { "no-late": true, wake: true })).toBe(50);
   });
 });
 

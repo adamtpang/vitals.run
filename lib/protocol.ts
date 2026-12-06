@@ -3,19 +3,89 @@
 
 import type { MetricId } from "./score";
 
-export type ActionId = "lights-out" | "wake" | "steps" | "no-hard" | "no-late" | "wear";
+export type ActionId = "lights-out" | "wake" | "steps" | "no-hard" | "no-late" | "no-caffeine" | "wear";
 
 export type Action = { id: ActionId; line: string };
 
-type Rule = Action & { appliesTo: MetricId[] | "any" };
+/** What a trial found the habit does to a signal the band measures. Never a claim about disease. */
+export type Evidence = { line: string; href: string };
 
-// In priority order.
+type Rule = Action & { appliesTo: MetricId[] | "any"; evidence?: Evidence[] };
+
+// In priority order. A habit is aimed only at signals a trial showed it moves (docs/context/evidence-pass.md, part 2).
+// Every figure in an evidence line was read from the linked paper on Dec 6, 2026.
+// Breathing rate has no habit: no trial was found for it.
 const RULES: Rule[] = [
-  { id: "lights-out", line: "Lights out by 10:00 PM", appliesTo: ["sleepDuration", "sleepRegularity", "hrv"] },
-  { id: "wake", line: "Same wake time, within 30 minutes", appliesTo: ["sleepDuration", "sleepRegularity", "hrv"] },
-  { id: "steps", line: "7,000 easy steps", appliesTo: ["steps"] },
-  { id: "no-hard", line: "No hard training", appliesTo: ["steps", "rhr"] },
-  { id: "no-late", line: "No late alcohol, and no caffeine after 2:00 PM", appliesTo: ["rhr", "hrv", "resp"] },
+  {
+    id: "no-late",
+    line: "No late alcohol",
+    appliesTo: ["rhr", "hrv"],
+    evidence: [
+      {
+        line: "In a randomized crossover trial of 31 adults, a heavy evening dose raised sleeping heart rate from 56 to 65 bpm that night.",
+        href: "https://doi.org/10.1111/acer.14921",
+      },
+      {
+        line: "In recordings from 4,098 people, HRV in early sleep was 2 ms lower after a low dose and 13 ms lower after a high one. That one is observational.",
+        href: "https://doi.org/10.2196/mental.9519",
+      },
+    ],
+  },
+  {
+    id: "wake",
+    line: "Same wake time, within 30 minutes",
+    appliesTo: ["sleepRegularity", "hrv"],
+    evidence: [
+      {
+        line: "In a randomized crossover trial of 16 adults, 12 nights on a regular schedule cut night-to-night sleep variability from 57 to 31 minutes. Morning HRV rose from 34 to 42 ms, measured in a lab, not overnight.",
+        href: "https://doi.org/10.1016/j.sleep.2025.106643",
+      },
+    ],
+  },
+  {
+    id: "lights-out",
+    line: "Lights out by 10:00 PM",
+    appliesTo: ["sleepDuration"],
+    evidence: [
+      {
+        line: "In a randomized trial of 80 short sleepers, a longer time in bed added about 1.2 hours of sleep a night within two weeks.",
+        href: "https://doi.org/10.1001/jamainternmed.2021.8098",
+      },
+    ],
+  },
+  {
+    id: "no-caffeine",
+    line: "No caffeine after 2:00 PM",
+    appliesTo: ["sleepDuration"],
+    evidence: [
+      {
+        line: "Across 24 crossover studies, caffeine cut that night's sleep by about 45 minutes.",
+        href: "https://doi.org/10.1016/j.smrv.2023.101764",
+      },
+    ],
+  },
+  {
+    id: "no-hard",
+    line: "No hard training",
+    appliesTo: ["rhr"],
+    evidence: [
+      {
+        line: "In a crossover trial of 8 runners, a hard interval session raised sleeping heart rate that night to 50 bpm, against 47 after an easy one.",
+        href: "https://doi.org/10.1007/s00421-019-04280-w",
+      },
+    ],
+  },
+  {
+    id: "steps",
+    line: "7,000 easy steps",
+    appliesTo: ["steps"],
+    evidence: [
+      {
+        line: "Across randomized trials, people given a step counter walked about 1,100 more steps a day over the first four months.",
+        href: "https://doi.org/10.1186/s12966-020-01020-8",
+      },
+    ],
+  },
   { id: "wear", line: "Wear the band overnight", appliesTo: "any" },
 ];
 
@@ -46,6 +116,11 @@ export function protocolFor(levers: MetricId[]): Action[] {
 export function targetsOf(id: string): MetricId[] {
   const rule = RULES.find((r) => r.id === id);
   return rule && rule.appliesTo !== "any" ? rule.appliesTo : [];
+}
+
+/** The studies behind a habit. Empty when there are none. */
+export function evidenceFor(id: string): Evidence[] {
+  return RULES.find((r) => r.id === id)?.evidence ?? [];
 }
 
 /** The one action line a lever card shows. */
