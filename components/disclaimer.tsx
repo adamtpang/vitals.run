@@ -12,6 +12,9 @@ export function Disclaimer() {
         <Link href="/#how" className={link}>
           How it works
         </Link>
+        <Link href="/hackathon" className={link}>
+          Hackathon
+        </Link>
       </nav>
       <p className="mx-auto mt-2 max-w-2xl">
         Wellness strain index based on published population studies. Not a medical device. Not a validated risk

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T00:29:52.507Z",
+  "generatedAt": "2026-12-06T00:43:51.620Z",
   "rows": [
     {
       "eval": "scoring",
@@ -59,11 +59,11 @@
     },
     {
       "eval": "pwa-performance",
-      "score": 93,
+      "score": 94,
       "threshold": 90,
       "pass": "pass",
       "blocking": true,
-      "details": "landing 97, score 93. landing: largest-contentful-paint=0.86, unused-javascript=0 | score: largest-contentful-paint=0.87, total-blocking-time=0.87, max-potential-fid=0.68, label-content-name-mismatch=0, unused-javascript=0"
+      "details": "landing 94, score 96. landing: largest-contentful-paint=0.87, max-potential-fid=0.75, unused-javascript=0 | score: largest-contentful-paint=0.87, label-content-name-mismatch=0, unused-javascript=0"
     },
     {
       "eval": "pwa-accessibility",
@@ -71,7 +71,7 @@
       "threshold": 95,
       "pass": "pass",
       "blocking": true,
-      "details": "landing 100, score 100. landing: largest-contentful-paint=0.86, unused-javascript=0 | score: largest-contentful-paint=0.87, total-blocking-time=0.87, max-potential-fid=0.68, label-content-name-mismatch=0, unused-javascript=0"
+      "details": "landing 100, score 100. landing: largest-contentful-paint=0.87, max-potential-fid=0.75, unused-javascript=0 | score: largest-contentful-paint=0.87, label-content-name-mismatch=0, unused-javascript=0"
     },
     {
       "eval": "pwa-lcp-landing",
@@ -79,15 +79,15 @@
       "threshold": 1.5,
       "pass": "pass",
       "blocking": true,
-      "details": "0.94 s with applied throttling. Simulated estimate: 2.65 s."
+      "details": "0.94 s with applied throttling. Simulated estimate: 2.64 s."
     },
     {
       "eval": "pwa-lcp-score",
-      "score": 0.91,
+      "score": 0.95,
       "threshold": 1.5,
       "pass": "pass",
       "blocking": true,
-      "details": "0.91 s with applied throttling. Simulated estimate: 2.64 s."
+      "details": "0.95 s with applied throttling. Simulated estimate: 2.62 s."
     },
     {
       "eval": "privacy",

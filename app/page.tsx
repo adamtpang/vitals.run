@@ -69,9 +69,14 @@ export default async function Landing() {
             <PulseMark />
             Vitals
           </Link>
-          <Link href="/link" className="ml-auto inline-flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
-            I have a link
-          </Link>
+          <nav aria-label="Site" className="ml-auto flex items-center gap-5 sm:gap-7">
+            <Link href="/hackathon" data-nav="hackathon" className="inline-flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
+              Hackathon
+            </Link>
+            <Link href="/link" className="inline-flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
+              I have a link
+            </Link>
+          </nav>
         </div>
       </header>
 
