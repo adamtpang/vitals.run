@@ -1,5 +1,6 @@
 // Builds what the screens need from the data source. The fixture is the builder's real band series.
-// Live mode reads the same band's daily summaries from Sensor Bio and falls back to the fixture on any failure.
+// Live mode reads the same band's daily summaries from the active wearable source (lib/sources) and falls
+// back to the fixture on any failure.
 
 import {
   CRASH_DAYS,
@@ -14,7 +15,7 @@ import {
   type RoomBand,
 } from "./fixtures";
 import { dayLabel } from "./format";
-import { chicagoDay, liveConfig, loadLiveRows, type LiveEnv } from "./live";
+import { chicagoDay, type LiveEnv } from "./live";
 import { protocolFor, type Action } from "./protocol";
 import {
   baselineFromHistory,
@@ -29,11 +30,14 @@ import {
   type NightScore,
   type NightValues,
 } from "./score";
+import { activeSource, DEFAULT_SOURCE } from "./sources";
 
 export type ScoredDay = DayRow & { score: NightScore | null };
 
 export type Profile = {
   source: "fixture" | "live";
+  /** The wearable the nights came from, as the screens name it. */
+  device: string;
   /** When the live read finished, as an ISO time. Only set for a live profile. */
   syncedAt?: string;
   days: ScoredDay[];
@@ -98,7 +102,7 @@ function worstNight(days: ScoredDay[]): string | null {
  * One profile from real rows, fixture or live. Experiment days with no night yet become pending days.
  * Throws when the morning cannot be scored, so a thin live answer falls back to the fixture.
  */
-export function buildProfile(realRows: DayRow[], meta: { source: Profile["source"]; morning?: string; syncedAt?: string }): Profile {
+export function buildProfile(realRows: DayRow[], meta: { source: Profile["source"]; morning?: string; syncedAt?: string; device?: string }): Profile {
   const hasNight = (date: string) => realRows.some((r) => r.date === date && (r.hrv !== undefined || r.rhr !== undefined));
   const pending: DayRow[] = EXPERIMENT_DAYS.filter((date) => !hasNight(date)).map((date) => ({ date, pending: true }));
   const pendingDates = pending.map((d) => d.date);
@@ -116,6 +120,7 @@ export function buildProfile(realRows: DayRow[], meta: { source: Profile["source
   const topMetric = score.levers[0].metric;
   return {
     source: meta.source,
+    device: meta.device ?? DEFAULT_SOURCE.label,
     ...(meta.syncedAt ? { syncedAt: meta.syncedAt } : {}),
     days,
     morning: { date: morningDate, score, title: `Worst night, ${dayLabel(morningDate)}`, baseline: FIXTURE_BASELINE },
@@ -155,7 +160,7 @@ function baselinesBefore(rows: DayRow[], date: string): Partial<Record<MetricId,
  * Each night is scored only against the nights before it. The header shows the latest night that scored.
  * Throws when no night scores yet, so the caller can say the band needs more nights.
  */
-export function buildParticipantProfile(realRows: DayRow[], meta: { syncedAt: string }): Profile {
+export function buildParticipantProfile(realRows: DayRow[], meta: { syncedAt: string; device?: string }): Profile {
   const sorted = [...realRows].sort((a, b) => a.date.localeCompare(b.date));
   const strict = scoreSeries(sorted.map((r) => ({ date: r.date, values: valuesOf(r) })));
   const scoreOf = new Map(sorted.map((r, i) => [r.date, strict[i]]));
@@ -176,6 +181,7 @@ export function buildParticipantProfile(realRows: DayRow[], meta: { syncedAt: st
 
   return {
     source: "live",
+    device: meta.device ?? DEFAULT_SOURCE.label,
     syncedAt: meta.syncedAt,
     days,
     morning: { date: morningDay.date, score, title: `Latest night, ${dayLabel(morningDay.date)}`, baseline: baselinesBefore(sorted, morningDay.date) },
@@ -207,11 +213,12 @@ export type ProfileOptions = { now?: Date; timeoutMs?: number };
  * A timeout, a refused call or a thin answer returns the fixture profile. It never throws.
  */
 export async function resolveProfile(env: LiveEnv, options: ProfileOptions = {}): Promise<Profile> {
-  const config = liveConfig(env);
-  if (!config) return getFixtureProfile();
+  const source = activeSource(env);
+  const reader = source.connect(env);
+  if (!reader) return getFixtureProfile();
   try {
-    const rows = await loadLiveRows(config, { firstDay: PRESENTER_SERIES[0].date, ...options });
-    return buildProfile(rows, { source: "live", syncedAt: (options.now ?? new Date()).toISOString() });
+    const rows = await reader.readDays({ firstDay: PRESENTER_SERIES[0].date, ...options });
+    return buildProfile(rows, { source: "live", syncedAt: (options.now ?? new Date()).toISOString(), device: source.label });
   } catch {
     return getFixtureProfile();
   }
@@ -220,18 +227,19 @@ export async function resolveProfile(env: LiveEnv, options: ProfileOptions = {})
 const PARTICIPANT_DAYS = 10;
 
 /**
- * One paired band's profile, read live by its Sensor Bio user id. Null when live mode is off,
+ * One paired band's profile, read live by its id on the active wearable source. Null when live mode is off,
  * the read fails, or the band has too few nights. It never returns another band's numbers.
  */
 export async function resolveParticipantProfile(env: LiveEnv, userId: string, options: ProfileOptions = {}): Promise<Profile | null> {
-  const config = liveConfig({ ...env, SENSORBIO_USER_ID: userId });
-  if (!config) return null;
+  const source = activeSource(env);
+  const reader = source.connect(env, userId);
+  if (!reader) return null;
   const now = options.now ?? new Date();
   const first = new Date(`${chicagoDay(now)}T12:00:00Z`);
   first.setUTCDate(first.getUTCDate() - (PARTICIPANT_DAYS - 1));
   try {
-    const rows = await loadLiveRows(config, { firstDay: first.toISOString().slice(0, 10), ...options });
-    return buildParticipantProfile(rows, { syncedAt: now.toISOString() });
+    const rows = await reader.readDays({ firstDay: first.toISOString().slice(0, 10), ...options });
+    return buildParticipantProfile(rows, { syncedAt: now.toISOString(), device: source.label });
   } catch {
     return null;
   }

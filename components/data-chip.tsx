@@ -8,7 +8,7 @@ export function DataChip({ profile }: { profile: Profile }) {
   const live = profile.source === "live" && profile.syncedAt;
   return (
     <span data-source={profile.source}>
-      <Chip tone="teal">{live ? `Live from Sensor Bio, synced ${clockLabel(profile.syncedAt as string)}` : REAL_DATA_CHIP}</Chip>
+      <Chip tone="teal">{live ? `Live from ${profile.device}, synced ${clockLabel(profile.syncedAt as string)}` : REAL_DATA_CHIP}</Chip>
     </span>
   );
 }

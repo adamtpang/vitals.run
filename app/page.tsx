@@ -57,8 +57,8 @@ export default async function Landing() {
   const top = score.levers[0];
   const steps = [
     { title: "Your band measures", line: "Resting heart rate, HRV, breathing, sleep and steps, every night. No new hardware." },
-    { title: "Vitals reads it", line: "Daily summaries from Sensor Bio, read-only. Each night is compared with that band's own normal." },
-    { title: "Studies weigh it", line: `${CITATIONS.length} published studies set how much each signal counts. Then 48 hours of your own nights test the change.` },
+    { title: "Vitals reads it", line: "Daily summaries from Sensor Bio, read-only. Each night is compared with your own normal, not an average person's." },
+    { title: "Studies weigh it", line: `${CITATIONS.length} published heart studies set how much each signal counts. Then 48 hours of your own nights test the change.` },
   ];
 
   return (
@@ -70,7 +70,7 @@ export default async function Landing() {
             Vitals
           </Link>
           <Link href="/link" className="ml-auto inline-flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
-            I have a participant link
+            I have a link
           </Link>
         </div>
       </header>
@@ -81,7 +81,7 @@ export default async function Landing() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-bg),transparent_20%,transparent_80%,var(--color-bg))]" />
           <div className={`${WRAP} relative grid min-h-[calc(100svh-4rem)] items-center gap-10 py-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14`}>
             <div>
-              <p className="text-xs font-semibold tracking-[0.08em] text-teal uppercase">For Sensor Bio bands</p>
+              <p className="text-xs font-semibold tracking-[0.08em] text-teal uppercase">Heart health, from the band you already wear</p>
               <h1 className="display mt-4 text-[2rem] leading-[1.1] font-semibold sm:text-5xl xl:text-6xl">
                 Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and proves in 48 hours whether changing it worked.
               </h1>
@@ -124,7 +124,7 @@ export default async function Landing() {
           </div>
         </section>
 
-        <section data-section="how" aria-labelledby="how-title" className="bg-carbon text-ivory">
+        <section id="how" data-section="how" aria-labelledby="how-title" className="bg-carbon text-ivory">
           <div className={`${WRAP} py-12 md:py-16`}>
             <h2 id="how-title" className="text-xs font-semibold tracking-[0.08em] text-ember uppercase">
               How it works

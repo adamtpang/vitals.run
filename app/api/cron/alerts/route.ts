@@ -11,6 +11,7 @@ export async function GET(request: Request): Promise<Response> {
   try {
     const env = {
       VITALS_DATA_SOURCE: process.env.VITALS_DATA_SOURCE,
+      VITALS_WEARABLE: process.env.VITALS_WEARABLE,
       SENSORBIO_API_KEY: process.env.SENSORBIO_API_KEY,
       SENSORBIO_USER_ID: process.env.SENSORBIO_USER_ID,
       SENSORBIO_BASE_URL: process.env.SENSORBIO_BASE_URL,

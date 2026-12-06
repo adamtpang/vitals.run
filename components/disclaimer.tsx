@@ -9,10 +9,9 @@ export function Disclaimer() {
         <a href="https://github.com/adamtpang/vitals.run" target="_blank" rel="noreferrer" className={link}>
           GitHub
         </a>
-        <Link href="/#science" className={link}>
-          The science
+        <Link href="/#how" className={link}>
+          How it works
         </Link>
-        <span className="px-2 text-ink">#HackTheWaveform</span>
       </nav>
       <p className="mx-auto mt-2 max-w-2xl">
         Wellness strain index based on published population studies. Not a medical device. Not a validated risk

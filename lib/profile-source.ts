@@ -9,6 +9,7 @@ export async function getProfile(): Promise<Profile> {
   cacheLife("minutes");
   return resolveProfile({
     VITALS_DATA_SOURCE: process.env.VITALS_DATA_SOURCE,
+    VITALS_WEARABLE: process.env.VITALS_WEARABLE,
     SENSORBIO_API_KEY: process.env.SENSORBIO_API_KEY,
     SENSORBIO_USER_ID: process.env.SENSORBIO_USER_ID,
     SENSORBIO_BASE_URL: process.env.SENSORBIO_BASE_URL,
@@ -22,6 +23,7 @@ export async function getParticipantProfile(userId: string): Promise<Profile | n
   return resolveParticipantProfile(
     {
       VITALS_DATA_SOURCE: process.env.VITALS_DATA_SOURCE,
+      VITALS_WEARABLE: process.env.VITALS_WEARABLE,
       SENSORBIO_API_KEY: process.env.SENSORBIO_API_KEY,
       SENSORBIO_BASE_URL: process.env.SENSORBIO_BASE_URL,
     },

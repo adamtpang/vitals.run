@@ -23,7 +23,7 @@ export function LinkForm() {
   return (
     <form onSubmit={submit} className="mt-8 flex flex-col gap-4">
       <label htmlFor="participant-link" className="text-sm font-medium">
-        Paste your participant link
+        Paste your private link
       </label>
       <input
         id="participant-link"

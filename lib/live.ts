@@ -12,6 +12,8 @@ const MIN_NIGHTS = 3;
 
 export type LiveEnv = {
   VITALS_DATA_SOURCE?: string;
+  /** Which wearable source to read. Sensor Bio when not set. See lib/sources. */
+  VITALS_WEARABLE?: string;
   SENSORBIO_API_KEY?: string;
   SENSORBIO_USER_ID?: string;
   SENSORBIO_BASE_URL?: string;

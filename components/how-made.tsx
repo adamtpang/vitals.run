@@ -80,8 +80,8 @@ export function HowMade({ profile }: { profile: Profile }) {
 
       <p className="mt-5 text-sm leading-relaxed text-ivory/80" data-how-source>
         {live
-          ? `Read from Sensor Bio at ${clockLabel(profile.syncedAt as string)}. Daily summaries only, read-only.`
-          : "One real week from one Sensor Bio band, saved with the app."}{" "}
+          ? `Read from ${profile.device} at ${clockLabel(profile.syncedAt as string)}. Daily summaries only, read-only.`
+          : `One real week from one ${profile.device} band, saved with the app.`}{" "}
         Strain is the weighted sum, scaled from 0 (calm) to 100. The scale is ours, not a published risk score, and not a
         diagnosis.
       </p>
