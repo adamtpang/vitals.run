@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T21:57:53.224Z",
+  "generatedAt": "2026-12-06T23:22:22.560Z",
   "rows": [
     {
       "eval": "scoring",
@@ -59,11 +59,11 @@
     },
     {
       "eval": "pwa-performance",
-      "score": 92,
+      "score": 80,
       "threshold": 90,
-      "pass": "pass",
+      "pass": "fail",
       "blocking": true,
-      "details": "landing 93, score 92. landing: largest-contentful-paint=0.81, max-potential-fid=0.89, unused-javascript=0 | score: largest-contentful-paint=0.77, max-potential-fid=0.82, label-content-name-mismatch=0, unused-javascript=0"
+      "details": "landing 83, score 80. landing: total-blocking-time=0.51, max-potential-fid=0.44, mainthread-work-breakdown=0, unused-javascript=0.5 | score: total-blocking-time=0.35, max-potential-fid=0.04, mainthread-work-breakdown=0, label-content-name-mismatch=0, unused-javascript=0.5"
     },
     {
       "eval": "pwa-accessibility",
@@ -71,23 +71,23 @@
       "threshold": 95,
       "pass": "pass",
       "blocking": true,
-      "details": "landing 100, score 100. landing: largest-contentful-paint=0.81, max-potential-fid=0.89, unused-javascript=0 | score: largest-contentful-paint=0.77, max-potential-fid=0.82, label-content-name-mismatch=0, unused-javascript=0"
+      "details": "landing 100, score 100. landing: total-blocking-time=0.51, max-potential-fid=0.44, mainthread-work-breakdown=0, unused-javascript=0.5 | score: total-blocking-time=0.35, max-potential-fid=0.04, mainthread-work-breakdown=0, label-content-name-mismatch=0, unused-javascript=0.5"
     },
     {
       "eval": "pwa-lcp-landing",
-      "score": 0.94,
+      "score": 1.88,
       "threshold": 1.5,
-      "pass": "pass",
+      "pass": "fail",
       "blocking": true,
-      "details": "0.94 s with applied throttling. Simulated estimate: 2.88 s."
+      "details": "1.88 s with applied throttling. Simulated estimate: 2.36 s."
     },
     {
       "eval": "pwa-lcp-score",
-      "score": 0.99,
+      "score": 1.56,
       "threshold": 1.5,
-      "pass": "pass",
+      "pass": "fail",
       "blocking": true,
-      "details": "0.99 s with applied throttling. Simulated estimate: 3.04 s."
+      "details": "1.56 s with applied throttling. Simulated estimate: 1.17 s."
     },
     {
       "eval": "privacy",

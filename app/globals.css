@@ -36,6 +36,7 @@
 @theme inline {
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-karla), var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -61,29 +62,10 @@ body::before {
   z-index: 50;
 }
 
-/* The light the glass sits on: three soft pools of the palette, fixed behind every screen. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(34rem 26rem at 8% -4%, #ffe0c0cc, transparent 68%),
-    radial-gradient(30rem 24rem at 104% 18%, #e5622f2e, transparent 66%),
-    radial-gradient(36rem 28rem at 40% 108%, #1a293424, transparent 68%);
-}
-
-/* Frosted glass. Every card gets the lit top edge and the soft drop. Bars that content scrolls under also blur. */
-.bg-card,
-.surface,
-.featured,
-.glass {
-  box-shadow:
-    0 1px 0 0 #ffffffe6 inset,
-    0 0 0 1px #ffffff66 inset,
-    0 1px 2px 0 #1a29340a,
-    0 18px 40px -26px #1a293452;
+/* Flat, like Sensor Bio's own pages (Dec 6): no light pools and no drop shadows. A card is a tint and a 1px line.
+   Bars that content scrolls under still blur. */
+.bg-card {
+  box-shadow: inset 0 0 0 1px var(--color-line);
 }
 
 .glass {
@@ -249,16 +231,16 @@ html {
   letter-spacing: -0.03em;
 }
 
-.page-glow {
-  background:
-    radial-gradient(56rem 36rem at 0% 0%, #ffe0c099, transparent 62%),
-    radial-gradient(48rem 34rem at 92% 12%, #e5622f24, transparent 62%);
-  background-repeat: no-repeat;
+/* Page headings are light, as on Sensor Bio's pages. The score number is not a heading and stays heavy. */
+h1.display {
+  font-weight: 300;
+  letter-spacing: 0.01em;
 }
 
-.score-glow {
-  background: radial-gradient(28rem 22rem at 78% 8%, #e5622f29, transparent 65%);
-  background-repeat: no-repeat;
+/* Small capital labels: Karla bold. */
+.uppercase {
+  font-family: var(--font-label);
+  font-weight: 700;
 }
 
 .surface {
@@ -266,31 +248,22 @@ html {
   border: 1px solid var(--color-line);
 }
 
+/* Buttons: a flat pill in Manrope bold. */
 .cta {
-  box-shadow:
-    0 1px 0 0 #ffffff4d inset,
-    0 10px 26px -12px #b84a1fb3;
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
-.cta:hover {
-  box-shadow:
-    0 1px 0 0 #ffffff4d inset,
-    0 14px 36px -10px #b84a1fd9;
-}
-
+/* The phone bezel is drawn with rings. No glow under it. */
 .phone-frame {
   box-shadow:
     0 0 0 1px #1a293433,
     0 0 0 9px #1a2934,
-    0 0 0 10px #ffffff80,
-    0 40px 90px -30px #e5622f73,
-    0 30px 60px -30px #1a293480;
+    0 0 0 10px #ffffff80;
 }
 
 .featured {
-  background:
-    radial-gradient(26rem 14rem at 0% 0%, #e5622f26, transparent 70%),
-    var(--color-card);
+  background: var(--color-card);
   border: 1px solid #e5622f61;
 }
 
@@ -372,10 +345,6 @@ body:has([data-tabbar]) {
 .below-fold {
   content-visibility: auto;
   contain-intrinsic-size: auto 46rem;
-}
-
-.final-glow {
-  background: radial-gradient(40rem 22rem at 50% 100%, #e5622f2e, transparent 70%);
 }
 
 /* App screens: day carousel, check rows, chat bubbles, skeletons, and the pulse trace. */
@@ -697,53 +666,17 @@ body:has([data-tabbar]) {
   html {
     color-scheme: dark;
   }
-  body::after {
-    background:
-      radial-gradient(34rem 26rem at 8% -4%, #ff71401f, transparent 68%),
-      radial-gradient(30rem 24rem at 104% 18%, #ff714014, transparent 66%);
-  }
-  .bg-card,
-  .surface,
-  .featured,
-  .glass {
-    box-shadow:
-      0 1px 0 0 #ffffff12 inset,
-      0 0 0 1px #ffffff0a inset,
-      0 18px 40px -26px #000000cc;
-  }
   .glass {
     background: #1b1a18d9;
   }
-  .page-glow {
-    background:
-      radial-gradient(56rem 36rem at 0% 0%, #ff71401f, transparent 62%),
-      radial-gradient(48rem 34rem at 92% 12%, #ff714014, transparent 62%);
-    background-repeat: no-repeat;
-  }
-  .score-glow {
-    background: none;
-  }
   .featured {
-    background:
-      radial-gradient(26rem 14rem at 0% 0%, #ff71401f, transparent 70%),
-      var(--color-card);
     border-color: #ff714052;
-  }
-  .cta,
-  .cta:hover {
-    box-shadow:
-      0 1px 0 0 #ffffff40 inset,
-      0 14px 34px -14px #ff7140b3;
   }
   .phone-frame {
     box-shadow:
       0 0 0 1px #ffffff1f,
       0 0 0 9px #0b0a0a,
-      0 0 0 10px #ffffff26,
-      0 40px 90px -30px #ff714066;
-  }
-  .final-glow {
-    background: radial-gradient(40rem 22rem at 50% 100%, #ff71401f, transparent 70%);
+      0 0 0 10px #ffffff26;
   }
   .skeleton::after {
     background: linear-gradient(90deg, transparent, #ffffff14, transparent);

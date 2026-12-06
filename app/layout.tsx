@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Manrope } from "next/font/google";
+import { DM_Sans, Karla, Manrope } from "next/font/google";
 import "./globals.css";
 import { Disclaimer } from "@/components/disclaimer";
 import { SwRegister } from "@/components/sw-register";
 
 const body = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"] });
 const display = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
+const label = Karla({ variable: "--font-karla", subsets: ["latin"], weight: "700" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vitals.run"),
@@ -36,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable} h-full antialiased`}>
+    <html lang="en" className={`${body.variable} ${display.variable} ${label.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <div className="flex-1">{children}</div>
         <Disclaimer />
