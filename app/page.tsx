@@ -12,6 +12,7 @@ import { PRESENTER_KEY } from "@/lib/tokens";
 import { loopingPulse, tracePath } from "@/lib/waveform";
 
 const WRAP = "mx-auto w-full max-w-[75rem] px-5 sm:px-8";
+const WHO = "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)";
 const TILE_W = 1200;
 const TILE_H = 150;
 
@@ -78,12 +79,17 @@ export default async function Landing() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-bg),transparent_20%,transparent_80%,var(--color-bg))]" />
           <div className={`${WRAP} relative grid min-h-[calc(100svh-4rem)] items-center gap-10 py-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14`}>
             <div>
-              <p className="text-xs font-semibold tracking-[0.08em] text-teal uppercase">Heart disease is the world&apos;s #1 killer</p>
+              <p className="text-xs font-semibold tracking-[0.08em] text-rose uppercase" data-hero-stat>
+                The world&apos;s #1 killer.{" "}
+                <a href={WHO} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
+                  19.8M deaths in 2022
+                </a>
+              </p>
               <h1 className="display mt-4 text-[2.5rem] leading-[1.05] font-semibold sm:text-6xl xl:text-7xl">
-                It builds in silence. See what is straining your heart.
+                Heart disease is silent. Your heart isn&apos;t.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-                Vitals reads your Sensor Bio band and weighs each signal by published heart disease studies. Then it gives you a plan.
+                Vitals reads your Sensor Bio band, shows what is straining your heart, and gives you a plan to bring it down.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <AppLink

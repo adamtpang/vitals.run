@@ -6,7 +6,7 @@ import { BASE } from "../server";
 import { percentRow, type Check, type Row } from "../types";
 
 export const SECTIONS = ["top-bar", "hero", "how", "footer"];
-export const SENTENCE = "It builds in silence. See what is straining your heart.";
+export const SENTENCE = "Heart disease is silent. Your heart isn't.";
 export const BUTTONS = ["See the demo", "Open your band"];
 
 type Layout = {

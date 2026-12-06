@@ -27,7 +27,7 @@ There is still no self-serve pairing. "Open your band" needs one of the private 
 A person lands on vitals.run on a phone and knows what it is before scrolling.
 
 - A label above the headline names the problem: "Heart disease is the world's #1 killer" (WHO fact sheet, linked on the Why page).
-- The headline is short: **"It builds in silence. See what is straining your heart."** (Adam's pick, Dec 5. "See your heart disease risk" was turned down: the app is not a risk score.)
+- The headline is short and puts heart disease first: **"Heart disease is silent. Your heart isn't."** (Dec 5, after Adam asked for heart disease in the headline itself and pointed at ramp.com's two-beat line as the bar. The earlier pick was "It builds in silence. See what is straining your heart." "See your heart disease risk" was turned down: the app is not a risk score.)
 - One line under it: "Vitals reads your Sensor Bio band and weighs each signal by published heart disease studies. Then it gives you a plan."
 - Under the buttons: "Built on the Sensor Bio band", linking to sensorbio.com, with "Not affiliated with Sensor Bio."
 - The long sentence used today moves to the page description (metadata), not the screen.
