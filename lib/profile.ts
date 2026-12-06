@@ -32,6 +32,9 @@ import {
 } from "./score";
 import { activeSource, DEFAULT_SOURCE } from "./sources";
 
+import type { NightPair } from "./beats";
+import { PRESENTER_BEATS } from "./beats-data";
+
 export type ScoredDay = DayRow & { score: NightScore | null };
 
 export type Profile = {
@@ -57,6 +60,8 @@ export type Profile = {
   /** Hard nights called out on the experiment screen, and the chart band around them. Empty for most bands. */
   crashNights: readonly string[];
   crashDays: readonly string[];
+  /** A few seconds of this band's real pulse recording. Only set when one exists. Scoring never reads it. */
+  beats?: NightPair;
 };
 
 function valuesOf(row: DayRow): NightValues {
@@ -88,7 +93,7 @@ export function leverTally(topLevers: MetricId[]): { metric: MetricId; count: nu
 }
 
 export function getFixtureProfile(): Profile {
-  return buildProfile(PRESENTER_SERIES, { source: "fixture", morning: SCRIPTED_MORNING });
+  return { ...buildProfile(PRESENTER_SERIES, { source: "fixture", morning: SCRIPTED_MORNING }), beats: PRESENTER_BEATS };
 }
 
 /** The date of the scored day with the highest strain. The earliest one wins a tie. */

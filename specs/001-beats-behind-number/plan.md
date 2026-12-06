@@ -97,7 +97,7 @@ with the page it sits on.
 ## Build order
 
 1. `lib/beats.ts` and its tests (types, variation of a run of gaps, picking a 15 second slice).
-2. `scripts/prepare-beats.mjs`, run once against the export, writing `lib/beats-data.ts`. Check by
+2. `scripts/prepare-beats.ts`, run once against the export, writing `lib/beats-data.ts`. Check by
    eye that the band's beat times line up with the peaks of the trace (see research, open risk).
 3. `components/beat-view.tsx`, then the control in `components/how-made.tsx`, demo profile only.
 4. Fallback check: a participant link shows no control and no trace.

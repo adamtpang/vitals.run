@@ -1,3 +1,4 @@
+import { BeatView } from "@/components/beat-view";
 import { citation, shortRef } from "@/lib/citations";
 import { clockLabel, dayLabel } from "@/lib/format";
 import type { Profile } from "@/lib/profile";
@@ -67,6 +68,7 @@ export function HowMade({ profile }: { profile: Profile }) {
                 {shortRef(row.source)} · {row.source.hrLabel}
               </a>
             </p>
+            {row.metric === "hrv" && profile.beats && profile.beats.hard.night === date && <BeatView pair={profile.beats} />}
           </li>
         ))}
       </ol>

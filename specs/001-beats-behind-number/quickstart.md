@@ -12,7 +12,7 @@ for the data.
 ## 1. Regenerate the data file (only if the stretches change)
 
 ```text
-node scripts/prepare-beats.mjs <path to the raw export zip>
+npx tsx scripts/prepare-beats.ts <path to the raw export zip>
 ```
 
 Expected: it prints the two chosen stretches (night, clock time, beats, variation) and rewrites

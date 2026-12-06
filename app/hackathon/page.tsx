@@ -75,11 +75,11 @@ export default function HackathonPage() {
   const built = [
     {
       title: "What it reads",
-      line: "Daily summaries from the Sensor Bio read API: recovery, resting heart rate, HRV, breathing, sleep and steps. Read-only.",
+      line: "Daily summaries from the Sensor Bio read API for every paired band: recovery, resting heart rate, HRV, breathing, sleep and steps. Read-only. For one band it also reads the raw recording: 110,284 heartbeats with the gap between each, and the pulse waveform behind them. Tap the number, then See the beats.",
     },
     {
       title: "What it does not use yet",
-      line: "The Sensor Bio SDK and the raw PPG waveform. The band is read through one small module, so the SDK's live stream can be added as a second source.",
+      line: "The Sensor Bio SDK's live stream, and raw recordings from the other bands. The band is read through one small module, so the SDK can be added as a second source.",
     },
     {
       title: "Whose data",

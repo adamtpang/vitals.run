@@ -69,7 +69,21 @@ so it works from the saved offline copy and adds nothing to hydration.
 **Alternatives considered**: a second dialog (rejected: a sheet on top of a sheet); bringing back the
 waveform screen (rejected: cut by Adam on December 5, and the app stays at three screens).
 
-## Open risk, to settle in the build
+## 6. Do the band's beat times sit on the peaks? (settled in the build, task T006)
 
-Whether the band's beat timestamps sit on the peaks of the green trace or lag them by a fixed amount.
-Not checked yet. The plan says what happens in each case.
+**Decision**: on the peaks. Marks are drawn at the band's own beat times with no shift.
+
+Checked on 16 candidate stretches across both nights: the band's beat time sits on average 2 to 25 ms
+from the nearest high point of the green trace, with a spread of 22 to 80 ms. Samples are 20 ms apart,
+so that is within one to four samples. A few marks on the normal night sit slightly off the top of a
+pulse. They are left where the band put them.
+
+## 7. What the two shipped stretches are
+
+- The hard night, December 3, 4:46 AM Central: 19 beats, gaps 748 to 843 ms, variation 17.8 ms.
+- A normal night, December 1, 4:02 AM Central: 17 beats, gaps 797 to 987 ms, variation 42.9 ms.
+
+One change from the plan: the trace has a one second moving mean subtracted, so the slow rise and fall
+from breathing does not hide the pulses. The source line under the view says so. Beat times and gaps
+are untouched. The script is `scripts/prepare-beats.ts` and runs with `npx tsx`, not a `.mjs` file,
+so it can share the tested arithmetic in `lib/beats.ts`.

@@ -27,8 +27,10 @@ not only daily summaries), from more than one person, and the judge can see that
 it named in the pitch. Devpost says "Using the Sensor Bio SDK/API is part of the judging." An
 organizer wrote that the best projects "will probably use data from more than one person."
 
-- Today, about 2.5: the read API only, daily summaries, read-only, for every paired band (15 scored
-  when last checked). No raw data. No SDK.
+- Before spec 001, about 2.5: the read API only, daily summaries, read-only, for every paired band
+  (15 scored when last checked). No raw data. No SDK.
+- Spec 001 was built on the evening of December 5: the beat view reads one band's raw recording
+  (110,284 heartbeats, two 15 second stretches shown). Not yet deployed or opened on a phone.
 - What holds it back: asked "did you use the raw data or the SDK?", the true answer is no.
 - What a 5 needs: spec 001 (the beats behind the number) live, and the pitch naming the API, the
   band count and the raw beats in plain words. A live SDK stream is out of reach: the SDK is for

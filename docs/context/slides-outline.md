@@ -36,7 +36,11 @@ And it tells me what that's worth. If my HRV gets back to my normal, 72 becomes 
 
 [Tap the number.]
 
-And this is how it got there. Each signal is compared with my own normal, not an average person's. My HRV was 25 against a normal of 45. How much each signal counts comes from a published study. This one is 8 studies and about 22,000 people.
+And this is how it got there. Each signal is compared with my own normal, not an average person's. My HRV was 25 against a normal of 45. How much each signal counts comes from a published study.
+
+[Tap "See the beats".]
+
+And these are my real heartbeats, from the band's raw recording. Almost flat on the bad night. Moving on a normal one.
 
 ### 4. Proof (1:25 to 2:05)
 
@@ -78,8 +82,9 @@ It's live at vitals.run. Heart disease is silent until it isn't.
 
 - **Is this a diagnosis?** No. It's a wellness strain index. It doesn't detect or treat anything, and it tells you to see a clinician for symptoms. The scale is ours, not a validated risk score.
 - **You only have a week of data.** Yes. That's why each person is scored against their own earlier nights, and the weights come from studies of thousands of people, not from our data.
-- **Did you use the SDK?** No. We used the read API: daily summaries for every band in the org, read-only. The band is read through one small module, so the SDK's live stream is the next source to plug in.
-- **Why not the raw waveform, AFib or blood pressure?** The band has no ECG and no cuff, and we would not claim what we can't measure. We built on the signals that have outcome studies behind them.
+- **Did you use the SDK or the raw data?** The API and the raw recording, not the live SDK. *[Tap the number, then "See the beats".]* Daily summaries come from the read API for every paired band, read-only. For my own band I also read the raw recording: 110,284 heartbeats with the gap between each, and the pulse waveform. The live SDK is for native phone apps and this is a web app, so that stream is the next source to plug in.
+- **Why not AFib or blood pressure from the waveform?** The band has no ECG and no cuff, and we would not claim what we can't measure. The waveform is there to show the heartbeats under the HRV number, nothing more. The score is built on the signals that have outcome studies.
+- **Why is the beat view 18 and 43 when the HRV says 25 and 45?** The 25 and 45 are the platform's figures for the whole night. The beat view is 15 seconds of each night, worked out from the band's own beat gaps, and it is labeled that way.
 - **How is the comparison private?** Each band is stored as a strain number under a salted hash. No user id, name or email. Nothing shows until five bands have a score.
 - **Only 15 of 50 bands?** A band needs four synced nights before it can be scored against its own normal. The rest show up as they sync.
 - **Is 72 to 32 a prediction?** No. It's arithmetic. It's what the number would be if that one signal sat at my normal. Whether lights out by 10 gets me there is what the 48-hour experiment tests.
@@ -96,6 +101,7 @@ These are Adam's to confirm. None of them is checked by the app.
 - "Number one cause of death" is not sourced anywhere in these notes. Find the source (the WHO cardiovascular disease fact sheet is the usual one) and check it before you say it.
 - The Proof numbers do not exist yet. Sunday's night has to sync first. Open the Proof screen Sunday morning and pick the matching version of section 4.
 - "72 becomes 32" is the demo week. Read the two numbers off the screen under "Change this first".
+- The "See the beats" line is new on December 5 and swaps in for "This one is 8 studies and about 22,000 people", which moved to Q&A. Say it only if the beat view has been opened on your phone on the live site. It is a draft in your voice, so change the words if they are not yours.
 - The coach is not in the 3 minutes. It is a Q&A move. It is a real model now (Claude Haiku 5.5), so it can say something wrong. Tap one of the preset questions, which were tested, and do not type a new one live.
 - The coach needs Wi-Fi for model answers. Offline it gives the scripted answer and labels it that way.
 - The live count on the Others screen may not be 15 on Sunday. Read the number off the screen.

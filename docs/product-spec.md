@@ -580,6 +580,8 @@ A missing or unknown token renders the landing-style error from section 4. It do
 
 Removed from the app on Dec 5 at Adam's call: there was no real PPG file to show. The address now leads to the number screen.
 
+Later on Dec 5 the real recording came back in a smaller form (specs/001-beats-behind-number): "See the beats" on the HRV row of the "how this was made" sheet. `scripts/prepare-beats.ts` is run by hand against the builder's raw export and writes `lib/beats-data.ts`, two 15 second stretches. The view makes no stiffness, blood pressure or disease claim, and it does not feed the score.
+
 
 A calm PPG replay. One trace, about 8 seconds, looping, with a beats-per-minute readout only if the fixture has a rate.
 

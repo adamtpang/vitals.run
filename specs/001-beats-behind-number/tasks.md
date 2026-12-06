@@ -29,12 +29,12 @@ description: "Task list for the beats behind the number"
 
 **Purpose**: the types, the arithmetic and the real data.
 
-- [ ] T002 Write failing unit tests in `lib/beats.test.ts` for: variation of a run of gaps (RMSSD), picking a slice of 8 to 20 seconds with at least 8 beats, and rejecting a run with a break (data-model.md `RecordingStretch.seconds`, `RecordingStretch.beats`).
-- [ ] T003 Write `lib/beats.ts`: the `RecordingStretch` and `NightPair` types from data-model.md, `stretchVariation` (data-model.md `RecordingStretch.stretchVariation`), slice picking, and the layout helper that turns beat offsets into x positions. Make T002 pass.
-- [ ] T004 Write `scripts/prepare-beats.mjs`: takes the export zip path as its argument, reads the beat-to-beat file and the green pulse samples for the nights of December 1 and December 3, picks one 15 second slice per night from the candidates in research.md section 2, thins samples to about 25 per second and scales them 0 to 1 (data-model.md `RecordingStretch.hz`, `RecordingStretch.samples`), and writes `lib/beats-data.ts`. It must write no user id, no file path and no full device timestamp, only `night`, `label` and `clock` to the minute (data-model.md `RecordingStretch.night`, `RecordingStretch.label`, `RecordingStretch.clock`).
-- [ ] T005 Run T004 once against the export outside the repository. Check that `git status` shows `lib/beats-data.ts` and nothing under `data/`, and that the file is under 20 KB.
-- [ ] T006 Settle the open risk from research.md: compare the band's beat offsets with the peaks of the green samples in both stretches. Record the result in research.md as one of: on the peaks, constant lag of N ms, or not constant. Do not move any mark by hand.
-- [ ] T007 Add a unit test in `lib/beats.test.ts` that the generated `lib/beats-data.ts` obeys the data model: both stretches 8 to 20 seconds, at least 8 beats each, every sample between 0 and 1, `stretchVariation` equal to the value recomputed from `beats`, a lower variation on the hard night than the normal night, and no string that looks like an id, an email or a path (data-model.md `NightPair.hard`, `NightPair.normal`, `NightPair.source`).
+- [x] T002 Write failing unit tests in `lib/beats.test.ts` for: variation of a run of gaps (RMSSD), picking a slice of 8 to 20 seconds with at least 8 beats, and rejecting a run with a break (data-model.md `RecordingStretch.seconds`, `RecordingStretch.beats`).
+- [x] T003 Write `lib/beats.ts`: the `RecordingStretch` and `NightPair` types from data-model.md, `stretchVariation` (data-model.md `RecordingStretch.stretchVariation`), slice picking, and the layout helper that turns beat offsets into x positions. Make T002 pass.
+- [x] T004 Write `scripts/prepare-beats.ts`: takes the export zip path as its argument, reads the beat-to-beat file and the green pulse samples for the nights of December 1 and December 3, picks one 15 second slice per night from the candidates in research.md section 2, thins samples to about 25 per second and scales them 0 to 1 (data-model.md `RecordingStretch.hz`, `RecordingStretch.samples`), and writes `lib/beats-data.ts`. It must write no user id, no file path and no full device timestamp, only `night`, `label` and `clock` to the minute (data-model.md `RecordingStretch.night`, `RecordingStretch.label`, `RecordingStretch.clock`).
+- [x] T005 Run T004 once against the export outside the repository. Check that `git status` shows `lib/beats-data.ts` and nothing under `data/`, and that the file is under 20 KB.
+- [x] T006 Settle the open risk from research.md: compare the band's beat offsets with the peaks of the green samples in both stretches. Record the result in research.md as one of: on the peaks, constant lag of N ms, or not constant. Do not move any mark by hand.
+- [x] T007 Add a unit test in `lib/beats.test.ts` that the generated `lib/beats-data.ts` obeys the data model: both stretches 8 to 20 seconds, at least 8 beats each, every sample between 0 and 1, `stretchVariation` equal to the value recomputed from `beats`, a lower variation on the hard night than the normal night, and no string that looks like an id, an email or a path (data-model.md `NightPair.hard`, `NightPair.normal`, `NightPair.source`).
 
 **Checkpoint**: real data is in the repository as one small file, and the arithmetic is tested.
 
@@ -46,12 +46,12 @@ description: "Task list for the beats behind the number"
 
 **Independent Test**: quickstart.md step 3.
 
-- [ ] T008 [US1] Write `components/beat-view.tsx`: a server component that takes a `NightPair` and draws, per stretch, the trace (reusing `tracePath` from `lib/waveform.ts`), a mark per beat, the gap per beat, the label, and "Variation in this stretch: N ms". Hard night first. Use every marker in contracts/beat-view.md. Marks follow the outcome of T006: on the trace if aligned or constant lag, otherwise a row of gaps under the trace.
-- [ ] T009 [US1] Add the caption (`[data-beats-caption]`) and the source line (`[data-beats-source]`, from `NightPair.source`) to `components/beat-view.tsx`. Caption wording: a recording from the band, shown to explain the number, not a measure of disease. Check the wording against `evals/diagnostic-blocklist.txt` and the pattern list in `evals/suites/demo-e2e.ts` by reading them, without editing either.
-- [ ] T010 [US1] Attach the `NightPair` from `lib/beats-data.ts` to the demo profile in `lib/profile.ts` as an optional field. Scoring code must not read it (spec FR-010).
-- [ ] T011 [US1] In `components/how-made.tsx`, inside the HRV row, render a native `<details>` with summary "See the beats" (`[data-beats-open]`) containing the beat view, only when the profile has a `NightPair`. Leave the row's own HRV value and label unchanged (spec FR-007).
-- [ ] T012 [US1] Style for a phone in `app/globals.css` or component classes: readable at 390 px wide, traces stacked, tap target at least 44 px, colors from existing tokens on the dark sheet. Respect reduced motion (no animation is needed).
-- [ ] T013 [US1] Run the app locally, open `/demo`, and take phone-size and desktop screenshots of the open beat view. Check each acceptance scenario of story 1 by eye.
+- [x] T008 [US1] Write `components/beat-view.tsx`: a server component that takes a `NightPair` and draws, per stretch, the trace (reusing `tracePath` from `lib/waveform.ts`), a mark per beat, the gap per beat, the label, and "Variation in this stretch: N ms". Hard night first. Use every marker in contracts/beat-view.md. Marks follow the outcome of T006: on the trace if aligned or constant lag, otherwise a row of gaps under the trace.
+- [x] T009 [US1] Add the caption (`[data-beats-caption]`) and the source line (`[data-beats-source]`, from `NightPair.source`) to `components/beat-view.tsx`. Caption wording: a recording from the band, shown to explain the number, not a measure of disease. Check the wording against `evals/diagnostic-blocklist.txt` and the pattern list in `evals/suites/demo-e2e.ts` by reading them, without editing either.
+- [x] T010 [US1] Attach the `NightPair` from `lib/beats-data.ts` to the demo profile in `lib/profile.ts` as an optional field. Scoring code must not read it (spec FR-010).
+- [x] T011 [US1] In `components/how-made.tsx`, inside the HRV row, render a native `<details>` with summary "See the beats" (`[data-beats-open]`) containing the beat view, only when the profile has a `NightPair`. Leave the row's own HRV value and label unchanged (spec FR-007).
+- [x] T012 [US1] Style for a phone in `app/globals.css` or component classes: readable at 390 px wide, traces stacked, tap target at least 44 px, colors from existing tokens on the dark sheet. Respect reduced motion (no animation is needed).
+- [x] T013 [US1] Run the app locally, open `/demo`, and take phone-size and desktop screenshots of the open beat view. Check each acceptance scenario of story 1 by eye.
 
 **Checkpoint**: story 1 works on its own and can be shown.
 
@@ -63,9 +63,9 @@ description: "Task list for the beats behind the number"
 
 **Independent Test**: quickstart.md step 4.
 
-- [ ] T014 [US2] Add a unit test (in `lib/beats.test.ts` or beside the profile tests) that a live participant profile carries no `NightPair`, and that only the fixture profile does.
-- [ ] T015 [US2] Search the repository for any path that could show the synthetic pulse from `lib/waveform.ts` inside the sheet, and confirm there is none. The synthetic pulse stays on the landing page only, where it is decoration.
-- [ ] T016 [US2] Open a participant-style page locally (a non-demo token from the local fixture) and confirm no `[data-beats-open]` and no `[data-beats]` in the page.
+- [x] T014 [US2] Add a unit test (in `lib/beats.test.ts` or beside the profile tests) that a live participant profile carries no `NightPair`, and that only the fixture profile does.
+- [x] T015 [US2] Search the repository for any path that could show the synthetic pulse from `lib/waveform.ts` inside the sheet, and confirm there is none. The synthetic pulse stays on the landing page only, where it is decoration.
+- [x] T016 [US2] Open a participant-style page locally (a non-demo token from the local fixture) and confirm no `[data-beats-open]` and no `[data-beats]` in the page.
 
 **Checkpoint**: stories 1 and 2 both hold.
 
@@ -77,16 +77,16 @@ description: "Task list for the beats behind the number"
 
 **Independent Test**: read the hackathon page and the pitch notes against the running app.
 
-- [ ] T017 [P] [US3] Edit `app/hackathon/page.tsx`: "What it reads" adds the raw recording for one band (beat-to-beat intervals and pulse waveform, with the real beat count from `NightPair.source`). "What it does not use yet" keeps the SDK live stream and says raw recordings from other bands are not used.
-- [ ] T018 [P] [US3] Edit `docs/context/slides-outline.md`: one sentence for section 3 (under 10 seconds, replacing rather than adding words so the script stays near 420), the new answer to "Did you use the SDK?", and a "Before you say it" line that the beat view must have been opened on the phone first. Follow `STYLE.md` and the `humanize` skill, facts fixed.
-- [ ] T019 [P] [US3] Edit `docs/context/winning-plan.md`, `docs/context/score-plan.md` and `docs/product-spec.md` section 13 so they describe the beat view as built.
+- [x] T017 [P] [US3] Edit `app/hackathon/page.tsx`: "What it reads" adds the raw recording for one band (beat-to-beat intervals and pulse waveform, with the real beat count from `NightPair.source`). "What it does not use yet" keeps the SDK live stream and says raw recordings from other bands are not used.
+- [x] T018 [P] [US3] Edit `docs/context/slides-outline.md`: one sentence for section 3 (under 10 seconds, replacing rather than adding words so the script stays near 420), the new answer to "Did you use the SDK?", and a "Before you say it" line that the beat view must have been opened on the phone first. Follow `STYLE.md` and the `humanize` skill, facts fixed.
+- [x] T019 [P] [US3] Edit `docs/context/winning-plan.md`, `docs/context/score-plan.md` and `docs/product-spec.md` section 13 so they describe the beat view as built.
 
 ---
 
 ## Phase 6: Polish and the gate
 
-- [ ] T020 Run `npx vitest run` and `npm run lint`. Fix anything this change caused.
-- [ ] T021 Run `npm run evals`. Every blocking row must pass and none may drop against T001. Commit with `evals/scorecard.json`. Never commit `evals/screens/`.
+- [x] T020 Run `npx vitest run` and `npm run lint`. Fix anything this change caused.
+- [x] T021 Run `npm run evals`. Every blocking row must pass and none may drop against T001. Commit with `evals/scorecard.json`. Never commit `evals/screens/`.
 - [ ] T022 Offline check from quickstart.md step 5.
 - [ ] T023 Stop and show Adam the screenshots and the diff summary. Merging to `main`, pushing and the production deploy each need his go.
 - [ ] T024 After the deploy, Adam opens the live site on a real phone (quickstart.md step 7). Until this is done the beat view stays out of the pitch.
