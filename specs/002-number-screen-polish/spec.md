@@ -120,7 +120,7 @@ The lower half of the Number screen is quieter. The coach button moves up to sit
 ## Assumptions
 
 - Stories ship in order. If time runs out, story 1 alone is worth shipping, and stories 2 and 3 are dropped without harm.
-- The three state words and their rule are an agent's proposal built on thresholds already in the scoring code. Adam can change the words before the build.
+- The three state words and their rule are an agent's proposal built on thresholds already in the scoring code. Adam approved these three words on 2026-12-05.
 - The arithmetic for the what-if already exists and is unit tested. This feature adds no new formula.
 - The Number screen keeps its warm light look. Dark themes, multiple rings and any "cut your risk" wording seen in peer apps are deliberately not adopted.
 - Reference boards of peer apps are a private study copy outside the repository and are never published.
