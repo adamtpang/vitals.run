@@ -88,10 +88,10 @@ A judge reading the hackathon page, or asking in Q&A, gets a true and specific a
 - **FR-009**: The beat view MUST NOT show a synthetic or sample trace as a recording. If no real recording is available for a profile, the control is absent or the view is labeled as an example from another band.
 - **FR-010**: The beat view MUST NOT change the Heart Strain score or any weight. It explains one input and adds nothing to the scoring.
 - **FR-011**: The published app MUST contain only the short stretches that are displayed, with no name, email or user id. The full raw recording MUST NOT be published, committed or sent to any outside service.
-- **FR-012**: The recording shown on the public demo MUST be from a wearer who has agreed to it being shown. [NEEDS CLARIFICATION: whose band is the demo recording from, and have they agreed to a few seconds of their pulse being on the public site?]
+- **FR-012**: The recording shown on the public demo MUST be from a wearer who has agreed to it being shown. Answered by Adam on 2026-12-05: the demo recording is his own band, and he agreed to it being the demo example. No other person's recording is shown.
 - **FR-013**: The hackathon page and the pitch notes MUST describe raw data use truthfully for the state of the app at the time: what is shown, from how many bands, and what is not used.
 - **FR-014**: The beat view MUST open and be readable on a phone, and MUST work from the saved copy with no connection.
-- **FR-015**: The feature depends on the raw recording being available to build from. [NEEDS CLARIFICATION: is the 7-day raw export (pulse waveform and beat-to-beat file) on this computer, or can it be pulled tonight? Without it this feature cannot be built honestly and is deferred.]
+- **FR-015**: The feature depends on the raw recording being available to build from. Answered on 2026-12-05: Adam's 7-day raw export (November 28 to December 4, pulse waveform and beat-to-beat file) is on this computer, outside the repository. It stays outside the repository. Only the short displayed stretches are copied in.
 
 ### Key Entities
 
@@ -119,4 +119,5 @@ A judge reading the hackathon page, or asking in Q&A, gets a true and specific a
 - A live stream from the band on stage is out of scope. The band's SDK is for native phone apps and Vitals is a web app.
 - The stretches are prepared ahead of time from the export and saved as small fixed data. The app does not read the raw export while running.
 - Event data rules apply: raw files are never posted publicly, names and emails are removed, and downloaded data is deleted by December 13, 2026.
+- Out of scope here, asked for by Adam on 2026-12-05 and kept for its own spec: any Sensor Bio user pairing their own band to Vitals, and people opting in to see a score from their own data. Participants in the hackathon group can already open their own score from a private link.
 - "A night close to the person's normal" means the night in the recording whose HRV is nearest the person's baseline, chosen once when the stretches are prepared.

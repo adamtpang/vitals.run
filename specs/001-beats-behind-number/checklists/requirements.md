@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,6 +31,6 @@
 
 ## Notes
 
-- Two [NEEDS CLARIFICATION] markers remain, both for Adam: FR-012 (whose recording, and their agreement to show it publicly) and FR-015 (whether the raw export is on this computer or can be pulled tonight). Both must be answered before `/speckit-plan`.
+- Both clarifications were answered on 2026-12-05: FR-012 (Adam's own band, with his agreement) and FR-015 (the raw export is on this computer, outside the repository).
 - SC-002 needs a person who has not seen the app. It cannot be checked by an automated test.
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`
