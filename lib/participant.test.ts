@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { DayRow } from "./fixtures";
+import { PRESENTER_SERIES, type DayRow } from "./fixtures";
+import { PRESENTER_BEATS } from "./beats-data";
 import { crashRows, effectRows } from "./experiment-effects";
-import { buildParticipantProfile, getFixtureProfile, resolveParticipantProfile } from "./profile";
+import { buildParticipantProfile, buildProfile, getFixtureProfile, resolveParticipantProfile, withPresenterBeats } from "./profile";
 
 // Two made-up bands. Neither is a recording of anyone.
 const calm: DayRow[] = [
@@ -53,5 +54,27 @@ describe("a paired participant's profile", () => {
   it("is null, never the presenter's numbers, when live mode is off", async () => {
     expect(await resolveParticipantProfile({}, "some-user")).toBeNull();
     expect(await resolveParticipantProfile({ VITALS_DATA_SOURCE: "fixture", SENSORBIO_API_KEY: "k" }, "some-user")).toBeNull();
+  });
+});
+
+describe("the night with the pulse recording", () => {
+  // Made-up nights after the recorded one, to stand in for newer syncs. The second is worse than the recorded night.
+  const later: DayRow[] = [
+    { date: "2026-12-04", rhr: 50, hrv: 85, resp: 12.0, steps: 9000 },
+    { date: "2026-12-05", rhr: 84, hrv: 18, resp: 17.5, steps: 400 },
+  ];
+
+  it("stays the opening night after a worse night syncs, and keeps its beats", () => {
+    const rows = [...PRESENTER_SERIES, ...later];
+    const pinned = withPresenterBeats(buildProfile(rows, { source: "live", morning: PRESENTER_BEATS.hard.night }));
+    expect(pinned.morning.date).toBe(PRESENTER_BEATS.hard.night);
+    expect(pinned.beats).toBe(PRESENTER_BEATS);
+  });
+
+  it("opens on the worst night, with no beats, when nothing is pinned", () => {
+    const rows = [...PRESENTER_SERIES, ...later];
+    const latest = withPresenterBeats(buildProfile(rows, { source: "live" }));
+    expect(latest.morning.date).toBe("2026-12-05");
+    expect(latest.beats).toBeUndefined();
   });
 });
