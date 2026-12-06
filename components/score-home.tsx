@@ -8,6 +8,7 @@ import { CoachPanel } from "@/components/coach-panel";
 import { DataChip } from "@/components/data-chip";
 import { Fold } from "@/components/fold";
 import { HowMade } from "@/components/how-made";
+import { NightRead, StrainScale } from "@/components/night-read";
 import { PulseTerrain } from "@/components/pulse-terrain";
 import { TONE_TEXT, strainTone } from "@/components/strain-ring";
 import { TabBar } from "@/components/tab-bar";
@@ -149,6 +150,7 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
             >
               <HowMade profile={profile} />
             </WhatIfNumber>
+            <StrainScale strain={score.heartStrain} />
             <h1 className="sr-only">
               Heart Strain {score.heartStrain}
               {room.percentWorse !== null && `, higher than ${room.percentWorse}% of other bands`}.
@@ -172,6 +174,7 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
             <h2 id="levers-title" className="sr-only">
               What to change first
             </h2>
+            <NightRead score={score} />
             {score.levers[0] && <FirstLever lever={score.levers[0]} base={base} reading={reading(score.levers[0].metric)} />}
 
             <CoachDrawer>
