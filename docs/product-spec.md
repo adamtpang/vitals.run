@@ -50,7 +50,7 @@ The pitch in `winning-plan.md` is the test. A build is not done until someone ca
 
 1. Land on vitals.run. Tap "See your heart score." One tap opens the score. Fixture copy is exactly: "Heart Strain 72, worse than 80% of the room." The top of that screen is three ranked levers, each with a citation chip (study, effect size). No chart above the levers.
 2. The coach prescribes a 48-hour protocol from those levers. Exactly four checkboxes a day. The pitch shows the coach for about 10 seconds. It cites the supplied studies and does not diagnose.
-3. The experiment view is the hero of the pitch. Friday baseline versus Saturday and Sunday mornings. Heart Score, resting HR, HRV (RMSSD), and sleep, with adherence beside the days. The line a presenter can say: "I did what it said, here's what my heart did."
+3. The experiment view is the hero of the pitch. Friday baseline versus Saturday and Sunday mornings. Heart Strain, resting HR, HRV (RMSSD), and sleep, with adherence beside the days. The line a presenter can say: "I did what it said, here's what my heart did."
 4. Waveform replay. Prefer the builder's own export when a local file is present. The phone buzz is a Web Push from this PWA, fired on cue by the hidden demo trigger. A secondary panel says the sponsor platform can alert too.
 5. Room board: anonymous wearers, the percentile spread, and the #1 lever across the room.
 6. Installable PWA, one typeface, fast. Airplane mode still shows the fixture screens. The buzz itself needs the installed app online. Keep a screenshot if it does not arrive.

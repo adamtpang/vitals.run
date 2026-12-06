@@ -278,12 +278,15 @@ describe("fixture", () => {
 
 describe("the one-word state", () => {
   it("calls the demo night strained", () => {
-    expect(strainWord(getFixtureProfile().morning.score)).toBe("Strained");
+    expect(strainWord(getFixtureProfile().morning.score.heartStrain)).toBe("Strained");
   });
 
-  it("uses the calm line for steady and the strained flag for strained", () => {
-    expect(strainWord({ S: 0.2, strained: false })).toBe("Steady");
-    expect(strainWord({ S: 0.6, strained: false })).toBe("Raised");
-    expect(strainWord({ S: 0.4, strained: true })).toBe("Strained");
+  it("uses the same bands as the ring colour", () => {
+    expect(strainWord(0)).toBe("Steady");
+    expect(strainWord(33)).toBe("Steady");
+    expect(strainWord(34)).toBe("Raised");
+    expect(strainWord(66)).toBe("Raised");
+    expect(strainWord(67)).toBe("Strained");
+    expect(strainWord(100)).toBe("Strained");
   });
 });

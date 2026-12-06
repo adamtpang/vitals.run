@@ -1,11 +1,14 @@
 import type { CSSProperties } from "react";
+import { strainWord } from "@/lib/strain-bands";
 
 const R = 84;
 const LENGTH = 2 * Math.PI * R;
 
-/** Calm is teal, the middle is amber, strained is coral. */
+const TONE = { Steady: "teal", Raised: "amber", Strained: "rose" } as const;
+
+/** Steady is teal, raised is amber, strained is coral. Same bands as the word. */
 export function strainTone(strain: number): "rose" | "amber" | "teal" {
-  return strain >= 67 ? "rose" : strain >= 34 ? "amber" : "teal";
+  return TONE[strainWord(strain)];
 }
 
 const STROKE = {

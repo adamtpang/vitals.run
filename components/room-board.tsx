@@ -1,16 +1,17 @@
 import { Users } from "lucide-react";
 import { strainTone } from "@/components/strain-ring";
 import { METRICS } from "@/lib/score";
+import { strainWord } from "@/lib/strain-bands";
 import { K_ANON, type RoomRow, type RoomView } from "@/lib/room";
 
 const X0 = 14;
 const SCALE = 3.72;
 const x = (strain: number) => X0 + strain * SCALE;
 
-const STATUS = {
-  teal: { label: "Calm", pill: "border-teal/40 bg-teal-soft text-teal" },
-  amber: { label: "Watch", pill: "border-amber/50 text-amber" },
-  rose: { label: "Strained", pill: "border-rose/40 bg-rose-soft text-rose" },
+const PILL = {
+  teal: "border-teal/40 bg-teal-soft text-teal",
+  amber: "border-amber/50 text-amber",
+  rose: "border-rose/40 bg-rose-soft text-rose",
 } as const;
 
 /** A band's last scored nights of Heart Strain. Nothing is drawn for a band with fewer than two. */
@@ -34,7 +35,7 @@ function Spark({ series, own }: { series?: number[]; own: boolean }) {
 }
 
 function BandRow({ row }: { row: RoomRow }) {
-  const status = STATUS[strainTone(row.heartStrain)];
+  const status = { label: strainWord(row.heartStrain), pill: PILL[strainTone(row.heartStrain)] };
   return (
     <li className={`flex items-center gap-3 px-4 py-2.5 text-sm ${row.own ? "bg-rose-soft" : ""}`} data-band-row data-own={row.own || undefined}>
       <span className={`w-20 shrink-0 ${row.own ? "font-semibold text-ink" : "text-muted"}`}>{row.label}</span>
@@ -80,7 +81,7 @@ export function RoomBoard({ view }: { view: RoomView }) {
       <section aria-label="Heart Strain by band">
         <div className="surface rounded-3xl p-5 xl:p-8" data-room="strip">
           <div className="flex flex-col gap-1 text-sm text-muted sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
-            <h2 className="font-medium">Where you sit, calm to strained</h2>
+            <h2 className="font-medium">Where you sit, steady to strained</h2>
             {own && (
               <span>
                 Calmer than you: <span className="num font-semibold text-ink">{others.filter((r) => r.heartStrain < own.heartStrain).length}</span> of{" "}

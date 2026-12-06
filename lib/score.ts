@@ -250,13 +250,4 @@ export function percentWorseThan(own: number, others: number[]): number | null {
   return Math.round((100 * others.filter((s) => s < own).length) / others.length);
 }
 
-export type StrainWord = "Strained" | "Raised" | "Steady";
-
-/**
- * One word for the night, from thresholds already used above: the strained flag that starts a watch,
- * and the calm line the streak logic uses. It describes the night, not a condition.
- */
-export function strainWord(score: Pick<NightScore, "S" | "strained">): StrainWord {
-  if (score.strained) return "Strained";
-  return score.S < 0.5 ? "Steady" : "Raised";
-}
+export { strainWord, type StrainWord } from "./strain-bands";

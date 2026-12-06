@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T02:23:39.372Z",
+  "generatedAt": "2026-12-06T02:59:25.621Z",
   "rows": [
     {
       "eval": "scoring",
@@ -59,11 +59,11 @@
     },
     {
       "eval": "pwa-performance",
-      "score": 96,
+      "score": 94,
       "threshold": 90,
       "pass": "pass",
       "blocking": true,
-      "details": "landing 97, score 96. landing: largest-contentful-paint=0.87, unused-javascript=0 | score: largest-contentful-paint=0.82, label-content-name-mismatch=0, unused-javascript=0"
+      "details": "landing 94, score 95. landing: largest-contentful-paint=0.86, max-potential-fid=0.86, unused-javascript=0 | score: largest-contentful-paint=0.8, max-potential-fid=0.73, label-content-name-mismatch=0, unused-javascript=0"
     },
     {
       "eval": "pwa-accessibility",
@@ -71,23 +71,23 @@
       "threshold": 95,
       "pass": "pass",
       "blocking": true,
-      "details": "landing 100, score 100. landing: largest-contentful-paint=0.87, unused-javascript=0 | score: largest-contentful-paint=0.82, label-content-name-mismatch=0, unused-javascript=0"
+      "details": "landing 100, score 100. landing: largest-contentful-paint=0.86, max-potential-fid=0.86, unused-javascript=0 | score: largest-contentful-paint=0.8, max-potential-fid=0.73, label-content-name-mismatch=0, unused-javascript=0"
     },
     {
       "eval": "pwa-lcp-landing",
-      "score": 1.01,
-      "threshold": 1.5,
-      "pass": "pass",
-      "blocking": true,
-      "details": "1.01 s with applied throttling. Simulated estimate: 2.6 s."
-    },
-    {
-      "eval": "pwa-lcp-score",
       "score": 0.98,
       "threshold": 1.5,
       "pass": "pass",
       "blocking": true,
-      "details": "0.98 s with applied throttling. Simulated estimate: 2.86 s."
+      "details": "0.98 s with applied throttling. Simulated estimate: 2.68 s."
+    },
+    {
+      "eval": "pwa-lcp-score",
+      "score": 1,
+      "threshold": 1.5,
+      "pass": "pass",
+      "blocking": true,
+      "details": "1 s with applied throttling. Simulated estimate: 2.9 s."
     },
     {
       "eval": "privacy",

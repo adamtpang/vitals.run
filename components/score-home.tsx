@@ -113,7 +113,7 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
             </p>
             <WhatIfNumber
               label={`Heart Strain ${score.heartStrain} out of 100. See how this number was made.`}
-              word={strainWord(score)}
+              word={strainWord(score.heartStrain)}
               ringClassName="mx-auto mt-2 w-72 xl:w-80"
             >
               <HowMade profile={profile} />

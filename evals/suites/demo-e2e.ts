@@ -106,7 +106,7 @@ const BEATS: Beat[] = [
     name: "5-proof",
     run: async (page) => {
       const body = await text(page);
-      for (const word of ["Friday", "Baseline", "Saturday", "Sunday", "Heart Score", "Resting heart rate", "HRV (RMSSD)", "Sleep", "Effect so far"]) {
+      for (const word of ["Friday", "Baseline", "Saturday", "Sunday", "Heart Strain", "Resting heart rate", "HRV (RMSSD)", "Sleep", "Effect so far"]) {
         if (!body.includes(word)) return `missing "${word}"`;
       }
       if ((body.match(/\b0%/g) ?? []).length < 3) return "no adherence figure beside the days";
@@ -130,7 +130,7 @@ const BEATS: Beat[] = [
         body: document.body.innerText,
       }));
       if (result.labels.length < 5 || !result.labels.every((label) => /^Band \d+$/.test(label))) return "rows are not all Band N";
-      if (result.statuses.length !== result.labels.length || !result.statuses.every((s) => /^(Calm|Watch|Strained)$/.test(s))) return "a row has no status";
+      if (result.statuses.length !== result.labels.length || !result.statuses.every((s) => /^(Steady|Raised|Strained)$/.test(s))) return "a row has no status";
       if (result.own !== 1) return `expected one own row, saw ${result.own}`;
       if (!/Middle half/.test(result.spread)) return "no percentile spread";
       if (!result.top.includes("#1")) return "no #1 lever";
