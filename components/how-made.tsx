@@ -3,6 +3,7 @@ import { citation, shortRef } from "@/lib/citations";
 import { clockLabel, dayLabel } from "@/lib/format";
 import type { Profile } from "@/lib/profile";
 import { SIGNAL_UNIT as UNIT, showSignal as show } from "@/lib/forecast";
+import { LEVER_WHY } from "@/lib/lever-copy";
 import { METRICS, type MetricId } from "@/lib/score";
 
 /**
@@ -68,6 +69,11 @@ export function HowMade({ profile }: { profile: Profile }) {
                 {shortRef(row.source)} · {row.source.hrLabel}
               </a>
             </p>
+            {row.z > 0 && (
+              <p className="text-sm leading-relaxed text-ivory/80" data-how-why>
+                {LEVER_WHY[row.metric]}
+              </p>
+            )}
             {row.metric === "hrv" && profile.beats && profile.beats.hard.night === date && <BeatView pair={profile.beats} />}
           </li>
         ))}

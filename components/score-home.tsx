@@ -10,12 +10,11 @@ import { strainTone } from "@/components/strain-ring";
 import { TabBar } from "@/components/tab-bar";
 import { WhatIfNumber, WhatIfProvider, WhatIfSwitch } from "@/components/what-if";
 import { citation, shortRef } from "@/lib/citations";
-import { coachContext, strainIfNormal, whatIfTable } from "@/lib/forecast";
-import { LEVER_WHY, NEAR_BASELINE_WHY } from "@/lib/lever-copy";
+import { SIGNAL_UNIT, coachContext, showSignal, whatIfTable } from "@/lib/forecast";
 import type { Profile } from "@/lib/profile";
 import { actionForLever } from "@/lib/protocol";
 import type { RoomContext } from "@/lib/room-source";
-import { METRICS, STREAK_COPY, strainWord, streakStates, type Lever } from "@/lib/score";
+import { METRICS, STREAK_COPY, strainWord, streakStates, type Lever, type MetricId } from "@/lib/score";
 import { DEMO_TOKEN } from "@/lib/tokens";
 
 const TONE_TEXT = { rose: "text-rose", amber: "text-amber", teal: "text-teal" } as const;
@@ -25,30 +24,23 @@ function CitationChip({ lever }: { lever: Lever }) {
   return (
     <a href={source.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center" title={`${source.population}. ${source.caveat}`}>
       <Chip>
-        {shortRef(source)} · {source.hrLabel}
+        {shortRef(source)} · {source.hrLabel.match(/\b(?:RR|HR) [\d.]+/)?.[0] ?? source.hrLabel}
       </Chip>
     </a>
   );
 }
 
-/** Lever one: the one thing, why it matters, and the one action. */
-function FirstLever({ lever, base, from, to }: { lever: Lever; base: string; from: number; to: number }) {
+/** Lever one: the one thing, last night's reading, and the one action. The why is in the sheet behind the number. */
+function FirstLever({ lever, base, reading }: { lever: Lever; base: string; reading?: Reading }) {
   return (
     <li className="featured rounded-3xl p-5 sm:p-7" data-lever="first">
       <p className="text-xs font-semibold tracking-[0.08em] text-rose uppercase">Change this first</p>
       <h3 className="display mt-2 text-3xl leading-tight font-semibold xl:text-4xl">{METRICS[lever.metric].label}</h3>
-      <p className="mt-3 leading-relaxed text-muted">{lever.nearBaseline ? NEAR_BASELINE_WHY : LEVER_WHY[lever.metric]}</p>
+      <p className="num mt-1 text-sm text-muted">{lever.nearBaseline || !reading ? "Near your normal" : <ReadingLine reading={reading} />}</p>
       {!lever.nearBaseline && (
         <p className="mt-4 rounded-2xl border border-line bg-bg/55 p-4">
           <span className="block text-xs font-medium text-muted">Try tonight</span>
           <span className="mt-0.5 block text-lg font-semibold">{actionForLever(lever.metric).line}</span>
-        </p>
-      )}
-      {!lever.nearBaseline && to < from && (
-        <p className="mt-3 text-sm leading-relaxed" data-forecast="first">
-          If it returns to your normal, Heart Strain goes from <span className="num font-semibold">{from}</span> to{" "}
-          <span className="num font-semibold text-teal">{to}</span>.{" "}
-          <span className="text-muted">Arithmetic on this night, not a promise.</span>
         </p>
       )}
       <WhatIfSwitch metric={lever.metric} className="mt-1" />
@@ -66,22 +58,29 @@ function FirstLever({ lever, base, from, to }: { lever: Lever; base: string; fro
   );
 }
 
-function NextLever({ lever, rank, from, to }: { lever: Lever; rank: number; from: number; to: number }) {
+function NextLever({ lever, rank, reading }: { lever: Lever; rank: number; reading?: Reading }) {
   return (
     <li className="surface flex flex-wrap items-center gap-x-3 rounded-2xl px-4 py-1.5" data-lever="next">
       <span className="num text-xs font-semibold text-muted">{rank}</span>
       <h3 className="mr-auto font-semibold">
         {METRICS[lever.metric].label}
         {lever.nearBaseline && <span className="ml-2 text-sm font-normal text-muted">near your normal</span>}
-        {!lever.nearBaseline && to < from && (
-          <span className="num ml-2 text-sm font-normal text-muted" data-forecast="next">
-            {from} to {to} at your normal
-          </span>
-        )}
+        {!lever.nearBaseline && reading && <span className="num ml-2 text-sm font-normal text-muted">{reading.value}</span>}
       </h3>
       <CitationChip lever={lever} />
       <WhatIfSwitch metric={lever.metric} className="basis-full border-t border-line" />
     </li>
+  );
+}
+
+type Reading = { value: string; normal?: string };
+
+function ReadingLine({ reading }: { reading: Reading }) {
+  return (
+    <>
+      {reading.value}
+      {reading.normal && <> · your normal {reading.normal}</>}
+    </>
   );
 }
 
@@ -92,7 +91,17 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
   const streak = streakStates(profile.days.map((d) => d.score))[index];
   const tone = TONE_TEXT[strainTone(score.heartStrain)];
   const others = room.view.total - 1;
-  const from = score.heartStrain;
+  const day = profile.days.find((d) => d.date === date);
+  const reading = (metric: MetricId): Reading | undefined => {
+    const raw = day?.[metric as "rhr" | "hrv" | "resp" | "steps"];
+    if (typeof raw !== "number") return undefined;
+    const base = profile.morning.baseline[metric];
+    const unit = metric === "resp" ? "a min" : SIGNAL_UNIT[metric];
+    return {
+      value: `${showSignal(metric, raw)}${unit ? ` ${unit}` : ""}`,
+      normal: base ? showSignal(metric, METRICS[metric].log ? Math.exp(base.b) : base.b) : undefined,
+    };
+  };
   const adverse = score.levers.filter((l) => !l.nearBaseline).map((l) => l.metric);
 
   return (
@@ -118,19 +127,17 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
             >
               <HowMade profile={profile} />
             </WhatIfNumber>
-            <h1 className="display mt-2 text-2xl leading-tight font-semibold xl:text-4xl">
-              Heart Strain <span className={`num ${tone}`}>{score.heartStrain}</span>
-              {room.percentWorse !== null && (
-                <>
-                  , higher than <span className="num">{room.percentWorse}%</span> of other bands
-                </>
-              )}
-              .
+            <h1 className="sr-only">
+              Heart Strain {score.heartStrain}
+              {room.percentWorse !== null && `, higher than ${room.percentWorse}% of other bands`}.
             </h1>
-            <p className="mt-2 text-xs leading-relaxed text-muted" data-room-note data-room-live={room.live}>
-              {room.live
-                ? `Compared with ${others} real anonymous bands.`
-                : `Your numbers are real. The other ${others} bands are samples for now.`}
+            {room.percentWorse !== null && (
+              <p className="mt-1 text-muted" aria-hidden="true">
+                Higher than <span className={`num font-semibold ${tone}`}>{room.percentWorse}%</span> of other bands
+              </p>
+            )}
+            <p className="mt-1 text-xs text-muted" data-room-note data-room-live={room.live}>
+              {room.live ? `${others} real anonymous bands` : `The other ${others} bands are samples for now`}
             </p>
           </section>
 
@@ -141,9 +148,9 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
             <ol className="flex flex-col gap-3">
               {score.levers.map((lever, i) =>
                 i === 0 ? (
-                  <FirstLever key={lever.metric} lever={lever} base={base} from={from} to={strainIfNormal(score, [lever.metric])} />
+                  <FirstLever key={lever.metric} lever={lever} base={base} reading={reading(lever.metric)} />
                 ) : (
-                  <NextLever key={lever.metric} lever={lever} rank={i + 1} from={from} to={strainIfNormal(score, [lever.metric])} />
+                  <NextLever key={lever.metric} lever={lever} rank={i + 1} reading={reading(lever.metric)} />
                 ),
               )}
             </ol>
@@ -163,7 +170,7 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
             </p>
             {profile.shortBaselineFlag && (
               <p className="mt-2 text-xs leading-relaxed text-muted">
-                Short baseline: this flag follows the three-day move in these numbers, not a 14-night median.
+                Short baseline: this follows your last three days, not 14 nights.
               </p>
             )}
             <AlertsButton token={demo ? DEMO_TOKEN : base.slice("/p/".length)} />

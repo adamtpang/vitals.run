@@ -179,12 +179,16 @@ export function WhatIfSwitch({
           number.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
         }
       }}
-      className={`whatif-switch group inline-flex min-h-11 items-center gap-2.5 text-sm font-medium ${className}`}
+      className={`whatif-switch group flex min-h-11 w-full items-center gap-2.5 text-left text-sm font-medium ${className}`}
     >
       <span className="whatif-track" aria-hidden="true">
         <span className="whatif-thumb" />
       </span>
       At my normal
+      {/* The forecast for this one signal on its own. Flipping the switch shows it on the ring, with the "not a promise" line. */}
+      <span className="num ml-auto font-normal text-muted" data-forecast={metric}>
+        would be {whatIf.table.results[metric]}
+      </span>
     </button>
   );
 }

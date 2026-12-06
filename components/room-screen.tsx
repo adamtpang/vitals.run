@@ -34,7 +34,7 @@ export function RoomScreen({ room, base }: { room: RoomContext; base: string }) 
             </>
           ) : (
             <>
-              <span className="num">{view.total}</span> bands. Yours is real, the rest are samples until five paired bands have a score. No names, ever.
+              <span className="num">{view.total}</span> bands. Yours is real, the rest are samples. No names, ever.
             </>
           )}
         </p>

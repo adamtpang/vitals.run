@@ -68,7 +68,7 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
           <TrendChart title="Sleep score" points={series((d) => d.sleepScore)} height={150} {...shared} />
         </div>
         <p className="mt-6 text-xs text-muted xl:col-span-2" data-chart-note>
-          {waiting && <>Faint rings: no sync yet. {waiting}. </>}Dotted line: your baseline.
+          {waiting && <>Faint rings: no sync yet. </>}Dotted line: your baseline.
         </p>
       </section>
 
@@ -99,9 +99,11 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
         </div>
 
         <p className="mt-5 text-sm font-medium text-ink">{EFFECT_NOTE}</p>
-        <p className="mt-1 text-xs leading-relaxed text-muted">
-          {EFFECT_CUTS} This describes one person over a few nights. It is not proof that anything caused the change.
-        </p>
+        <p className="mt-1 text-xs leading-relaxed text-muted">One person, a few nights. Not proof that anything caused the change.</p>
+        <details className="mt-1 text-xs leading-relaxed text-muted">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-4">How small, medium and large are set</summary>
+          <p>{EFFECT_CUTS}</p>
+        </details>
       </section>
       <Link
         href={`${base}/doctor`}

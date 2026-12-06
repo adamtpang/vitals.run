@@ -7,7 +7,7 @@ type State = "checking" | "ready" | "working" | "on" | "off" | "denied" | "needs
 
 const NOTE: Record<Exclude<State, "checking" | "ready" | "working" | "on">, string> = {
   off: "Alerts are off in this build.",
-  denied: "Alerts are blocked for Vitals on this phone. Allow notifications for Vitals in Settings, then come back here.",
+  denied: "Alerts are blocked. Allow notifications for Vitals in Settings.",
   "needs-install":
     "On iPhone, alerts need the Home Screen app. Tap Share, then Add to Home Screen, then open Vitals from there. iOS 16.4 or newer.",
   unsupported: "This browser cannot receive alerts. Open Vitals in Safari or Chrome.",

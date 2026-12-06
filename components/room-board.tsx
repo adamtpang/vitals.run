@@ -121,9 +121,8 @@ export function RoomBoard({ view }: { view: RoomView }) {
             </text>
           </svg>
           <p className="mt-1 text-sm" data-room="spread">
-            Middle half of all bands: <span className="num font-semibold">{spread.p25}</span> to <span className="num font-semibold">{spread.p75}</span>.
-            Median <span className="num font-semibold">{spread.median}</span>. Range <span className="num">{spread.min}</span> to{" "}
-            <span className="num">{spread.max}</span>.
+            Middle half: <span className="num font-semibold">{spread.p25}</span> to <span className="num font-semibold">{spread.p75}</span>. Median{" "}
+            <span className="num font-semibold">{spread.median}</span>.
           </p>
         </div>
 
