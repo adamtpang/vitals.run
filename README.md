@@ -50,6 +50,6 @@ Live mode: set `VITALS_DATA_SOURCE=live`, `SENSORBIO_API_KEY` and `SENSORBIO_USE
 
 ## Not built yet
 
-- A raw PPG view. The waveform screen was removed on Dec 5 because there was no real PPG file to show. The AI coach screen was removed the same day; its "why" now sits on the first lever.
+- A raw PPG view. The waveform screen was removed on Dec 5 because there was no real PPG file to show. The coach screen was removed the same day; its "why" now sits on the first lever, and the coach itself opens as a sheet from the number screen.
 
 Template: official `create-next-app` (Next.js 16, App Router, TypeScript, Tailwind v4), https://github.com/vercel/next.js/tree/canary/packages/create-next-app

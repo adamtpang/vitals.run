@@ -10,7 +10,7 @@ The script is in [slides-outline.md](slides-outline.md). The builder is the pati
 4. **Others.** Real anonymous bands from the org, read live, with the one change most of them should make first.
 5. **Polish.** Installable, fast, opens offline from the last saved copy.
 
-Added on the evening of Dec 5: a what-if forecast on each lever ("72 to 32 if HRV returns to your normal", arithmetic, not a promise), and the coach back as a sheet opened from the Number screen. The coach is scripted from the band's numbers and the studies. No AI model runs.
+Added on the evening of Dec 5: a what-if forecast on each lever ("72 to 32 if HRV returns to your normal", arithmetic, not a promise), and the coach back as a sheet opened from the Number screen. Later that evening the coach got a real model: Claude Haiku 5.5, given only one night's numbers and the cited studies. Medical questions never reach it, and any failure falls back to the scripted answers in `lib/coach.ts`.
 
 Cut on Dec 5 at Adam's call: the coach as its own screen, and the waveform screen. The phone alert still works but is not in the 3-minute script.
 

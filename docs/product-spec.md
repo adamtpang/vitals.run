@@ -445,7 +445,9 @@ The home screen links here with "Start the 48-hour experiment".
 
 ## 9. AI coach
 
-Removed from the app on Dec 5 at Adam's call. The coach screen's address now leads to the number screen, and the first lever carries the "why". The scripted replies in `lib/coach.ts` and their eval stay.
+Removed as its own screen on Dec 5 at Adam's call. The coach screen's address now leads to the number screen, and the first lever carries the "why". The scripted replies in `lib/coach.ts` and their eval stay.
+
+Back the same evening as a sheet on the number screen ("Ask the coach"). `POST /api/coach` answers with Claude Haiku 5.5 through the Anthropic SDK when `ANTHROPIC_API_KEY` is set (not the AI Gateway named in section 4). The model is given one night's numbers, the what-if arithmetic, the plan and the cited studies, built on the server from the link token. It is never given a name, an email, a user id or the token. Medical questions are answered with the fixed clinician text before any model call. A refusal or a reply that breaks a wording rule also returns the clinician text. No key, an error, a timeout or the daily cap (1,500 model answers) returns the scripted reply. Each answer is labeled as written by a model or scripted.
 
 
 Supporting feature. The pitch shows it for about 10 seconds, then returns to the experiment. A panel is enough. Do not let the chat become the demo.

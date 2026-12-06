@@ -86,6 +86,10 @@ export default function HackathonPage() {
       line: "The demo is one real week from one band. The Others screen reads the paired bands in the hackathon group and shows them without names, only once five have a score.",
     },
     {
+      title: "The coach",
+      line: "A small Claude model answers questions about your number. It is given one night's numbers and the cited studies, and nothing that says who you are. Medical questions get a fixed answer: contact a clinician.",
+    },
+    {
       title: "Where the weights come from",
       line: `${CITATIONS.length} published population studies, each linked in the app. The scale is ours. It is not a validated risk score.`,
     },
