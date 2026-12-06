@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUp, HeartPulse, Stethoscope } from "lucide-react";
 import { Chip } from "@/components/chip";
+import { useAnswers } from "@/components/lifestyle";
 import { citation, shortRef } from "@/lib/citations";
 import { localCoachReply, type CoachReply } from "@/lib/coach";
 import type { CoachContext } from "@/lib/forecast";
@@ -13,7 +14,7 @@ import type { MetricId } from "@/lib/score";
 const PROMPTS = ["Why did I get this number?", "What should I do tonight?", "Is this serious?"];
 
 const NOTES = {
-  model: "Written by an AI model (Claude) from your own numbers and the cited studies. It can be wrong. Not medical advice.",
+  model: "Written by an AI model (Claude) from your own numbers, your interview answers and the cited studies. It can be wrong. Not medical advice.",
   scripted: "Scripted answer, worked out from your own numbers and the cited studies. No AI model wrote this one.",
   none: "Wellness only. Not medical advice.",
 } as const;
@@ -28,6 +29,8 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false, token 
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const end = useRef<HTMLDivElement>(null);
+  // The interview answers kept on this phone. They go to the server only with a question, so the coach can use them.
+  const answers = useAnswers();
 
   useEffect(() => {
     if (turns.length > 0) end.current?.scrollIntoView({ block: "nearest" });
@@ -46,7 +49,7 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false, token 
         const res = await fetch("/api/coach", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ token, question: text, history }),
+          body: JSON.stringify({ token, question: text, history, answers }),
           signal: AbortSignal.timeout(25_000),
         });
         if (res.ok) reply = (await res.json()) as Answer;

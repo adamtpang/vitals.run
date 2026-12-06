@@ -4,8 +4,8 @@ import { useMemo, useSyncExternalStore } from "react";
 import { Fold } from "@/components/fold";
 import { ABOUT, ALL, answeredAll, cleanAnswers, lifestyleRead, nextQuestion, previousQuestion, type Answers } from "@/lib/lifestyle";
 
-// The onboarding interview: age and gender, then five habit questions, one at a time. The answers are kept in this browser only.
-// Nothing is sent to the server or to the coach, and "Start over" clears them.
+// The onboarding interview: age and gender, then five habit questions, one at a time. The answers are stored in this browser only.
+// Answering sends nothing. The coach panel sends them along with a question so the coach can use them. "Start over" clears them.
 const KEY = "vitals:lifestyle";
 const EVENT = "vitals:lifestyle-change";
 
@@ -80,7 +80,7 @@ export function LifestyleCard() {
             ))}
           </ul>
         )}
-        <p className="mt-2 text-xs leading-relaxed text-muted">Your answers stay on this phone. Your habits fit the plan. Nothing here changes your number, and age and gender are not used for anything yet.</p>
+        <p className="mt-2 text-xs leading-relaxed text-muted">Your answers are stored on this phone only. When you ask the coach a question they go with it, so it can fit its answer, and they are not saved there. Nothing here changes your number.</p>
         <button type="button" onClick={() => write(null)} className="mt-1 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-ink" data-lifestyle-reset>
           Start over
         </button>
@@ -119,7 +119,7 @@ export function LifestyleCard() {
         ))}
       </div>
       <p className="mt-3 flex flex-wrap items-center justify-between gap-x-3 text-xs leading-relaxed text-muted">
-        <span>{about ? "Kept on this phone only. Not used in your number." : "Kept on this phone only. It fits the plan, never your number."}</span>
+        <span>{about ? "Stored on this phone. The coach sees it only when you ask it. Not in your number." : "Stored on this phone. The coach sees it only when you ask it. Never changes your number."}</span>
         {previous && (
           <button
             type="button"

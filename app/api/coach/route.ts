@@ -2,11 +2,14 @@ import Anthropic from "@anthropic-ai/sdk";
 import { CLINICIAN_TEXT, isMedicalQuestion, localCoachReply, type CoachReply } from "@/lib/coach";
 import { cleanHistory, coachFacts, coachSystemPrompt, COACH_MODEL, MAX_QUESTION, violatesRules } from "@/lib/coach-model";
 import { coachContext } from "@/lib/forecast";
+import { cleanAnswers, coachLines } from "@/lib/lifestyle";
 import { getParticipantProfile, getProfile } from "@/lib/profile-source";
 import { METRICS } from "@/lib/score";
 import { DEMO_TOKEN, participantKeyFor, PRESENTER_KEY } from "@/lib/tokens";
 
 // The coach. A model writes the answer when a key is configured, from one night's numbers and the cited studies.
+// The browser may send the person's interview answers. Only known questions and options are kept, they are passed to the model
+// for this one answer, and they are never stored or logged here.
 // Medical questions never reach the model. Any failure, refusal or rule break falls back to the scripted answer.
 
 export const maxDuration = 30;
@@ -45,7 +48,7 @@ async function underDailyCap(): Promise<boolean> {
 }
 
 export async function POST(request: Request): Promise<Response> {
-  let body: { token?: unknown; question?: unknown; history?: unknown };
+  let body: { token?: unknown; question?: unknown; history?: unknown; answers?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -76,7 +79,7 @@ export async function POST(request: Request): Promise<Response> {
       model: COACH_MODEL,
       max_tokens: 1500,
       output_config: { effort: "low" },
-      system: coachSystemPrompt(coachFacts(context, levers, profile.protocol, profile.morning.title)),
+      system: coachSystemPrompt(coachFacts(context, levers, profile.protocol, profile.morning.title, coachLines(cleanAnswers(body.answers)))),
       messages: [
         ...history.flatMap((turn) => [
           { role: "user" as const, content: turn.question },

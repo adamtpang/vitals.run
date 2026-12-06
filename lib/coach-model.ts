@@ -1,5 +1,6 @@
 // What the model coach is told, and the checks on what it says back. Pure, no network.
-// The model only ever sees one night's numbers and the cited studies. It never sees who the band belongs to.
+// The model sees one night's numbers, the cited studies, and the person's own interview answers when they have given any.
+// It never sees who the band belongs to.
 
 import { citation, shortRef } from "./citations";
 import type { CoachContext } from "./forecast";
@@ -24,7 +25,7 @@ export function violatesRules(text: string): boolean {
 }
 
 /** The facts the model may use, as plain lines. Nothing here names a person, an account or a device id. */
-export function coachFacts(context: CoachContext, levers: MetricId[], protocol: Action[], night?: string): string {
+export function coachFacts(context: CoachContext, levers: MetricId[], protocol: Action[], night?: string, told: string[] = []): string {
   const signals = context.signals.map((s) => {
     const reading = s.value && s.normal ? `${s.value}, this person's normal ${s.normal}` : "value not shown";
     const off = s.z > 0 ? `${s.z.toFixed(1)}x their usual night-to-night swing on the wrong side` : "at or better than their normal";
@@ -46,6 +47,14 @@ export function coachFacts(context: CoachContext, levers: MetricId[], protocol: 
     ...(studies.length ? studies : ["- None, nothing moved away from normal."]),
     "The game plan on their screen:",
     ...protocol.map((a) => `- ${a.line}`),
+    ...(told.length
+      ? [
+          "What they told Vitals about themselves (their own answers to fixed questions, not measured by the band):",
+          ...told.map((line) => `- ${line}`),
+          "Use these to fit your answer: do not suggest a habit they say they already have, and point at what is still open. Their answers do not change the number.",
+          "Age and gender are context only. The number has no ranges by age or sex, so never compare them to people of their age or gender and never say what is typical for either.",
+        ]
+      : []),
   ].join("\n");
 }
 

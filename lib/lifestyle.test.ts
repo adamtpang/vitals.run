@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ABOUT, ALL, QUESTIONS, SKIP, answeredAll, cleanAnswers, habitsAlready, lifestyleRead, nextQuestion, personalPlan, previousQuestion } from "./lifestyle";
+import { ABOUT, ALL, QUESTIONS, SKIP, answeredAll, cleanAnswers, coachLines, habitsAlready, lifestyleRead, nextQuestion, personalPlan, previousQuestion } from "./lifestyle";
 import { planFor } from "./plan";
 import { getFixtureProfile } from "./profile";
 import { ACTION_IDS } from "./protocol";
@@ -95,6 +95,16 @@ describe("reading the answers back", () => {
   it("reads age and gender back, and leaves out prefer not to say", () => {
     expect(lifestyleRead({ age: "30-44", gender: "woman" }).about).toEqual(["Age: 30 to 44", "Gender: woman"]);
     expect(lifestyleRead({ age: SKIP, gender: "man" }).about).toEqual(["Gender: man"]);
+  });
+
+  it("gives the coach plain lines, and none for prefer not to say or no answers", () => {
+    expect(coachLines({})).toEqual([]);
+    expect(coachLines({ age: SKIP, gender: SKIP })).toEqual([]);
+    expect(coachLines({ age: "30-44", alcohol: "never", caffeine: "often" })).toEqual([
+      "Age: 30 to 44",
+      "Says they already have: no evening alcohol",
+      "Do you have caffeine after 2 PM: most days",
+    ]);
   });
 
   it("never lets age or gender touch the plan", () => {

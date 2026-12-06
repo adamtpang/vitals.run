@@ -69,3 +69,22 @@ describe("history from the browser", () => {
     expect(cleanHistory([{ question: 1 }, null])).toEqual([]);
   });
 });
+
+describe("interview answers in the coach's facts", () => {
+  const context = coachContext(profile);
+
+  it("leaves the facts exactly as they were when there are no answers", () => {
+    expect(coachFacts(context, levers, profile.protocol, undefined, [])).toBe(facts);
+    expect(facts).not.toContain("told Vitals");
+  });
+
+  it("adds the answers as the person's own words, with the limits on age and gender", () => {
+    const withAnswers = coachFacts(context, levers, profile.protocol, undefined, ["Age: 30 to 44", "Says they already have: no evening alcohol"]);
+    expect(withAnswers.startsWith(facts)).toBe(true);
+    expect(withAnswers).toContain("- Age: 30 to 44");
+    expect(withAnswers).toContain("- Says they already have: no evening alcohol");
+    expect(withAnswers).toContain("not measured by the band");
+    expect(withAnswers).toContain("never compare them to people of their age or gender");
+    expect(withAnswers).toContain("do not change the number");
+  });
+});

@@ -1,8 +1,9 @@
 // The onboarding questions: two about the person (age, gender), then five about habits and what each answer does to the game plan.
-// Pure, so the browser can run it on answers it keeps itself. The answers never leave the phone.
+// Pure, so the browser can run it on answers it keeps itself. The answers are stored on the phone only.
+// They are sent along when the person asks the coach a question, so the coach can use them, and are not stored there.
 // An answer can only take a habit out of the plan, because the person already does it.
 // It never changes the number, and it never adds a claim about the person.
-// Age and gender are context only. Nothing reads them yet, because the score has no sourced ranges by age or sex.
+// Age and gender are context only. The score and the plan do not read them, because the score has no sourced ranges by age or sex.
 
 import type { Plan, PlanItem } from "./plan";
 import type { ActionId } from "./protocol";
@@ -168,6 +169,12 @@ export function lifestyleRead(answers: Answers): { about: string[]; strengths: s
       .filter((q) => answers[q.id] !== q.already)
       .map((q) => `${q.ask.replace(/\?$/, "")}: ${(q.options.find((o) => o.id === answers[q.id]) as Option).label.toLowerCase()}`),
   };
+}
+
+/** The answers as plain lines for the coach. Built only from the fixed questions and options, never from free text. */
+export function coachLines(answers: Answers): string[] {
+  const read = lifestyleRead(answers);
+  return [...read.about, ...read.strengths.map((s) => `Says they already have: ${s.toLowerCase()}`), ...read.open];
 }
 
 export type PersonalPlan = { plan: Plan; already: PlanItem[] };
