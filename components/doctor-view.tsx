@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Stethoscope } from "lucide-react";
 import { Chip } from "@/components/chip";
 import { PrintButton } from "@/components/print-button";
+import { ShareButton } from "@/components/share-button";
 import { TabBar } from "@/components/tab-bar";
 import { citation, shortRef } from "@/lib/citations";
 import { EFFECT_NOTE, EFFECT_NOT_READY } from "@/lib/effect-size";
@@ -21,7 +22,7 @@ const QUESTIONS = [
   "Is there anything in my history that changes how I should read a wearable trend like this?",
 ];
 
-// Spec step 8d. The end of the coach flow: a one-page summary to show a clinician.
+// Spec step 8d. Reached from the proof screen: a one-page summary to show a clinician.
 // It reports what the band saw and what Vitals cannot see. It makes no diagnosis.
 export function DoctorView({ profile, base, demo }: { profile: Profile; base: string; demo: boolean }) {
   const { score, date } = profile.morning;
@@ -36,8 +37,8 @@ export function DoctorView({ profile, base, demo }: { profile: Profile; base: st
     <>
       <main className="mx-auto max-w-2xl px-5 pt-8 pb-14 xl:max-w-5xl xl:px-10">
         <header className="flex flex-wrap items-center gap-2 print:hidden">
-          <Link href={`${base}/coach`} className="mr-auto inline-flex min-h-11 items-center text-sm text-muted hover:text-ink">
-            Back to the coach
+          <Link href={`${base}/experiment`} className="mr-auto inline-flex min-h-11 items-center text-sm text-muted hover:text-ink">
+            Back to the proof
           </Link>
           {demo && <Chip tone="amber">Demo profile</Chip>}
           <DataChip profile={profile} />
@@ -168,6 +169,7 @@ export function DoctorView({ profile, base, demo }: { profile: Profile; base: st
 
         <div className="mt-8 flex flex-wrap gap-3 print:hidden">
           <PrintButton />
+          <ShareButton title="My Vitals summary" />
           <Link href={`${base}/experiment`} className="inline-flex min-h-12 items-center rounded-full border border-line px-6 py-3 font-semibold hover:border-ink">
             Back to the experiment
           </Link>
@@ -177,7 +179,7 @@ export function DoctorView({ profile, base, demo }: { profile: Profile; base: st
           appointment.
         </p>
       </main>
-      <TabBar base={base} active="coach" />
+      <TabBar base={base} active="experiment" />
     </>
   );
 }

@@ -39,3 +39,8 @@ export function isParticipantToken(token: string): boolean {
   if (!looksLikeToken(token)) return false;
   return loadRows().some((row) => row.token === token);
 }
+
+/** Every Sensor Bio user id that has a link, for the room snapshot. Server only. */
+export function participantKeys(): string[] {
+  return [...new Set(loadRows().map((row) => row.participantKey))].filter((key) => key !== PRESENTER_KEY);
+}

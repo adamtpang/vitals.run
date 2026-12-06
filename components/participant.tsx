@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Link2Off, MoonStar } from "lucide-react";
-import { CoachView } from "@/components/coach-view";
 import { DoctorView } from "@/components/doctor-view";
 import { ExperimentView } from "@/components/experiment-view";
+import { RoomScreen } from "@/components/room-screen";
 import { ScoreHome } from "@/components/score-home";
 import { getParticipantProfile, getProfile } from "@/lib/profile-source";
+import { roomFor } from "@/lib/room-source";
 import { participantKeyFor, PRESENTER_KEY } from "@/lib/tokens";
 
 function NotActive() {
@@ -42,17 +43,17 @@ function NeedsNights() {
 
 // Resolves the token inside a Suspense boundary. A link joined to a Sensor Bio user id shows that band's
 // own nights and nothing else. The presenter's link shows the presenter series.
-export async function Participant({ params, view }: { params: Promise<{ token: string }>; view: "home" | "experiment" | "coach" | "doctor" }) {
+export async function Participant({ params, view }: { params: Promise<{ token: string }>; view: "home" | "experiment" | "room" | "doctor" }) {
   const { token } = await params;
   const key = participantKeyFor(token);
   if (!key) return <NotActive />;
   const profile = key === PRESENTER_KEY ? await getProfile() : await getParticipantProfile(key);
   if (!profile) return <NeedsNights />;
   const base = `/p/${token}`;
-  if (view === "coach") return <CoachView profile={profile} base={base} demo={false} />;
+  if (view === "room") return <RoomScreen room={await roomFor(profile, key)} base={base} />;
   if (view === "doctor") return <DoctorView profile={profile} base={base} demo={false} />;
   return view === "home" ? (
-    <ScoreHome profile={profile} base={base} demo={false} />
+    <ScoreHome profile={profile} base={base} demo={false} room={await roomFor(profile, key)} />
   ) : (
     <ExperimentView profile={profile} base={base} token={token} demo={false} />
   );

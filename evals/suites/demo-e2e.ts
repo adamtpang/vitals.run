@@ -1,4 +1,5 @@
 // Suite b. Eight beats on two viewports, offline, in fixture mode. Playwright.
+// Rewritten on Dec 5 with Adam's OK for the three-screen app: the number, the proof, the room.
 
 import { mkdirSync } from "node:fs";
 import { chromium, devices, type Browser, type BrowserContextOptions, type Page } from "playwright";
@@ -18,7 +19,7 @@ type Beat = { name: string; run: (page: Page) => Promise<true | string> };
 
 const text = (page: Page) => page.evaluate(() => document.body.innerText);
 
-// Beat 8. Claims the doctor handoff and the waveform must never make. docs/evals.md.
+// Beat 8. Claims the doctor handoff and the "how this was made" sheet must never make. docs/evals.md.
 const FORBIDDEN: [string, RegExp][] = [
   ["a blood pressure number", /\b\d{2,3}\s?\/\s?\d{2,3}\b|\d\s?mm\s?hg|blood pressure\s*(is|was|of|at|reads|:|=)?\s*\d|systolic\D{0,12}\d|diastolic\D{0,12}\d/i],
   ["a cholesterol number", /\d\s?(mg\/dl|mmol\/l)|\b(cholesterol|ldl|hdl|triglycerides)\s*(is|was|of|at|reads|:|=)?\s*\d/i],
@@ -40,30 +41,57 @@ const BEATS: Beat[] = [
     run: async (page) => {
       await page.getByRole("link", { name: "See your heart score" }).click();
       await page.waitForURL("**/demo", { timeout: 15000 });
-      await page.waitForSelector("ol li");
+      await page.waitForSelector("[data-lever]");
       return (await text(page)).replace(/\s+/g, " ").includes(SENTENCE) || "exact Heart Strain sentence not found";
     },
   },
   {
-    name: "2-levers",
+    name: "2-number",
     run: async (page) => {
       const result = await page.evaluate(() => {
-        const levers = [...document.querySelectorAll("main ol > li")];
+        const levers = [...document.querySelectorAll("main [data-lever]")];
         const chips = levers.map((li) => {
           const link = li.querySelector<HTMLAnchorElement>('a[href^="https://doi.org/"]');
           return link ? (link.textContent ?? "") : "";
         });
-        const top = Math.min(...levers.map((li) => li.getBoundingClientRect().top));
-        const charts = [...document.querySelectorAll("main svg, main canvas")].map((el) => el.getBoundingClientRect().top);
-        return { count: levers.length, chips, chartAbove: charts.some((y) => y < top - 1) };
+        return {
+          count: levers.length,
+          chips,
+          first: levers[0]?.textContent ?? "",
+          tabs: [...document.querySelectorAll("[data-tabbar] a")].map((a) => (a.textContent ?? "").trim()),
+        };
       });
       if (result.count !== 3) return `expected 3 levers, saw ${result.count}`;
       if (!result.chips.every((chip) => /\b(19|20)\d{2}\b/.test(chip) && /\b(RR|HR)\s?\d/.test(chip))) return "a lever is missing its study or effect size";
-      return !result.chartAbove || "a chart is painted above the levers";
+      if (!/Change this first/i.test(result.first) || !/Try tonight/i.test(result.first)) return "the first lever has no single action";
+      return result.tabs.join(",") === "Number,Proof,Room" || `tabs are ${result.tabs.join(",")}`;
     },
   },
   {
-    name: "3-protocol",
+    name: "3-how-made",
+    run: async (page) => {
+      await page.locator("[data-how-open]").click();
+      await page.waitForFunction(() => document.querySelector<HTMLDialogElement>("dialog[data-how]")?.open === true, null, { timeout: 5000 });
+      const result = await page.evaluate(() => {
+        const rows = [...document.querySelectorAll("dialog[data-how] [data-how-row]")];
+        return {
+          rows: rows.length,
+          cited: rows.every((row) => row.querySelector('a[href^="https://doi.org/"]') !== null),
+          normal: rows.every((row) => /your normal/i.test(row.textContent ?? "") && /counts \d+%/.test(row.textContent ?? "")),
+          source: document.querySelector("dialog[data-how] [data-how-source]")?.textContent ?? "",
+        };
+      });
+      if (result.rows < 4) return `expected at least 4 signals, saw ${result.rows}`;
+      if (!result.cited) return "a signal has no study link";
+      if (!result.normal) return "a signal does not show the band's own normal and its weight";
+      if (!/Sensor Bio/.test(result.source)) return "the sheet does not say the data comes from Sensor Bio";
+      await page.keyboard.press("Escape");
+      await page.waitForFunction(() => document.querySelector<HTMLDialogElement>("dialog[data-how]")?.open === false, null, { timeout: 5000 });
+      return true;
+    },
+  },
+  {
+    name: "4-protocol",
     run: async (page) => {
       await page.getByRole("link", { name: "Start the 48-hour experiment" }).click();
       await page.waitForURL("**/demo/experiment", { timeout: 15000 });
@@ -75,10 +103,10 @@ const BEATS: Beat[] = [
     },
   },
   {
-    name: "4-experiment",
+    name: "5-proof",
     run: async (page) => {
       const body = await text(page);
-      for (const word of ["Friday", "Baseline", "Saturday", "Sunday", "Heart Score", "Resting heart rate", "HRV (RMSSD)", "Sleep"]) {
+      for (const word of ["Friday", "Baseline", "Saturday", "Sunday", "Heart Score", "Resting heart rate", "HRV (RMSSD)", "Sleep", "Effect so far"]) {
         if (!body.includes(word)) return `missing "${word}"`;
       }
       if ((body.match(/\b0%/g) ?? []).length < 3) return "no adherence figure beside the days";
@@ -88,36 +116,33 @@ const BEATS: Beat[] = [
     },
   },
   {
-    name: "5-waveform",
-    run: async (page) => {
-      await page.goto(`${BASE}/waveform`);
-      const length = await page.evaluate(() => {
-        const path = document.querySelector<SVGPathElement>("[data-waveform] path[data-trace]");
-        return path ? path.getTotalLength() : 0;
-      });
-      return length > 500 || `trace length ${length}`;
-    },
-  },
-  {
     name: "6-room",
     run: async (page) => {
       await page.goto(`${BASE}/room`);
       const result = await page.evaluate(() => ({
-        labels: [...document.querySelectorAll("[data-band-row] > span:first-child")].map((el) => (el.textContent ?? "").replace(/you$/, "").trim()),
+        labels: [...document.querySelectorAll("[data-band-row] > span:first-child")].map((el) => (el.textContent ?? "").trim()),
+        statuses: [...document.querySelectorAll("[data-band-row] [data-status]")].map((el) => (el.textContent ?? "").trim()),
+        own: document.querySelectorAll("[data-band-row][data-own]").length,
         spread: document.querySelector('[data-room="spread"]')?.textContent ?? "",
         top: document.querySelector("[data-tally]")?.textContent ?? "",
+        source: document.querySelector<HTMLElement>("[data-room-source]")?.dataset.roomSource ?? "",
+        sourceText: document.querySelector("[data-room-source]")?.textContent ?? "",
         body: document.body.innerText,
       }));
       if (result.labels.length < 5 || !result.labels.every((label) => /^Band \d+$/.test(label))) return "rows are not all Band N";
+      if (result.statuses.length !== result.labels.length || !result.statuses.every((s) => /^(Calm|Watch|Strained)$/.test(s))) return "a row has no status";
+      if (result.own !== 1) return `expected one own row, saw ${result.own}`;
       if (!/Middle half/.test(result.spread)) return "no percentile spread";
       if (!result.top.includes("#1")) return "no #1 lever";
+      // Fixture mode has no real room. It must say so.
+      if (result.source !== "sample" || !/Sample room/.test(result.sourceText)) return "the sample room is not labeled as a sample";
       return !/@/.test(result.body) || "an address is on the room board";
     },
   },
   {
     name: "7-doctor",
     run: async (page) => {
-      await page.goto(`${BASE}/demo/coach`);
+      await page.goto(`${BASE}/demo/experiment`);
       await page.getByRole("link", { name: "Take this to your doctor" }).click();
       await page.waitForURL("**/demo/doctor", { timeout: 15000 });
       await page.waitForSelector("h1");
@@ -125,6 +150,7 @@ const BEATS: Beat[] = [
       if (!/take this to your doctor/i.test(title)) return `title is "${title}"`;
       const body = (await text(page)).replace(/\s+/g, " ");
       if (!/AHA PREVENT calculator/.test(body)) return "the AHA PREVENT calculator is not named";
+      if ((await page.locator("[data-share]").count()) !== 1) return "no share button";
       return /does not measure blood pressure or cholesterol/i.test(body) || "it does not say blood pressure and cholesterol are not measured";
     },
   },
@@ -133,10 +159,11 @@ const BEATS: Beat[] = [
     run: async (page) => {
       const doctor = forbiddenClaim(await text(page));
       if (doctor) return `doctor handoff claims ${doctor}`;
-      await page.goto(`${BASE}/waveform`);
-      await page.waitForSelector("[data-waveform]");
-      const waveform = forbiddenClaim(await text(page));
-      return waveform ? `waveform claims ${waveform}` : true;
+      await page.goto(`${BASE}/demo`);
+      await page.waitForSelector("[data-lever]");
+      // textContent, so the closed sheet is read too.
+      const number = forbiddenClaim(await page.evaluate(() => document.querySelector("main")?.textContent ?? ""));
+      return number ? `number screen claims ${number}` : true;
     },
   },
 ];

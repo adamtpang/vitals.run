@@ -2,7 +2,7 @@
 // Push handlers live at the bottom.
 const CACHE = "vitals-shell-v4";
 const OFFLINE = "/offline";
-const PAGES = ["/", "/demo", "/demo/experiment", "/demo/coach", "/demo/doctor", "/room", "/waveform", "/link", OFFLINE];
+const PAGES = ["/", "/demo", "/demo/experiment", "/demo/doctor", "/room", "/link", OFFLINE];
 const EXTRAS = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icon.png", "/apple-icon.png"];
 const ASSET_RE = /\/_next\/static\/[^"'\\\s)<>]+/g;
 

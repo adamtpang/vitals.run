@@ -17,6 +17,16 @@ Status as of Dec 5, 12:06 AM CT: the landing page is a text-only dark page with 
 
 Every section ends with or contains a CTA. Minimum 6 CTAs on the landing page.
 
+## 0. Dec 5 rebuild, at Adam's call
+
+Sections 1 and 2 below describe the earlier eleven-section landing page and five-tab app. They are kept as history. What ships now:
+
+- **One sentence.** Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and proves in 48 hours whether changing it worked.
+- **Landing, one screen.** The sentence, a score card read from a real band, one button. Then three lines on how it works, on carbon.
+- **Three screens.** Number (score, one lever, one action, and a carbon "how this number was made" sheet behind the number). Proof (the 48-hour experiment, effect sizes, the doctor page). Room (real anonymous bands in a table: Band N, last nights, strain, status).
+- **Cut.** The coach tab and the waveform tab. Their old addresses lead to the number.
+- **Surfaces.** Paper for screens, carbon (#1C1B1A) with ivory text and an ember accent for the sheet and the how-it-works band, the way Sensor Bio alternates light and dark. Values only, nothing else of theirs.
+
 ## 2. App screens
 - **Score home:** big animated ring at the top with a color that maps strain (calm teal to coral), date, and a one-sentence verdict; then the 3 lever cards with clear hierarchy: lever #1 is a large featured card with its "Try tonight" action as a button ("Add to my protocol"), #2 and #3 are compact. Citation chip on each. Bottom tab bar: Today, Experiment, Coach, Room, Waveform.
 - **Experiment:** day tabs (Fri, Sat, Sun), 4 big tappable checkboxes with satisfying check animation and haptic on supported devices, the before/after chart, effect size badge.

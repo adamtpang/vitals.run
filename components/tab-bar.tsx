@@ -1,16 +1,19 @@
 import Link from "next/link";
-import { Activity, FlaskConical, House, MessageCircle, Users } from "lucide-react";
+import { FlaskConical, HeartPulse, Users } from "lucide-react";
 
-export type Tab = "today" | "experiment" | "coach" | "room" | "waveform";
+export type Tab = "today" | "experiment" | "room";
 
-// The app's bottom tabs. Rendered outside <main>, so its icons never sit above the levers.
+/** The room tab stays inside a participant's own link, so going back never lands on the demo. */
+export function roomHref(base: string): string {
+  return base === "/demo" ? "/room" : `${base}/room`;
+}
+
+// The app's three screens: the number, the proof, the room. Rendered outside <main>.
 export function TabBar({ base = "/demo", active }: { base?: string; active: Tab }) {
   const tabs = [
-    { id: "today", label: "Today", href: base, Icon: House },
-    { id: "experiment", label: "Experiment", href: `${base}/experiment`, Icon: FlaskConical },
-    { id: "coach", label: "Coach", href: `${base}/coach`, Icon: MessageCircle },
-    { id: "room", label: "Room", href: "/room", Icon: Users },
-    { id: "waveform", label: "Waveform", href: "/waveform", Icon: Activity },
+    { id: "today", label: "Number", href: base, Icon: HeartPulse },
+    { id: "experiment", label: "Proof", href: `${base}/experiment`, Icon: FlaskConical },
+    { id: "room", label: "Room", href: roomHref(base), Icon: Users },
   ] as const;
   return (
     <nav

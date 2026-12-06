@@ -16,9 +16,7 @@ const AXES = [
 const APP_SCREENS: [string, string][] = [
   ["score", "/demo"],
   ["experiment", "/demo/experiment"],
-  ["coach", "/demo/coach"],
   ["room", "/room"],
-  ["waveform", "/waveform"],
 ];
 
 const VIEWPORTS = [

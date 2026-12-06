@@ -69,7 +69,8 @@ export const FIXTURE_BASELINE: Partial<Record<MetricId, Baseline>> = {
 /** Baseline values in display units, for the chart's baseline marks. */
 export const FIXTURE_BASELINE_DISPLAY = { rhr: 64, hrv: 45 };
 
-export type RoomBand = { label: string; heartStrain: number; topLever: MetricId };
+/** series is the band's last scored nights of Heart Strain, oldest first. The sample room has none. */
+export type RoomBand = { label: string; heartStrain: number; topLever: MetricId; series?: number[] };
 
 // Stable order. Labels are band numbers, never names.
 export const ROOM_BANDS: RoomBand[] = [

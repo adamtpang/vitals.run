@@ -119,19 +119,16 @@ Viewports, both required:
 
 Offline procedure. Load `/` once from the local server so the service worker can install. Confirm the document came only from that origin. Then set the browser context offline, reload, and run the beats. A request to any host after offline mode fails the suite. A failed offline reload fails the suite.
 
-Six beats, from the acceptance list in `docs/product-spec.md`. All six must pass on both viewports.
+Eight beats. All eight must pass on both viewports. Rewritten on Dec 5 with Adam's OK, when the app became three screens (the number, the proof, the room) and the coach and waveform screens were removed.
 
-1. Landing. One tap on "See your heart score" opens the score. The score screen shows the exact sentence "Heart Strain 72, worse than 80% of the room."
-2. Three levers, each with a citation chip (study, effect size, a `doi.org` link). No chart is painted above the levers. Compare layout boxes.
-3. Exactly four protocol checkboxes on each visible day. Not three, not five.
-4. Experiment view shows Friday as baseline, Saturday and Sunday as the later mornings, Heart Score, resting HR, HRV (RMSSD), sleep, and an adherence figure beside the days.
-5. The waveform draws a path or canvas with a non-empty trace.
-6. Room board shows a percentile spread and the #1 lever across the room. Labels are "Band" plus a number. No name and no email.
-
-Two more beats, required once their build-order steps have started. Before that, `skip` with `not-built`, and they do not lower the score.
-
-7. Doctor handoff. A screen titled along the lines of "Take this to your doctor" is reachable from the coach flow. It names the AHA PREVENT calculator. It says in plain words that we do not measure blood pressure or cholesterol.
-8. Copy check on that screen and on the waveform. Fail if the visible text claims a blood pressure number, a cholesterol number, a diagnosis, or that the pulse shape is blood pressure. The allowed waveform phrase, if the stretch panel exists, includes "exploratory, not blood pressure".
+1. Landing. One tap on "See your heart score" opens the number. The screen shows the exact sentence "Heart Strain 72, worse than 80% of the room."
+2. Number. Three levers, each with a citation chip (study, effect size, a `doi.org` link). The first lever says "Change this first" and gives one action under "Try tonight". The tab bar has exactly three tabs: Number, Proof, Room.
+3. How it was made. Tapping the number opens a sheet. It lists at least four signals, each with the band's own normal, how much the signal counts, and a `doi.org` link. It says the data comes from Sensor Bio. Escape closes it.
+4. Exactly four protocol checkboxes on each visible day. Not three, not five.
+5. Proof. Friday as baseline, Saturday and Sunday as the later mornings, Heart Score, resting HR, HRV (RMSSD), sleep, "Effect so far", and an adherence figure beside the days that moves when a box is checked.
+6. Room. Rows are labeled "Band" plus a number, each with a status of Calm, Watch or Strained, and exactly one row is the viewer's own. It shows a percentile spread and the #1 lever. In fixture mode it is labeled "Sample room". No name and no email.
+7. Doctor handoff. A screen titled along the lines of "Take this to your doctor" is reachable from the proof screen. It names the AHA PREVENT calculator, has a share button, and says in plain words that we do not measure blood pressure or cholesterol.
+8. Copy check on that screen and on the number screen, including the closed sheet. Fail if the text claims a blood pressure number, a cholesterol number, a diagnosis, or that the pulse shape is blood pressure.
 
 Save a screenshot of each beat at each viewport to `evals/screens/{viewport}-{beat}.png`. Do not commit that directory.
 
@@ -232,7 +229,7 @@ The command runs the validation script. The script must write `evals/validation.
 
 Rows `design-review.hierarchy`, `design-review.polish`, `design-review.cta`, `design-review.film`. Blocking once the landing redesign in `docs/design-brief.md` has started. Until then, `skip` with `not-built`. Each threshold is 8. Pass when `score >= 8`. Skip the four rows when no judge key is set (`pass: skip`, details `no judge key`). A skip does not count as an 8.
 
-The judge reads screenshots of the landing page and the app screens (score home, experiment, coach, room, waveform), mobile and desktop, from `evals/screens/`. It scores each of these from 1 to 10:
+The judge reads screenshots of the landing page and the app screens (number, proof, room), mobile and desktop, from `evals/screens/`. It scores each of these from 1 to 10:
 
 - visual hierarchy
 - polish
@@ -247,10 +244,14 @@ Row `landing-structure`. Blocking once the landing redesign has started. Until t
 
 Checks, on `/`:
 
-- All 11 sections in `docs/design-brief.md` section 1 render, in that order: top bar, hero, proof strip, how it works, experiment, science, room, alerts, Sensor Bio, final CTA, footer.
-- At least 6 calls to action are visible.
-- At 390px, after the hero scrolls away, a sticky bottom bar with "See your heart score" is visible.
-- The hero shows a phone mockup of the score screen, and the waveform moves (a canvas or SVG path whose geometry changes across two frames). Since Dec 5, with Adam's OK, the check first waits up to 5 seconds for the animation to start, because a freshly launched browser can take about a second to show its first frame. Reduced motion may freeze the motion. The elements must still be present.
+Rewritten on Dec 5 with Adam's OK, when the landing page became one screen.
+
+- Four sections render, in this order: top bar, hero, how it works, footer.
+- The h1 is the sentence: "Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and proves in 48 hours whether changing it worked."
+- Exactly one call to action is visible, and it reads "See your heart score". It sits on the first screen. On desktop the score card sits on the first screen too.
+- The page is at most 2.5 screens tall.
+- The hero shows a card of the number screen, and the waveform moves (a canvas or SVG path whose geometry changes across two frames). Since Dec 5, with Adam's OK, the check first waits up to 5 seconds for the animation to start, because a freshly launched browser can take about a second to show its first frame. Reduced motion may freeze the motion. The elements must still be present.
+- At 390px, the old addresses `/demo/coach` and `/waveform` land on `/demo`.
 - No landing section is an empty band shorter than 40vh.
 - At 390px the page does not scroll sideways (`scrollWidth` equals `clientWidth`).
 

@@ -31,13 +31,14 @@ npm test          # scoring engine, 32 tests
 npm run dev       # http://localhost:3000
 ```
 
-No env vars are needed for the demo. `/demo` runs on the fixture, which is one band's real week, and those screens are labeled "Real data, one band". The room is sample bands and is labeled as a sample.
+No env vars are needed for the demo. `/demo` runs on the fixture, which is one band's real week, and those screens are labeled "Real data, one band". Without live mode the room is sample bands and is labeled "Sample room".
 
 Live mode: set `VITALS_DATA_SOURCE=live`, `SENSORBIO_API_KEY` and `SENSORBIO_USER_ID` on the server. The app then reads that one band's daily summaries (scores, sleep, steps) over HTTP/2, read-only, with a 5 second limit, and the chip reads "Live from Sensor Bio, synced <time>". If the key is missing or the call fails, it shows the fixture.
 
 ## What works today
 
-- Landing page, `/demo` score home, the 48-hour experiment with check-ins and charts, and the room board.
+- Three screens. Number: one Heart Strain score, the one thing to change, one action. Tap the number to see how it was made: each signal, this band's own normal, how much it counts, and the study behind that weight. Proof: the 48-hour experiment with check-ins, charts, effect sizes and a page to take to a doctor. Room: every scored band as "Band N" with its last nights and a Calm, Watch or Strained status.
+- The real room. In live mode the 15-minute check also rebuilds an anonymous snapshot of every paired band, at most every 45 minutes (`lib/room-live.ts`). It keeps a Heart Strain, a top lever and a short history per band, under a salted hash, never a user id or a name. The room shows real bands once five have a score, and is labeled "Live room". Until then it is the labeled sample room.
 - The Heart Score engine in `lib/score.ts`, with every effect size in `lib/citations.ts`.
 - Participant links at `/p/<token>`. Tokens live in `data/tokens.json` (git-ignored) or the `VITALS_TOKENS_JSON` env var.
 - Web Push strain alerts. "Turn on strain alerts" on the score home saves the phone's subscription under its link token (KV, or `data/push/` locally, git-ignored). `/admin/cue` sends on cue with `VITALS_ADMIN_TOKEN`. `/api/cron/alerts` runs the strain rule every 15 minutes with `CRON_SECRET`, in live mode only, at most one push per link per day. Needs `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and a KV store. Without them the screens say "Alerts are off in this build."
@@ -46,6 +47,6 @@ Live mode: set `VITALS_DATA_SOURCE=live`, `SENSORBIO_API_KEY` and `SENSORBIO_USE
 
 ## Not built yet
 
-- A real PPG excerpt. The trace on `/waveform` is synthetic and labeled so.
+- A raw PPG view. The waveform screen was removed on Dec 5 because there was no real PPG file to show. The AI coach screen was removed the same day; its "why" now sits on the first lever.
 
 Template: official `create-next-app` (Next.js 16, App Router, TypeScript, Tailwind v4), https://github.com/vercel/next.js/tree/canary/packages/create-next-app

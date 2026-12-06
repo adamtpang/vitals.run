@@ -38,7 +38,8 @@ export type Profile = {
   syncedAt?: string;
   days: ScoredDay[];
   /** title is what the score header says above the verdict, for example "Worst night, Dec 3". */
-  morning: { date: string; score: NightScore; title: string };
+  /** baseline is the normal this night was scored against, for the "how this was made" sheet. */
+  morning: { date: string; score: NightScore; title: string; baseline: Partial<Record<MetricId, Baseline>> };
   /** Experiment days with no sync yet, oldest first. */
   pendingDays: string[];
   protocol: Action[];
@@ -117,7 +118,7 @@ export function buildProfile(realRows: DayRow[], meta: { source: Profile["source
     source: meta.source,
     ...(meta.syncedAt ? { syncedAt: meta.syncedAt } : {}),
     days,
-    morning: { date: morningDate, score, title: `Worst night, ${dayLabel(morningDate)}` },
+    morning: { date: morningDate, score, title: `Worst night, ${dayLabel(morningDate)}`, baseline: FIXTURE_BASELINE },
     pendingDays: pendingDates,
     protocol: protocolFor(score.levers.filter((l) => !l.nearBaseline).map((l) => l.metric)),
     room: {
@@ -177,7 +178,7 @@ export function buildParticipantProfile(realRows: DayRow[], meta: { syncedAt: st
     source: "live",
     syncedAt: meta.syncedAt,
     days,
-    morning: { date: morningDay.date, score, title: `Latest night, ${dayLabel(morningDay.date)}` },
+    morning: { date: morningDay.date, score, title: `Latest night, ${dayLabel(morningDay.date)}`, baseline: baselinesBefore(sorted, morningDay.date) },
     pendingDays: pendingDates,
     protocol: protocolFor(score.levers.filter((l) => !l.nearBaseline).map((l) => l.metric)),
     room: {

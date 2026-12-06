@@ -5,7 +5,7 @@ import type { MetricId } from "./score";
 
 export const K_ANON = 5;
 
-export type RoomRow = { label: string; heartStrain: number; own: boolean };
+export type RoomRow = { label: string; heartStrain: number; own: boolean; series?: number[] };
 export type RoomView = {
   enough: boolean;
   total: number;
@@ -23,10 +23,10 @@ function quantile(sorted: number[], q: number): number {
   return Math.round(sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo));
 }
 
-export function roomView(bands: RoomBand[], own?: { heartStrain: number; topLever: MetricId }): RoomView {
+export function roomView(bands: RoomBand[], own?: { heartStrain: number; topLever: MetricId; series?: number[] }): RoomView {
   const all = [
     ...bands.map((b) => ({ ...b, own: false })),
-    ...(own ? [{ label: `Band ${bands.length + 1}`, heartStrain: own.heartStrain, topLever: own.topLever, own: true }] : []),
+    ...(own ? [{ label: `Band ${bands.length + 1}`, ...own, own: true }] : []),
   ];
   const total = all.length;
   if (total < K_ANON) return { enough: false, total, rows: [], tally: [], hiddenLevers: 0, spread: null };
@@ -37,7 +37,7 @@ export function roomView(bands: RoomBand[], own?: { heartStrain: number; topLeve
   const tally = entries.filter((e) => e.count >= K_ANON).sort((a, b) => b.count - a.count);
 
   const rows = all
-    .map(({ label, heartStrain, own: isOwn }) => ({ label, heartStrain, own: isOwn }))
+    .map(({ label, heartStrain, own: isOwn, series }) => ({ label, heartStrain, own: isOwn, ...(series ? { series } : {}) }))
     .sort((a, b) => a.heartStrain - b.heartStrain);
   const strains = rows.map((r) => r.heartStrain);
   return {

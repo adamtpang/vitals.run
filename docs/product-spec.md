@@ -445,6 +445,9 @@ The home screen links here with "Start the 48-hour experiment".
 
 ## 9. AI coach
 
+Removed from the app on Dec 5 at Adam's call. The coach screen's address now leads to the number screen, and the first lever carries the "why". The scripted replies in `lib/coach.ts` and their eval stay.
+
+
 Supporting feature. The pitch shows it for about 10 seconds, then returns to the experiment. A panel is enough. Do not let the chat become the demo.
 
 Vercel AI SDK with AI Gateway. Model from `VITALS_COACH_MODEL`. If no gateway credentials, hide the chat input and show the deterministic protocol plus the explainer in `lib/heart-basics.ts`. Copy: "Coach chat is off in this build. The protocol above is the plan."
@@ -543,6 +546,9 @@ f. **Stretch, only after a through e.** A pulse-shape panel on the waveform, lab
 
 ## 11. Room board
 
+Since Dec 5 the room is real in live mode: an anonymous snapshot of every paired band, rebuilt by the scheduled check, shown once five bands have a score. See `lib/room-live.ts` and `lib/room-context.ts`. The k-anonymity rule below is unchanged.
+
+
 Route: `/room`. Public. Share line includes `#HackTheWaveform`.
 
 - Anonymized distribution of Heart Strain for the weekend. A histogram or a dot row, plus a ranked list.
@@ -569,6 +575,9 @@ The script:
 A missing or unknown token renders the landing-style error from section 4. It does not fall through to someone else's data.
 
 ## 13. Waveform
+
+Removed from the app on Dec 5 at Adam's call: there was no real PPG file to show. The address now leads to the number screen.
+
 
 A calm PPG replay. One trace, about 8 seconds, looping, with a beats-per-minute readout only if the fixture has a rate.
 

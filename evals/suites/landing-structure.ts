@@ -1,14 +1,21 @@
-// Suite j. The landing page has the eleven sections of docs/design-brief.md, in order. Playwright. No judge key.
+// Suite j. The landing page is one screen: the sentence, a score, one button, then how it works. Playwright. No judge key.
+// Rewritten on Dec 5 with Adam's OK for the one-screen landing.
 
 import { chromium, type Browser, type Page } from "playwright";
 import { BASE } from "../server";
 import { percentRow, type Check, type Row } from "../types";
 
-export const SECTIONS = ["top-bar", "hero", "proof", "how", "experiment", "science", "room", "alerts", "sensor-bio", "final-cta", "footer"];
+export const SECTIONS = ["top-bar", "hero", "how", "footer"];
+export const SENTENCE = "Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and proves in 48 hours whether changing it worked.";
 
 type Layout = {
   sections: { name: string; top: number; bottom: number; height: number; hasContent: boolean }[];
   visibleCtas: number;
+  ctaText: string;
+  ctaBottom: number;
+  h1: string;
+  mockBottom: number;
+  pageHeight: number;
   viewport: number;
   scrollWidth: number;
   clientWidth: number;
@@ -36,9 +43,15 @@ function readLayout(page: Page): Promise<Layout> {
     });
     const mock = document.querySelector<HTMLElement>('[data-section="hero"] [data-phone-mock]');
     const wave = document.querySelector('[data-section="hero"] [data-hero-wave] path, [data-section="hero"] canvas[data-hero-wave]');
+    const ctas = [...document.querySelectorAll<HTMLElement>("[data-cta]")].filter(shown);
     return {
       sections,
-      visibleCtas: [...document.querySelectorAll("[data-cta]")].filter(shown).length,
+      visibleCtas: ctas.length,
+      ctaText: (ctas[0]?.innerText ?? "").trim(),
+      ctaBottom: ctas[0]?.getBoundingClientRect().bottom ?? Infinity,
+      h1: (document.querySelector("h1")?.textContent ?? "").replace(/\s+/g, " ").trim(),
+      mockBottom: mock?.getBoundingClientRect().bottom ?? Infinity,
+      pageHeight: document.documentElement.scrollHeight,
       viewport: window.innerHeight,
       scrollWidth: document.documentElement.scrollWidth,
       clientWidth: document.documentElement.clientWidth,
@@ -96,7 +109,25 @@ async function viewportChecks(browser: Browser, label: string, width: number, he
     await page.waitForSelector('[data-section="hero"]', { timeout: 10000 });
     const layout = await readLayout(page);
     checks.push(orderCheck(`${label}-sections-in-order`, layout));
-    checks.push({ name: `${label}-six-ctas`, ok: layout.visibleCtas >= 6, note: `${layout.visibleCtas} visible` });
+    checks.push({ name: `${label}-one-button`, ok: layout.visibleCtas === 1 && layout.ctaText === "See your heart score", note: `${layout.visibleCtas} visible, "${layout.ctaText}"` });
+    checks.push({ name: `${label}-the-sentence`, ok: layout.h1 === SENTENCE, note: `h1 is "${layout.h1}"` });
+    checks.push({
+      name: `${label}-button-on-first-screen`,
+      ok: layout.ctaBottom <= layout.viewport,
+      note: `button bottom ${Math.round(layout.ctaBottom)}, screen ${layout.viewport}`,
+    });
+    if (width > 400) {
+      checks.push({
+        name: `${label}-score-on-first-screen`,
+        ok: layout.mockBottom <= layout.viewport,
+        note: `score card bottom ${Math.round(layout.mockBottom)}, screen ${layout.viewport}`,
+      });
+    }
+    checks.push({
+      name: `${label}-page-is-short`,
+      ok: layout.pageHeight <= 2.5 * layout.viewport,
+      note: `page is ${layout.pageHeight}px, the limit is ${Math.round(2.5 * layout.viewport)}px`,
+    });
     checks.push(bandCheck(`${label}-no-empty-band`, layout));
     checks.push({
       name: `${label}-hero-mockup`,
@@ -122,23 +153,13 @@ async function viewportChecks(browser: Browser, label: string, width: number, he
 
     if (width <= 400) {
       checks.push({ name: `${label}-no-sideways-scroll`, ok: layout.scrollWidth === layout.clientWidth, note: `scrollWidth ${layout.scrollWidth}, clientWidth ${layout.clientWidth}` });
-      const hero = layout.sections.find((s) => s.name === "hero");
-      await page.evaluate((y) => window.scrollTo(0, y), (hero?.bottom ?? height) + 200);
-      await page.waitForTimeout(700);
-      const sticky = await page.evaluate(() => {
-        const bar = document.querySelector<HTMLElement>("[data-sticky-cta]");
-        if (!bar) return null;
-        const box = bar.getBoundingClientRect();
-        const style = getComputedStyle(bar);
-        return {
-          text: bar.innerText,
-          fixed: style.position === "fixed" || style.position === "sticky",
-          shown: style.visibility !== "hidden" && style.display !== "none" && Number(style.opacity) > 0.5 && box.height > 0,
-          inView: box.top >= 0 && box.bottom <= window.innerHeight + 1 && box.top > window.innerHeight / 2,
-        };
-      });
-      const ok = sticky !== null && sticky.fixed && sticky.shown && sticky.inView && sticky.text.includes("See your heart score");
-      checks.push({ name: `${label}-sticky-cta-after-hero`, ok, note: sticky ? JSON.stringify(sticky) : "no sticky bar" });
+      // The coach and waveform screens were removed. Their old addresses must land on the number, not on an error.
+      for (const old of ["/demo/coach", "/waveform"]) {
+        await page.goto(`${BASE}${old}`);
+        await page.waitForSelector("[data-lever]", { timeout: 10000 }).catch(() => {});
+        const landed = new URL(page.url()).pathname;
+        checks.push({ name: `${label}-old-address${old.replace(/\//g, "-")}`, ok: landed === "/demo", note: `landed on ${landed}` });
+      }
     }
   } catch (error) {
     checks.push({ name: `${label}-loads`, ok: false, note: String(error).split("\n")[0] });

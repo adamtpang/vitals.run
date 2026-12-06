@@ -41,7 +41,7 @@ export function CoachView({ profile, base, demo }: { profile: Profile; base: str
         </Link>
       </section>
     </main>
-    <TabBar base={base} active="coach" />
+    <TabBar base={base} active="today" />
     </>
   );
 }

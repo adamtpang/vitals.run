@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
-import { CoachView } from "@/components/coach-view";
-import { getProfile } from "@/lib/profile-source";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Coach, demo | Vitals" };
-
-export default async function DemoCoach() {
-  return <CoachView profile={await getProfile()} base="/demo" demo />;
+// The coach screen was folded into the number screen. Old links land there.
+export default function DemoCoach() {
+  redirect("/demo");
 }

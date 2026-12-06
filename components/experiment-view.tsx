@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TabBar } from "@/components/tab-bar";
 import { Checklist } from "@/components/checklist";
+import { ArrowRight, Stethoscope } from "lucide-react";
 import { Chip } from "@/components/chip";
 import { TrendChart, type ChartPoint } from "@/components/experiment-chart";
 import { EFFECT_CUTS, EFFECT_NOTE, EFFECT_NOT_READY } from "@/lib/effect-size";
@@ -45,15 +46,15 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
     <>
     <main className="mx-auto max-w-2xl px-5 pt-8 pb-14 xl:max-w-7xl xl:px-10">
       <header className="flex flex-wrap items-center gap-2">
-        <Link href={base} className="mr-auto inline-flex min-h-11 items-center text-sm text-muted hover:text-ink">
-          Back to your levers
+        <Link href="/" className="mr-auto inline-flex min-h-11 min-w-11 items-center text-lg font-semibold tracking-tight hover:text-rose">
+          Vitals
         </Link>
         {demo && <Chip tone="amber">Demo profile</Chip>}
         <DataChip profile={profile} />
       </header>
 
-      <h1 className="display mt-8 text-4xl xl:text-6xl">48-hour experiment</h1>
-      <p className="mt-2 text-muted">Four small things a day. Then watch what your own numbers do.</p>
+      <h1 className="display mt-6 text-4xl xl:text-6xl">48-hour experiment</h1>
+      <p className="mt-2 text-muted">Four small things a day. Then your own nights show whether it worked.</p>
 
       <div className="mt-8">
         <Checklist token={token} demo={demo} protocol={profile.protocol} days={EXPERIMENT_DAYS} dayNotes={DAY_NOTES} />
@@ -102,6 +103,18 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
           {EFFECT_CUTS} This describes one person over a few nights. It is not proof that anything caused the change.
         </p>
       </section>
+      <Link
+        href={`${base}/doctor`}
+        data-doctor-link
+        className="surface mt-6 flex min-h-16 items-center gap-4 rounded-3xl p-5 font-semibold hover:bg-raised"
+      >
+        <Stethoscope className="size-5 shrink-0 text-teal" aria-hidden />
+        <span className="mr-auto">
+          Take this to your doctor
+          <span className="block text-sm font-normal text-muted">One page of what your band saw. Print it or share the link.</span>
+        </span>
+        <ArrowRight className="size-5 shrink-0 text-muted" aria-hidden />
+      </Link>
     </main>
     <TabBar base={base} active="experiment" />
     </>

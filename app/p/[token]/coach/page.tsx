@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Participant } from "@/components/participant";
-import { ScreenSkeleton } from "@/components/skeleton";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Coach | Vitals", robots: { index: false, follow: false } };
+// The coach screen was folded into the number screen. Old links land there.
+async function Go({ params }: { params: Promise<{ token: string }> }): Promise<never> {
+  const { token } = await params;
+  redirect(`/p/${encodeURIComponent(token)}`);
+}
 
 export default function ParticipantCoach({ params }: PageProps<"/p/[token]/coach">) {
   return (
-    <Suspense fallback={<ScreenSkeleton label="Loading your coach" view="coach" />}>
-      <Participant params={params} view="coach" />
+    <Suspense fallback={null}>
+      <Go params={params} />
     </Suspense>
   );
 }
