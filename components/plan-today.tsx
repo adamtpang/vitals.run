@@ -3,8 +3,10 @@
 import { useState, type CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, CloudCheck, CloudOff } from "lucide-react";
 import { useCheckins } from "@/components/checkins";
+import { useAnswers } from "@/components/lifestyle";
 import { TONE_TEXT, strainTone } from "@/components/strain-ring";
 import { shortWeekday } from "@/lib/format";
+import { personalPlan } from "@/lib/lifestyle";
 import type { Plan, PlanGroup } from "@/lib/plan";
 import { dayShare, lastDays, planStart } from "@/lib/plan-progress";
 import { SCORE_NAME, shownScore } from "@/lib/strain-bands";
@@ -48,8 +50,10 @@ function GroupHead({ group }: { group: PlanGroup }) {
 
 // Today's habits, whatever day today is, grouped under the signal each is aimed at, with the last seven days under them.
 // The points are what the number would gain if a signal sat at this person's normal. Ticking a box never claims them.
-export function PlanToday({ plan }: { plan: Plan }) {
+export function PlanToday({ plan: whole }: { plan: Plan }) {
   const { done, saved, today, toggle } = useCheckins();
+  // Habits the person said they already do are left out. The targets stay as they are.
+  const { plan, already } = personalPlan(whole, useAnswers());
   const ids = plan.groups.flatMap((group) => group.items.map((item) => item.id));
   const todayDone = today ? done[today] : undefined;
   const count = ids.filter((id) => todayDone?.[id]).length;
@@ -136,6 +140,12 @@ export function PlanToday({ plan }: { plan: Plan }) {
           </div>
         ))}
       </div>
+
+      {already.length > 0 && (
+        <p className="mt-5 text-xs leading-relaxed text-muted" data-plan-already>
+          Left out, because you already do it: {already.map((item) => item.line.toLowerCase()).join(", ")}.
+        </p>
+      )}
 
       {plan.uncovered.length > 0 && (
         <p className="mt-5 text-xs leading-relaxed text-muted" data-plan-uncovered>

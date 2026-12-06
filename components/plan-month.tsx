@@ -3,6 +3,8 @@
 import { ArrowRight } from "lucide-react";
 import { useCheckins } from "@/components/checkins";
 import { FoldCard } from "@/components/fold";
+import { useAnswers } from "@/components/lifestyle";
+import { personalPlan } from "@/lib/lifestyle";
 import { TONE_TEXT, strainTone } from "@/components/strain-ring";
 import type { Plan } from "@/lib/plan";
 import { MONTH_DAYS, checkpoints, monthDays, planDay } from "@/lib/plan-month";
@@ -14,8 +16,9 @@ const dayLabel = (nights: number) => `Day ${nights + 1}`;
 
 // Thirty days of the same plan: which days were kept, and when a trial saw each habit's signal move.
 // It shows days, ticks and the plan's own what-if arithmetic. It never forecasts a score.
-export function PlanMonth({ plan }: { plan: Plan }) {
+export function PlanMonth({ plan: whole }: { plan: Plan }) {
   const { done, today } = useCheckins();
+  const { plan } = personalPlan(whole, useAnswers());
   const ids = plan.groups.flatMap((group) => group.items.map((item) => item.id));
   const start = planStart(done);
   const dayNumber = start && today ? planDay(start, today) : null;

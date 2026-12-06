@@ -4,6 +4,7 @@ import { TabBar } from "@/components/tab-bar";
 import { CheckinsProvider } from "@/components/checkins";
 import { EffectList } from "@/components/effect-list";
 import { FoldCard } from "@/components/fold";
+import { LifestyleCard } from "@/components/lifestyle";
 import { PlanEffect } from "@/components/plan-effect";
 import { PlanMonth } from "@/components/plan-month";
 import { PlanToday } from "@/components/plan-today";
@@ -45,6 +46,7 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
       <p className="mt-2 text-muted">Built from your number. Start any day.</p>
 
       <div className="mt-8 xl:max-w-2xl">
+        <LifestyleCard />
         <PlanToday plan={plan} />
         <PlanMonth plan={plan} />
       </div>
