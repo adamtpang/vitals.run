@@ -87,7 +87,7 @@ export function InstallButton({ className }: { className: string }) {
   );
 }
 
-/** Saves the top lever's action to this phone. The 48-hour protocol already includes it. */
+/** Saves the top lever's action to this phone. The game plan already includes it. */
 export function ProtocolButton({ storageKey, experimentHref }: { storageKey: string; experimentHref: string }) {
   const [added, setAdded] = useState(false);
   useEffect(() => {

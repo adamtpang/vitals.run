@@ -1,5 +1,5 @@
-// The 48-hour protocol. Deterministic, so the stage works with the coach model offline.
-// Spec section 8: map levers to actions, deduplicate, show exactly four checkboxes a day.
+// The habits behind the game plan. Deterministic, so the stage works with the coach model offline.
+// Map levers to actions, deduplicate, show exactly four checkboxes a day.
 
 import type { MetricId } from "./score";
 
@@ -40,6 +40,12 @@ export function protocolFor(levers: MetricId[]): Action[] {
     chosen.add(id);
   }
   return RULES.filter((r) => chosen.has(r.id)).map((r) => ({ id: r.id, line: r.line }));
+}
+
+/** The signals a habit is aimed at. Empty for a habit that applies to everyone. */
+export function targetsOf(id: string): MetricId[] {
+  const rule = RULES.find((r) => r.id === id);
+  return rule && rule.appliesTo !== "any" ? rule.appliesTo : [];
 }
 
 /** The one action line a lever card shows. */

@@ -70,7 +70,7 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false, token 
   return (
     <div className={chatOnly ? "mt-5 flex flex-col gap-5" : "mt-8 flex flex-col gap-6 xl:grid xl:grid-cols-[1fr_1.15fr] xl:items-start xl:gap-10"}>
       <section className={chatOnly ? "border-t border-line pt-5" : "surface rounded-3xl p-5 xl:sticky xl:top-8 xl:p-8"}>
-        <h2 className="text-sm font-medium text-muted">Your 48-hour protocol</h2>
+        <h2 className="text-sm font-medium text-muted">Your game plan</h2>
         <ol className="mt-4 flex flex-col gap-3 text-lg font-medium xl:text-xl">
           {protocol.map((action, i) => (
             <li key={action.id} className="flex items-center gap-3" data-protocol-item>

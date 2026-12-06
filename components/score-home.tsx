@@ -63,7 +63,7 @@ function FirstLever({ lever, base, reading }: { lever: Lever; base: string; read
         href={`${base}/experiment`}
         className="cta mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-rose px-6 font-semibold text-bg hover:brightness-110"
       >
-        Start the 48-hour experiment
+        See your game plan
         <ArrowRight className="size-4" aria-hidden />
       </Link>
       <div className="mt-2">

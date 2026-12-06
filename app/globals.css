@@ -392,6 +392,10 @@ body:has([data-tabbar]) {
   transition: transform 300ms var(--ease-out-calm);
 }
 
+.day-rise {
+  transition: transform 300ms var(--ease-out-calm);
+}
+
 .check-row {
   transition:
     background-color 150ms var(--ease-out-calm),

@@ -25,7 +25,7 @@ export function CoachView({ profile, base, demo }: { profile: Profile; base: str
         href={`${base}/experiment`}
         className="cta mt-10 inline-flex min-h-12 items-center rounded-full bg-rose px-6 py-3 font-semibold text-bg"
       >
-        Start the 48-hour experiment
+        See your game plan
       </Link>
 
       <section className="surface mt-10 flex flex-col gap-4 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between xl:p-8" aria-labelledby="handoff-title">

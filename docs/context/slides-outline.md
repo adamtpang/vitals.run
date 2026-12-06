@@ -8,7 +8,7 @@ The script is about 420 words. At a normal speaking pace that leaves around 10 t
 
 ## The one sentence
 
-Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and proves in 48 hours whether changing it worked.
+Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and gives you a plan to bring it down. Your own nights show whether it is working.
 
 ## Script
 
@@ -44,17 +44,17 @@ And this is how it got there. Each signal is compared with my own normal, not an
 
 And these are my real heartbeats, from the band's raw recording. Almost flat on the bad night. Moving on a normal one.
 
-### 4. Proof (1:25 to 2:05)
+### 4. Plan (1:25 to 2:05)
 
-[Tap Proof.]
+[Tap Plan.]
 
-Then it makes me prove it. A 48-hour experiment, four small things a day.
+Then it gives me a plan, built from the number. HRV is worth up to 40 of my 72, so the habits aimed at HRV come first. Start any day.
 
 [Point at the effect cards.]
 
-**If the weekend result is in:** I did it Saturday and Sunday. Here's what my heart did. [Read the two numbers on the screen.] One person, one weekend. It's not proof. It's the first time an app showed me my own before and after.
+**If I ticked items and two nights have synced since:** I started on [day on screen]. Here's what my heart did since. [Read the two numbers on the screen.] One person, a few nights. It's not proof. It's the first time an app showed me my own before and after.
 
-**If it is not in, or it shows no change:** Here are my two hard nights against my normal. HRV down 18. That's the size of the hole. The weekend result lands on this screen as soon as my band syncs.
+**If I have not started, or it shows no change:** Here are my two hard nights against my normal. HRV down 18. That's the size of the hole. I haven't started the plan yet, so the app claims nothing. The result shows up here two nights after I tick the first box.
 
 ### 5. Others (2:05 to 2:30)
 
@@ -78,7 +78,7 @@ It's live at vitals.run. Heart disease is silent until it isn't.
 | --- | --- | --- |
 | Is it something new? | Weighted by published heart studies, against your own normal, then tested on you. | The sheet behind the number |
 | Does it solve a real user problem? | "I had the number. I had no idea what to do about it." | Number screen: one lever, one action |
-| Could it improve or save lives? | Every lever cites an outcome study, and there is a page to take to a doctor. | Citation chips, Proof screen |
+| Could it improve or save lives? | Every lever cites an outcome study, and there is a page to take to a doctor. | Citation chips, Plan screen |
 
 ## Q&A prep
 
@@ -89,9 +89,9 @@ It's live at vitals.run. Heart disease is silent until it isn't.
 - **Why is the beat view 18 and 43 when the HRV says 25 and 45?** The 25 and 45 are the platform's figures for the whole night. The beat view is 15 seconds of each night, worked out from the band's own beat gaps, and it is labeled that way.
 - **How is the comparison private?** Each band is stored as a strain number under a salted hash. No user id, name or email. Nothing shows until five bands have a score.
 - **Only 15 of 50 bands?** A band needs four synced nights before it can be scored against its own normal. The rest show up as they sync.
-- **Is 72 to 32 a prediction?** No. It's arithmetic. It's what the number would be if that one signal sat at my normal. Whether lights out by 10 gets me there is what the 48-hour experiment tests.
+- **Is 72 to 32 a prediction?** No. It's arithmetic. It's what the number would be if that one signal sat at my normal. Whether lights out by 10 gets me there is what my own nights on the plan will show.
 - **Is the coach AI?** Yes. *[Tap "Ask the coach", then "Why did I get this number?"]* A small Claude model writes the answer, but it only gets my one night of numbers and the cited studies, with no name or account. Medical questions never reach it. They go straight to "contact a clinician". If the model is down, the app falls back to answers it works out itself.
-- **What if the experiment shows nothing?** Then it says so. The screen labels the effect small, medium or large and says one weekend is not proof.
+- **What if the plan changes nothing?** Then it says so. The screen labels the effect small, medium or large and says a few nights on one person is not proof.
 - **What's next?** Live streaming from the SDK, alerts to someone you choose, and a longer baseline than one week.
 
 ## Before you say it
@@ -101,7 +101,7 @@ These are Adam's to confirm. None of them is checked by the app.
 - "I had no idea what to do about it" is your own experience. Change it if the Sensor Bio app did give you advice.
 - "Some of you are on this list" is only true if judges or the audience wear paired bands. Drop it otherwise.
 - "Number one cause of death" is sourced as of Dec 5: the WHO cardiovascular diseases fact sheet says CVDs are the leading cause of death globally, an estimated 19.8 million deaths in 2022, about 32% of all deaths. The /why page links to it. Say "cardiovascular disease" or "heart disease and stroke" if you quote the number, because 19.8 million covers both.
-- The Proof numbers do not exist yet. Sunday's night has to sync first. Open the Proof screen Sunday morning and pick the matching version of section 4.
+- The Plan screen (spec 004, Dec 5) has no fixed dates. It shows an effect only after you tick an item and two nights sync after that day. Tick only what you really did. Open the Plan screen Sunday morning and pick the matching version of section 4.
 - "72 becomes 32" is the demo week. The card now shows "would be 32" on the switch row, and the full "72 becomes 32" line appears under the ring once the switch is on.
 - The "At my normal" switch is new on December 5 (spec 002). Flipping it shows the same arithmetic as the sentence, on the big number. Tapping the number to open the sheet turns every switch off, so flip first, then tap. If the switch has not been tried on your phone on the live site, skip the flip and just say the line.
 - The "See the beats" line is new on December 5 and swaps in for "This one is 8 studies and about 22,000 people", which moved to Q&A. Say it only if the beat view has been opened on your phone on the live site. It is a draft in your voice, so change the words if they are not yours.

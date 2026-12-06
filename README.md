@@ -1,8 +1,8 @@
 # Vitals
 
-Heart disease is silent until it isn't. Vitals reads a Sensor Bio band's resting heart rate, heart rate variability, sleep, overnight oxygen, breathing, and steps, scores them against your own baseline with weights from published studies, and ranks the few daily changes that would move that score the most. A 48-hour experiment turns those levers into a short protocol you check off, then shows the Heart Score and the underlying signals day by day.
+Heart disease is silent until it isn't. Vitals reads a Sensor Bio band's resting heart rate, heart rate variability, sleep, overnight oxygen, breathing, and steps, scores them against your own baseline with weights from published studies, and ranks the few daily changes that would move that score the most. A game plan turns those levers into a short list you check off on any day, then shows the score and the underlying signals night by night.
 
-Vitals is a heart health app built on the Sensor Bio band. It reads the band, shows the one thing straining your heart most, and proves in 48 hours whether changing it worked. Live at [vitals.run](https://vitals.run).
+Vitals is a heart health app built on the Sensor Bio band. It reads the band, shows the one thing straining your heart most, and gives you a plan to bring it down. Your own nights show whether it is working. Live at [vitals.run](https://vitals.run).
 
 Built at SHP x Sensor Bio "Hack the Waveform" (Austin, December 4 to 6, 2026).
 
@@ -39,7 +39,7 @@ Live mode: set `VITALS_DATA_SOURCE=live`, `SENSORBIO_API_KEY` and `SENSORBIO_USE
 
 ## What works today
 
-- Three screens. Number: one Heart Strain score, the one thing to change, one action. Tap the number to see how it was made: each signal, this band's own normal, how much it counts, and the study behind that weight. Proof: the 48-hour experiment with check-ins, charts, effect sizes and a page to take to a doctor. Others: every scored band as "Band N" with its last nights and a Calm, Watch or Strained status.
+- Three screens. Number: one Heart Strain score, the one thing to change, one action. Tap the number to see how it was made: each signal, this band's own normal, how much it counts, and the study behind that weight. Plan: a date-free game plan built from the number, with check-ins for today, charts, effect sizes and a page to take to a doctor. Others: every scored band as "Band N" with its last nights and a Calm, Watch or Strained status.
 - Real bands to compare with. In live mode the 15-minute check also rebuilds an anonymous snapshot of every paired band, at most every 45 minutes (`lib/room-live.ts`). It keeps a Heart Strain, a top lever and a short history per band, under a salted hash, never a user id or a name. The Others screen shows real bands once five have a score, and is labeled "Live". Until then it shows labeled samples.
 - The Heart Score engine in `lib/score.ts`, with every effect size in `lib/citations.ts`.
 - The band is read through one small module, `lib/sources/`, so the scoring never touches the Sensor Bio API directly. Design notes: `docs/wearables.md`.

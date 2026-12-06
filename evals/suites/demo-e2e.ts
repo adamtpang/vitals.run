@@ -64,7 +64,7 @@ const BEATS: Beat[] = [
       if (result.count !== 3) return `expected 3 levers, saw ${result.count}`;
       if (!result.chips.every((chip) => /\b(19|20)\d{2}\b/.test(chip) && /\b(RR|HR)\s?\d/.test(chip))) return "a lever is missing its study or effect size";
       if (!/Change this first/i.test(result.first) || !/Try tonight/i.test(result.first)) return "the first lever has no single action";
-      return result.tabs.join(",") === "Number,Proof,Others" || `tabs are ${result.tabs.join(",")}`;
+      return result.tabs.join(",") === "Number,Plan,Others" || `tabs are ${result.tabs.join(",")}`;
     },
   },
   {
@@ -93,25 +93,27 @@ const BEATS: Beat[] = [
   {
     name: "4-protocol",
     run: async (page) => {
-      await page.getByRole("link", { name: "Start the 48-hour experiment" }).click();
+      await page.getByRole("link", { name: "See your game plan" }).click();
       await page.waitForURL("**/demo/experiment", { timeout: 15000 });
       await page.waitForSelector('input[type="checkbox"]');
       const counts = await page.evaluate(() =>
         [...document.querySelectorAll("main section")].map((s) => s.querySelectorAll('input[type="checkbox"]').length).filter((n) => n > 0),
       );
-      return (counts.length === 3 && counts.every((n) => n === 4)) || `checkboxes per day: ${counts.join(",")}`;
+      return (counts.length === 1 && counts[0] === 4) || `checkboxes on the plan: ${counts.join(",")}`;
     },
   },
   {
     name: "5-proof",
     run: async (page) => {
       const body = await text(page);
-      for (const word of ["Friday", "Baseline", "Saturday", "Sunday", "Heart Strain", "Resting heart rate", "HRV (RMSSD)", "Sleep", "Effect so far"]) {
+      for (const word of ["Game plan", "Today", "0 of 4 done", "Starts the day you tick your first item", "Heart Strain", "Resting heart rate", "HRV (RMSSD)", "Sleep", "Effect so far"]) {
         if (!body.includes(word)) return `missing "${word}"`;
       }
-      if ((body.match(/\b0%/g) ?? []).length < 3) return "no adherence figure beside the days";
+      for (const word of ["Friday", "Saturday", "Sunday", "48-hour", "Experiment"]) {
+        if (body.includes(word)) return `the plan still names "${word}"`;
+      }
       await page.locator('input[type="checkbox"]').first().check();
-      await page.waitForFunction(() => document.body.innerText.includes("25%"), null, { timeout: 5000 });
+      await page.waitForFunction(() => document.body.innerText.includes("1 of 4 done") && document.querySelector("[data-plan-week]") !== null, null, { timeout: 5000 });
       return true;
     },
   },

@@ -58,7 +58,7 @@ export default async function Landing() {
   const steps = [
     { title: "Your band measures", line: "Resting heart rate, HRV, breathing, sleep and steps, every night. No new hardware." },
     { title: "Vitals reads it", line: "Daily summaries from Sensor Bio, read-only. Each night is compared with your own normal, not an average person's." },
-    { title: "Studies weigh it", line: `${CITATIONS.length} published heart studies set how much each signal counts. Then 48 hours of your own nights test the change.` },
+    { title: "Studies weigh it", line: `${CITATIONS.length} published heart studies set how much each signal counts. Then your own nights test the change.` },
   ];
 
   return (
@@ -88,7 +88,7 @@ export default async function Landing() {
             <div>
               <p className="text-xs font-semibold tracking-[0.08em] text-teal uppercase">Heart health, from the band you already wear</p>
               <h1 className="display mt-4 text-[2rem] leading-[1.1] font-semibold sm:text-5xl xl:text-6xl">
-                Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and proves in 48 hours whether changing it worked.
+                Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and gives you a plan to bring it down. Your own nights show whether it is working.
               </h1>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
                 <AppLink

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FlaskConical, HeartPulse, Users } from "lucide-react";
+import { HeartPulse, ListChecks, Users } from "lucide-react";
 
 export type Tab = "today" | "experiment" | "room";
 
@@ -8,11 +8,11 @@ export function roomHref(base: string): string {
   return base === "/demo" ? "/room" : `${base}/room`;
 }
 
-// The app's three screens: the number, the proof, the other bands. Rendered outside <main>.
+// The app's three screens: the number, the plan, the other bands. Rendered outside <main>.
 export function TabBar({ base = "/demo", active }: { base?: string; active: Tab }) {
   const tabs = [
     { id: "today", label: "Number", href: base, Icon: HeartPulse },
-    { id: "experiment", label: "Proof", href: `${base}/experiment`, Icon: FlaskConical },
+    { id: "experiment", label: "Plan", href: `${base}/experiment`, Icon: ListChecks },
     { id: "room", label: "Others", href: roomHref(base), Icon: Users },
   ] as const;
   return (

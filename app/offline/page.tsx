@@ -17,7 +17,7 @@ export default function Offline() {
       </svg>
       <h1 className="display mt-8 text-4xl">You are offline</h1>
       <p className="mt-3 text-lg text-muted">
-        This page was not saved on this phone. The demo score, the 48-hour checklist, and the other bands still open
+        This page was not saved on this phone. The demo score, the game plan, and the other bands still open
         without a connection.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">

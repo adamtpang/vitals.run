@@ -32,7 +32,7 @@ const JUDGING = [
     name: "Inventive",
     question: "Is it something new?",
     answer:
-      "Each signal is weighed by a published heart outcome study and compared with your own normal, not an average person's. Then the change is tested on you for 48 hours.",
+      "Each signal is weighed by a published heart outcome study and compared with your own normal, not an average person's. Then the plan is tested on your own nights.",
     where: "Tap the number",
   },
   {
@@ -46,7 +46,7 @@ const JUDGING = [
     question: "Could it improve or save lives?",
     answer:
       "Every signal links to the study behind it, and there is a page to take to a doctor. One weekend on one person is not proof, and the app says so.",
-    where: "The Proof screen",
+    where: "The Plan screen",
   },
 ];
 

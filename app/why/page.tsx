@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Why Vitals",
-  description: "Heart disease is the world's leading cause of death and it can build without a symptom. Vitals turns a band you already wear into one cited number, one change to try, and a 48-hour test.",
+  description: "Heart disease is the world's leading cause of death and it can build without a symptom. Vitals turns a band you already wear into one cited number, and a plan your own nights can test.",
 };
 
 const WRAP = "mx-auto w-full max-w-[75rem] px-5 sm:px-8";
@@ -23,7 +23,7 @@ const STEPS = [
   },
   {
     title: "Test one change",
-    line: "Vitals names the one signal furthest off and one thing to try tonight. Two nights later your own numbers show whether it moved.",
+    line: "Vitals names the signal furthest off and the habits aimed at it. Start any day. After two nights your own numbers show whether it moved.",
   },
 ];
 
@@ -76,7 +76,7 @@ export default function WhyPage() {
               The idea
             </h2>
             <p className="display mt-4 max-w-3xl text-2xl leading-snug font-semibold sm:text-3xl">
-              One cited number, one change to try, and a 48-hour test of whether it worked.
+              One cited number, a plan built from it, and your own nights to test it.
             </p>
             <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
               {STEPS.map((step, i) => (

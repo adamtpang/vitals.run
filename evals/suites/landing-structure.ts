@@ -6,7 +6,7 @@ import { BASE } from "../server";
 import { percentRow, type Check, type Row } from "../types";
 
 export const SECTIONS = ["top-bar", "hero", "how", "footer"];
-export const SENTENCE = "Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and proves in 48 hours whether changing it worked.";
+export const SENTENCE = "Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and gives you a plan to bring it down. Your own nights show whether it is working.";
 
 type Layout = {
   sections: { name: string; top: number; bottom: number; height: number; hasContent: boolean }[];

@@ -1,34 +1,40 @@
 import Link from "next/link";
 import { TabBar } from "@/components/tab-bar";
-import { Checklist } from "@/components/checklist";
-import { ArrowRight, Stethoscope } from "lucide-react";
+import { CheckinsProvider } from "@/components/checkins";
+import { EffectList } from "@/components/effect-list";
+import { PlanEffect } from "@/components/plan-effect";
+import { PlanToday } from "@/components/plan-today";
+import { ArrowRight, ArrowUpRight, Stethoscope } from "lucide-react";
 import { Chip } from "@/components/chip";
 import { TrendChart, type ChartPoint } from "@/components/experiment-chart";
-import { EFFECT_CUTS, EFFECT_NOTE, EFFECT_NOT_READY } from "@/lib/effect-size";
+import { EFFECT_CUTS, EFFECT_NOTE } from "@/lib/effect-size";
 import { DataChip } from "@/components/data-chip";
-import { crashRows, effectRows, signed, type EffectRow } from "@/lib/experiment-effects";
-import { waitingLine } from "@/lib/format";
-import { EXPERIMENT_DAYS, type Profile, type ScoredDay } from "@/lib/profile";
+import { crashRows } from "@/lib/experiment-effects";
+import { normalOf, planFor, type PlanSignal } from "@/lib/plan";
+import type { Profile, ScoredDay } from "@/lib/profile";
 
-const DAY_NOTES = ["Baseline day", "Experiment, day 1", "Experiment, day 2"];
-const LABEL_TONE = { small: "quiet", medium: "amber", large: "teal" } as const;
-
-function EffectList({ rows }: { rows: EffectRow[] }) {
+/** One signal that is off normal: what it is worth tonight, and the study behind its weight. */
+function SignalRow({ signal, real }: { signal: PlanSignal; real: number }) {
   return (
-    <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-      {rows.map((row) => (
-        <li key={row.title} className="rounded-2xl border border-line bg-raised p-4">
-          <p className="text-sm text-muted">{row.title}</p>
-          <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-2">
-            <span className="num text-3xl font-semibold tracking-tight">{row.change}</span>
-            <span data-effect-label>
-              <Chip tone={LABEL_TONE[row.effect.label]}>{row.effect.label} effect</Chip>
-            </span>
-          </p>
-          <p className="num mt-2 text-xs text-muted">{signed(row.effect.d, 2)} baseline spreads</p>
-        </li>
-      ))}
-    </ul>
+    <li className="py-4" data-plan-signal={signal.metric}>
+      <p className="flex items-baseline justify-between gap-3">
+        <span className="text-lg font-semibold tracking-tight">{signal.label}</span>
+        <span className="num shrink-0 text-sm text-muted">
+          up to <span className="text-base font-semibold text-ink">{signal.points}</span> of {real}
+        </span>
+      </p>
+      <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-track" aria-hidden>
+        <span className="block h-full origin-left rounded-full bg-rose" style={{ transform: `scaleX(${signal.points / real})` }} />
+      </span>
+      <details className="mt-1 text-sm leading-relaxed text-muted">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-4">Why it counts</summary>
+        <p>{signal.why}</p>
+        <a href={signal.href} target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-11 items-center gap-1 underline underline-offset-4 hover:text-ink">
+          {signal.study}
+          <ArrowUpRight className="size-3.5" aria-hidden />
+        </a>
+      </details>
+    </li>
   );
 }
 
@@ -37,13 +43,15 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
   const charted = profile.days.filter((d) => d.score || d.pending);
   const series = (pick: (d: ScoredDay) => number | undefined): ChartPoint[] =>
     charted.map((d) => ({ date: d.date, value: pick(d), pending: d.pending }));
-  const shared = { crash: profile.crashDays, experiment: EXPERIMENT_DAYS };
-  const waiting = waitingLine(profile.pendingDays);
-  const effects = effectRows(days, profile);
+  const shared = { crash: profile.crashDays, experiment: [] };
+  const unsynced = profile.pendingDays.length;
+  const waiting = unsynced === 0 ? "" : unsynced === 1 ? "1 night not synced yet" : `${unsynced} nights not synced yet`;
   const crash = crashRows(days, profile);
+  const plan = planFor(profile.morning.score, profile.protocol);
+  const nights = days.map((d) => ({ date: d.date, rhr: d.rhr, hrv: d.hrv }));
 
   return (
-    <>
+    <CheckinsProvider token={token} demo={demo}>
     <main className="mx-auto max-w-2xl px-5 pt-8 pb-14 xl:max-w-7xl xl:px-10">
       <header className="flex flex-wrap items-center gap-2">
         <Link href="/" className="mr-auto inline-flex min-h-11 min-w-11 items-center text-lg font-semibold tracking-tight hover:text-rose">
@@ -53,11 +61,29 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
         <DataChip profile={profile} />
       </header>
 
-      <h1 className="display mt-6 text-4xl xl:text-6xl">48-hour experiment</h1>
-      <p className="mt-2 text-muted">Four small things a day. Then your own nights show whether it worked.</p>
+      <h1 className="display mt-6 text-4xl xl:text-6xl">Game plan</h1>
+      <p className="mt-2 text-muted">Built from your number. Start any day.</p>
 
-      <div className="mt-8">
-        <Checklist token={token} demo={demo} protocol={profile.protocol} days={EXPERIMENT_DAYS} dayNotes={DAY_NOTES} />
+      <div className="mt-8 grid gap-6 xl:grid-cols-2 xl:items-start">
+        <section aria-labelledby="signals-title" data-plan-signals>
+          <h2 id="signals-title" className="text-xs font-semibold tracking-[0.08em] text-rose uppercase">
+            {plan.signals.length > 0 ? `Where your ${plan.real} comes from` : "Nothing is off your normal"}
+          </h2>
+          {plan.signals.length > 0 ? (
+            <ol className="mt-1 divide-y divide-line border-b border-line">
+              {plan.signals.map((signal) => (
+                <SignalRow key={signal.metric} signal={signal} real={plan.real} />
+              ))}
+            </ol>
+          ) : (
+            <p className="mt-2 text-muted">Keep the four basics below.</p>
+          )}
+          <p className="mt-3 text-xs leading-relaxed text-muted" data-plan-limit>
+            Points are arithmetic on this night. The studies tie each signal to heart health in large groups. Whether a habit moves your signal is what your own nights
+            show.
+          </p>
+        </section>
+        <PlanToday items={plan.items} />
       </div>
 
       <section className="surface mt-10 rounded-3xl p-5 xl:grid xl:grid-cols-[1.25fr_1fr] xl:gap-x-12 xl:p-8">
@@ -77,7 +103,7 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
           <h2 id="effect-title" className="mr-auto text-xl font-semibold tracking-tight">
             Effect so far
           </h2>
-          {effects.length === 0 && waiting && <Chip tone="amber">{waiting}</Chip>}
+          {waiting && <Chip tone="amber">{waiting}</Chip>}
         </div>
 
         {crash.length > 0 && (
@@ -87,16 +113,7 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
           </div>
         )}
 
-        <div data-effect-block="experiment">
-          <h3 className="mt-6 text-sm font-medium text-muted">The experiment, Saturday and Sunday, against your baseline</h3>
-          {effects.length === 0 ? (
-            <p className="mt-3 text-muted" data-effect-state="not-ready">
-              {EFFECT_NOT_READY}
-            </p>
-          ) : (
-            <EffectList rows={effects} />
-          )}
-        </div>
+        <PlanEffect nights={nights} normal={normalOf(profile.baseline, profile.baselineDisplay)} />
 
         <p className="mt-5 text-sm font-medium text-ink">{EFFECT_NOTE}</p>
         <p className="mt-1 text-xs leading-relaxed text-muted">One person, a few nights. Not proof that anything caused the change.</p>
@@ -119,6 +136,6 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
       </Link>
     </main>
     <TabBar base={base} active="experiment" />
-    </>
+    </CheckinsProvider>
   );
 }

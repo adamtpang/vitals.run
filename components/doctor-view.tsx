@@ -5,10 +5,7 @@ import { PrintButton } from "@/components/print-button";
 import { ShareButton } from "@/components/share-button";
 import { TabBar } from "@/components/tab-bar";
 import { citation, shortRef } from "@/lib/citations";
-import { EFFECT_NOTE, EFFECT_NOT_READY } from "@/lib/effect-size";
 import { DataChip } from "@/components/data-chip";
-import { effectRows } from "@/lib/experiment-effects";
-import { waitingLine } from "@/lib/format";
 import { dayLabel, shortWeekday } from "@/lib/format";
 import type { Profile } from "@/lib/profile";
 import { METRICS } from "@/lib/score";
@@ -22,23 +19,20 @@ const QUESTIONS = [
   "Is there anything in my history that changes how I should read a wearable trend like this?",
 ];
 
-// Spec step 8d. Reached from the proof screen: a one-page summary to show a clinician.
+// Spec step 8d. Reached from the plan screen: a one-page summary to show a clinician.
 // It reports what the band saw and what Vitals cannot see. It makes no diagnosis.
 export function DoctorView({ profile, base, demo }: { profile: Profile; base: string; demo: boolean }) {
   const { score, date } = profile.morning;
   const top = score.levers[0];
   const source = citation(METRICS[top.metric].citationId);
   const nights = profile.days.filter((d) => d.rhr !== undefined || d.hrv !== undefined);
-  const scoredDays = profile.days.filter((d) => d.score);
-  const effects = effectRows(scoredDays, profile);
-  const waiting = waitingLine(profile.pendingDays);
 
   return (
     <>
       <main className="mx-auto max-w-2xl px-5 pt-8 pb-14 xl:max-w-5xl xl:px-10">
         <header className="flex flex-wrap items-center gap-2 print:hidden">
           <Link href={`${base}/experiment`} className="mr-auto inline-flex min-h-11 items-center text-sm text-muted hover:text-ink">
-            Back to the proof
+            Back to the plan
           </Link>
           {demo && <Chip tone="amber">Demo profile</Chip>}
           <DataChip profile={profile} />
@@ -74,26 +68,13 @@ export function DoctorView({ profile, base, demo }: { profile: Profile; base: st
             </div>
             <div className="rounded-2xl border border-line bg-raised p-4">
               <dt className="flex flex-wrap items-center gap-2 text-sm text-muted">
-                48-hour experiment
+                Game plan
               </dt>
-              {effects.length === 0 ? (
-                <dd className="mt-2 text-sm text-muted">
-                  {waiting ? `${waiting}. ` : ""}
-                  {EFFECT_NOT_READY}
+              {profile.protocol.map((action) => (
+                <dd key={action.id} className="mt-2 text-sm">
+                  {action.line}
                 </dd>
-              ) : (
-                <>
-                  {effects.map((row) => (
-                    <dd key={row.title} className="mt-2 flex items-baseline justify-between gap-2 text-sm">
-                      <span className="text-muted">{row.title}</span>
-                      <span className="num font-semibold">
-                        {row.change}, {row.effect.label}
-                      </span>
-                    </dd>
-                  ))}
-                  <dd className="mt-2 text-xs text-muted">{EFFECT_NOTE}</dd>
-                </>
-              )}
+              ))}
             </div>
           </dl>
 
@@ -171,7 +152,7 @@ export function DoctorView({ profile, base, demo }: { profile: Profile; base: st
           <PrintButton />
           <ShareButton title="My Vitals summary" />
           <Link href={`${base}/experiment`} className="inline-flex min-h-12 items-center rounded-full border border-line px-6 py-3 font-semibold hover:border-ink">
-            Back to the experiment
+            Back to the plan
           </Link>
         </div>
         <p className="mt-6 text-sm text-muted">

@@ -1,4 +1,4 @@
-// Pre/post effect size for the 48-hour experiment. Spec build-order step 8b.
+// Effect size for nights against a person's normal. Spec build-order step 8b.
 // Protocol days are compared with the baseline window: the mean change divided by the baseline spread.
 // One person and one weekend, so this is a description, not a proof.
 

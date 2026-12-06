@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://vitals.run"),
   title: "Vitals: see your heart score",
   description:
-    "Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and proves in 48 hours whether changing it worked. A wellness strain index, not a medical device.",
+    "Vitals reads your Sensor Bio band, shows the one thing straining your heart most, and gives you a plan to bring it down. Your own nights show whether it is working. A wellness strain index, not a medical device.",
   applicationName: "Vitals",
   appleWebApp: { capable: true, title: "Vitals", statusBarStyle: "default" },
   openGraph: {

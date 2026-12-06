@@ -44,7 +44,7 @@ function whyNumber(context: CoachContext): string {
 function whatIf(context: CoachContext): string {
   if (context.forecast.length === 0) return `Heart Strain is ${context.strain} and nothing sat on the wrong side of your normal, so there is no single signal to move.`;
   const lines = context.forecast.slice(0, 3).map((f) => `If ${f.label.toLowerCase().replace("hrv", "HRV")} returns to your normal, Heart Strain goes from ${context.strain} to ${f.to}.`);
-  return `${lines.join(" ")} This is arithmetic on your own night, not a promise. Vitals does not know how fast your body responds, which is what the 48-hour experiment is for.`;
+  return `${lines.join(" ")} This is arithmetic on your own night, not a promise. Vitals does not know how fast your body responds, which is what the game plan and your own nights are for.`;
 }
 
 export function localCoachReply(prompt: string, topLevers: MetricId[], context?: CoachContext): CoachReply {
@@ -61,14 +61,14 @@ export function localCoachReply(prompt: string, topLevers: MetricId[], context?:
   } else if (context && WHAT_IF.test(q)) {
     text = `${whatIf(context)} The four items below are the plan.`;
   } else if (topLevers.length === 0) {
-    text = "Nothing moved away from your recent normal. Keep the four basics below for the next 48 hours and check the trend again.";
+    text = "Nothing moved away from your recent normal. Keep the four basics below and check the trend again.";
   } else if (/stud|cit|source|paper|evidence|research|proof|doi|where.*from/.test(q)) {
     text = `These are the studies behind your levers. ${topLevers.map(leverSentence).join(" ")} They describe large groups of people, not you personally.`;
   } else if (/protocol|48|plan|tonight|today|what (should|do) i|checkbox|experiment|how long/.test(q)) {
-    text = `Your plan for the next 48 hours is the four items below, picked from your top levers. Do them today and tomorrow, wear the band overnight, then compare your mornings. It starts with ${METRICS[first].label.toLowerCase()}, your biggest lever.`;
+    text = `Your plan is the four items below, picked from your top levers. Start any day, wear the band overnight, and after two nights compare your mornings. It starts with ${METRICS[first].label.toLowerCase()}, your biggest lever.`;
   } else {
     const named = topLevers.find((m) => q.includes(METRICS[m].label.toLowerCase().split(" ").pop() as string)) ?? first;
-    text = `${leverSentence(named)} The four items below are the plan for the next 48 hours.`;
+    text = `${leverSentence(named)} The four items below are the plan.`;
   }
   return { text, protocol, citationIds, clinician: false };
 }

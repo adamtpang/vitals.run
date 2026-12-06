@@ -44,7 +44,7 @@ export function coachFacts(context: CoachContext, levers: MetricId[], protocol: 
     ...(forecast.length ? forecast : ["- No signal sat on the wrong side of normal."]),
     "Studies behind the top signals:",
     ...(studies.length ? studies : ["- None, nothing moved away from normal."]),
-    "The 48-hour plan on their screen:",
+    "The game plan on their screen:",
     ...protocol.map((a) => `- ${a.line}`),
   ].join("\n");
 }
@@ -63,7 +63,7 @@ How to answer:
 - Talk to them as "you". Be warm and direct, like a good trainer, not a brochure.
 - When you give a what-if number, say it is arithmetic on this night, not a promise.
 - Studies describe large groups, not this person. Say so when you cite one.
-- You cannot tell how fast their body will respond. The 48-hour experiment on their Proof tab is how they find out.
+- You cannot tell how fast their body will respond. The game plan on their Plan tab, and their own nights after it, are how they find out.
 
 Hard limits:
 - Never say or suggest they have, might have, or do not have any disease or condition.
