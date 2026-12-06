@@ -86,7 +86,7 @@ export default async function Landing() {
                 </a>
               </p>
               <h1 className="display mt-4 text-[2.5rem] leading-[1.05] font-semibold sm:text-6xl xl:text-7xl">
-                Heart disease is silent. Your heart isn&apos;t.
+                Heart disease takes years. Start tonight.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
                 Vitals reads your Sensor Bio band, shows what is straining your heart, and gives you a plan to bring it down.
