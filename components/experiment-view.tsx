@@ -61,7 +61,7 @@ export function ExperimentView({ profile, base, token, demo }: { profile: Profil
       </div>
 
       <section className="surface mt-10 rounded-3xl p-5 xl:grid xl:grid-cols-[1.25fr_1fr] xl:gap-x-12 xl:p-8">
-        <TrendChart title="Heart Strain" points={series((d) => d.score?.heartStrain)} min={0} max={100} height={220} main {...shared} />
+        <TrendChart title="Heart Strain" points={series((d) => d.score?.heartStrain)} min={0} max={100} height={220} main status {...shared} />
         <div className="mt-8 grid gap-8 sm:grid-cols-3 xl:mt-0 xl:grid-cols-1 xl:gap-4">
           <TrendChart title="Resting heart rate, bpm" points={series((d) => d.rhr)} baseline={profile.baselineDisplay.rhr} height={150} {...shared} />
           <TrendChart title="HRV (RMSSD), ms" points={series((d) => d.hrv)} baseline={profile.baselineDisplay.hrv} height={150} {...shared} />

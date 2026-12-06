@@ -18,6 +18,13 @@
   --color-teal-soft: #1a293414;
   --color-amber: #8a5417;
   --color-track: #ebe4dc;
+  /* Status. Only for a Heart Strain number: its gauge, its word, its chip. Orange is for actions, never status. */
+  --color-good: #1b7a47;
+  --color-good-soft: #1b7a471f;
+  --color-warn: #8f6400;
+  --color-warn-soft: #8f64001f;
+  --color-bad: #bf2a2a;
+  --color-bad-soft: #bf2a2a1a;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   /* Carbon is the dark surface Sensor Bio alternates with paper. Ivory and ember are its text and accent. */
@@ -559,6 +566,123 @@ body:has([data-tabbar]) {
   .sheet,
   .sheet::backdrop,
   .number-button {
+    transition: none;
+  }
+}
+
+/* Dark mode. Same palette turned over: carbon, ivory, bright ember. Follows the device. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #121110;
+    --color-card: #ffffff0d;
+    --color-raised: #2a2826f2;
+    --color-line: #f7f3f01f;
+    --color-ink: #f7f3f0;
+    --color-muted: #b5a899;
+    --color-rose: #ff7140;
+    --color-rose-soft: #ff714026;
+    --color-teal: #ece5dd;
+    --color-teal-soft: #f7f3f012;
+    --color-amber: #f2c14b;
+    --color-track: #2e2b28;
+    --color-good: #4fd58a;
+    --color-good-soft: #4fd58a1f;
+    --color-warn: #f2c14b;
+    --color-warn-soft: #f2c14b1f;
+    --color-bad: #ff6257;
+    --color-bad-soft: #ff62571f;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body::after {
+    background:
+      radial-gradient(34rem 26rem at 8% -4%, #ff71401f, transparent 68%),
+      radial-gradient(30rem 24rem at 104% 18%, #ff714014, transparent 66%);
+  }
+  .bg-card,
+  .surface,
+  .featured,
+  .glass {
+    box-shadow:
+      0 1px 0 0 #ffffff12 inset,
+      0 0 0 1px #ffffff0a inset,
+      0 18px 40px -26px #000000cc;
+  }
+  .glass {
+    background: #1b1a18d9;
+  }
+  .page-glow {
+    background:
+      radial-gradient(56rem 36rem at 0% 0%, #ff71401f, transparent 62%),
+      radial-gradient(48rem 34rem at 92% 12%, #ff714014, transparent 62%);
+    background-repeat: no-repeat;
+  }
+  .score-glow {
+    background: none;
+  }
+  .featured {
+    background:
+      radial-gradient(26rem 14rem at 0% 0%, #ff71401f, transparent 70%),
+      var(--color-card);
+    border-color: #ff714052;
+  }
+  .cta,
+  .cta:hover {
+    box-shadow:
+      0 1px 0 0 #ffffff40 inset,
+      0 14px 34px -14px #ff7140b3;
+  }
+  .phone-frame {
+    box-shadow:
+      0 0 0 1px #ffffff1f,
+      0 0 0 9px #0b0a0a,
+      0 0 0 10px #ffffff26,
+      0 40px 90px -30px #ff714066;
+  }
+  .final-glow {
+    background: radial-gradient(40rem 22rem at 50% 100%, #ff71401f, transparent 70%);
+  }
+  .skeleton::after {
+    background: linear-gradient(90deg, transparent, #ffffff14, transparent);
+  }
+  .whatif-switch[aria-checked="false"] .whatif-thumb {
+    background: var(--color-muted);
+  }
+  .sheet::backdrop,
+  .sheet[open]::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+}
+
+/* The gauge on the Number screen: an open arc, so the word for the night sits in the gap. */
+.gauge-arc {
+  transition:
+    stroke-dasharray 500ms var(--ease-out),
+    stroke 300ms ease;
+}
+.gauge-tip {
+  transform-origin: 100px 100px;
+  transition: transform 500ms var(--ease-out);
+}
+.gauge-glow {
+  filter: drop-shadow(0 0 10px currentColor);
+  opacity: 0.55;
+}
+.tone-shift {
+  transition: color 300ms ease;
+}
+/* The person's own pulse, drawn as ridges behind the number. It fades out at the sides and into the page below. */
+.pulse-terrain {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(#000 45%, transparent 96%);
+  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(#000 45%, transparent 96%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gauge-arc,
+  .gauge-tip,
+  .tone-shift {
     transition: none;
   }
 }

@@ -1,4 +1,7 @@
 import { shortWeekday } from "@/lib/format";
+import { strainWord } from "@/lib/strain-bands";
+
+const DOT = { Steady: "fill-good stroke-good", Raised: "fill-warn stroke-warn", Strained: "fill-bad stroke-bad" } as const;
 
 export type ChartPoint = { date: string; value: number | undefined; pending?: boolean };
 
@@ -19,10 +22,13 @@ type Props = {
   max?: number;
   baseline?: number;
   main?: boolean;
+  /** The values are Heart Strain, so each dot takes its band's colour. */
+  status?: boolean;
 };
 
 // One line over the same days. A day with no sync yet gets a faint ring and no value.
-export function TrendChart({ title, points, crash, experiment, height = 200, min, max, baseline, main }: Props) {
+export function TrendChart({ title, points, crash, experiment, height = 200, min, max, baseline, main, status }: Props) {
+  const fillId = `trend-${title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
   const values = points.map((p) => p.value).filter((v): v is number => v !== undefined);
   const lo = min ?? Math.min(...values, baseline ?? Infinity);
   const hi = max ?? Math.max(...values, baseline ?? -Infinity);
@@ -51,10 +57,10 @@ export function TrendChart({ title, points, crash, experiment, height = 200, min
     <figure>
       <figcaption className={main ? "text-base font-semibold" : "text-sm font-medium text-muted"}>{title}</figcaption>
       <svg viewBox={`0 0 ${W} ${height}`} className="mt-2 w-full" role="img" aria-label={`${title} by day`}>
-        {crashBand && <rect x={crashBand.x} y={top - 10} width={crashBand.w} height={bottom - top + 20} className="fill-rose-soft" />}
-        {trialBand && <rect x={trialBand.x} y={top - 10} width={trialBand.w} height={bottom - top + 20} className="fill-teal-soft" />}
+        {crashBand && <rect x={crashBand.x} y={top - 10} width={crashBand.w} height={bottom - top + 20} rx="10" className="fill-bad-soft" />}
+        {trialBand && <rect x={trialBand.x} y={top - 10} width={trialBand.w} height={bottom - top + 20} rx="10" className="fill-teal-soft" />}
         {main && crashBand && (
-          <text x={crashBand.x + crashBand.w / 2} y={13} textAnchor="middle" className="fill-rose text-[13px]">
+          <text x={crashBand.x + crashBand.w / 2} y={13} textAnchor="middle" className="fill-bad text-[13px]">
             Crash
           </text>
         )}
@@ -70,6 +76,24 @@ export function TrendChart({ title, points, crash, experiment, height = 200, min
         )}
         {baseline !== undefined && (
           <line x1={PAD_X - 12} x2={W - PAD_X + 12} y1={yAt(baseline)} y2={yAt(baseline)} strokeDasharray="2 5" className="stroke-muted/60" />
+        )}
+        {drawn.length > 1 && (
+          <>
+            <defs>
+              <linearGradient id={fillId} x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stopColor="var(--color-ink)" stopOpacity={main ? 0.16 : 0.1} />
+                <stop offset="1" stopColor="var(--color-ink)" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <polygon
+              fill={`url(#${fillId})`}
+              points={[
+                `${xAt(drawn[0].i, n)},${bottom + 10}`,
+                ...drawn.map((p) => `${xAt(p.i, n)},${yAt(p.value as number)}`),
+                `${xAt(drawn[drawn.length - 1].i, n)},${bottom + 10}`,
+              ].join(" ")}
+            />
+          </>
         )}
         {segments.map(({ a, b }) => (
           <line
@@ -90,7 +114,7 @@ export function TrendChart({ title, points, crash, experiment, height = 200, min
               cy={yAt(p.value as number)}
               r={main ? 5 : 4}
               strokeWidth="2"
-              className="fill-ink stroke-ink"
+              className={status ? DOT[strainWord(p.value as number)] : "fill-ink stroke-ink"}
             />
             <text x={xAt(p.i, n)} y={yAt(p.value as number) - 10} textAnchor="middle" className="num fill-ink text-[13px]">
               {p.value}

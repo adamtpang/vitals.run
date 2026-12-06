@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { HowDrawer } from "@/components/how-drawer";
-import { StrainRing } from "@/components/strain-ring";
+import { StrainRing, TONE_TEXT, strainTone } from "@/components/strain-ring";
 import { whatIfKey, type WhatIfTable } from "@/lib/forecast";
 
 type WhatIf = {
@@ -91,11 +91,14 @@ export function WhatIfNumber({
   label,
   word,
   ringClassName,
+  backdrop,
   children,
 }: {
   label: string;
   word: string;
   ringClassName: string;
+  /** Drawn behind the number. It inherits the band's colour. */
+  backdrop?: ReactNode;
   children: ReactNode;
 }) {
   const whatIf = useContext(Context);
@@ -112,8 +115,9 @@ export function WhatIfNumber({
     <div
       data-whatif
       data-whatif-state={imagined ? "imagined" : "real"}
-      className="flex scroll-mt-20 flex-col items-center"
+      className={`tone-shift relative isolate flex w-full scroll-mt-20 flex-col items-center ${TONE_TEXT[strainTone(target)]}`}
     >
+      {backdrop}
       <HowDrawer
         label={label}
         onOpen={reset}
@@ -136,7 +140,7 @@ export function WhatIfNumber({
       >
         {imagined ? (
           <span>
-            <span className="font-semibold text-teal">
+            <span className="font-semibold text-ink">
               {table.real} becomes {target}
             </span>{" "}
             if {joinPhrases(phrases)} {phrases.length > 1 ? "were" : "was"} at

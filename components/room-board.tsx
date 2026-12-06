@@ -9,9 +9,9 @@ const SCALE = 3.72;
 const x = (strain: number) => X0 + strain * SCALE;
 
 const PILL = {
-  teal: "border-teal/40 bg-teal-soft text-teal",
-  amber: "border-amber/50 text-amber",
-  rose: "border-rose/40 bg-rose-soft text-rose",
+  teal: "border-good/40 bg-good-soft text-good",
+  amber: "border-warn/50 bg-warn-soft text-warn",
+  rose: "border-bad/40 bg-bad-soft text-bad",
 } as const;
 
 /** A band's last scored nights of Heart Strain. Nothing is drawn for a band with fewer than two. */

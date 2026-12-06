@@ -6,7 +6,8 @@ import { CoachDrawer } from "@/components/coach-drawer";
 import { CoachPanel } from "@/components/coach-panel";
 import { DataChip } from "@/components/data-chip";
 import { HowMade } from "@/components/how-made";
-import { strainTone } from "@/components/strain-ring";
+import { PulseTerrain } from "@/components/pulse-terrain";
+import { TONE_TEXT, strainTone } from "@/components/strain-ring";
 import { TabBar } from "@/components/tab-bar";
 import { WhatIfNumber, WhatIfProvider, WhatIfSwitch } from "@/components/what-if";
 import { citation, shortRef } from "@/lib/citations";
@@ -17,36 +18,50 @@ import type { RoomContext } from "@/lib/room-source";
 import { METRICS, STREAK_COPY, strainWord, streakStates, type Lever, type MetricId } from "@/lib/score";
 import { DEMO_TOKEN } from "@/lib/tokens";
 
-const TONE_TEXT = { rose: "text-rose", amber: "text-amber", teal: "text-teal" } as const;
-
 function CitationChip({ lever }: { lever: Lever }) {
   const source = citation(METRICS[lever.metric].citationId);
   return (
-    <a href={source.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center" title={`${source.population}. ${source.caveat}`}>
-      <Chip>
-        {shortRef(source)} · {source.hrLabel.match(/\b(?:RR|HR) [\d.]+/)?.[0] ?? source.hrLabel}
-      </Chip>
+    <a
+      href={source.href}
+      target="_blank"
+      rel="noreferrer"
+      className="-mt-1 inline-flex min-h-11 items-center text-xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
+      title={`${source.population}. ${source.caveat}`}
+    >
+      {shortRef(source)} · {source.hrLabel.match(/\b(?:RR|HR) [\d.]+/)?.[0] ?? source.hrLabel}
     </a>
+  );
+}
+
+/** How far the signal sat on the wrong side of this band's normal. Three usual swings fills it. */
+function OffNormalBar({ z }: { z: number }) {
+  return (
+    <span className="mt-3 block h-1 overflow-hidden rounded-full bg-track" aria-hidden="true">
+      <span className="block h-full rounded-full bg-ink" style={{ width: `${Math.min(100, Math.max(3, (z / 3) * 100))}%` }} />
+    </span>
   );
 }
 
 /** Lever one: the one thing, last night's reading, and the one action. The why is in the sheet behind the number. */
 function FirstLever({ lever, base, reading }: { lever: Lever; base: string; reading?: Reading }) {
   return (
-    <li className="featured rounded-3xl p-5 sm:p-7" data-lever="first">
+    <li className="pb-5" data-lever="first">
       <p className="text-xs font-semibold tracking-[0.08em] text-rose uppercase">Change this first</p>
-      <h3 className="display mt-2 text-3xl leading-tight font-semibold xl:text-4xl">{METRICS[lever.metric].label}</h3>
-      <p className="num mt-1 text-sm text-muted">{lever.nearBaseline || !reading ? "Near your normal" : <ReadingLine reading={reading} />}</p>
+      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 className="display text-3xl leading-tight font-semibold xl:text-4xl">{METRICS[lever.metric].label}</h3>
+        <p className="num text-sm text-muted">{lever.nearBaseline || !reading ? "Near your normal" : <ReadingLine reading={reading} />}</p>
+      </div>
+      <OffNormalBar z={lever.z} />
       {!lever.nearBaseline && (
-        <p className="mt-4 rounded-2xl border border-line bg-bg/55 p-4">
+        <p className="mt-5">
           <span className="block text-xs font-medium text-muted">Try tonight</span>
           <span className="mt-0.5 block text-lg font-semibold">{actionForLever(lever.metric).line}</span>
         </p>
       )}
-      <WhatIfSwitch metric={lever.metric} className="mt-1" />
+      <WhatIfSwitch metric={lever.metric} className="mt-2" />
       <Link
         href={`${base}/experiment`}
-        className="cta mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-rose px-6 font-semibold text-bg hover:brightness-110"
+        className="cta mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-rose px-6 font-semibold text-bg hover:brightness-110"
       >
         Start the 48-hour experiment
         <ArrowRight className="size-4" aria-hidden />
@@ -60,15 +75,15 @@ function FirstLever({ lever, base, reading }: { lever: Lever; base: string; read
 
 function NextLever({ lever, rank, reading }: { lever: Lever; rank: number; reading?: Reading }) {
   return (
-    <li className="surface flex flex-wrap items-center gap-x-3 rounded-2xl px-4 py-1.5" data-lever="next">
-      <span className="num text-xs font-semibold text-muted">{rank}</span>
-      <h3 className="mr-auto font-semibold">
-        {METRICS[lever.metric].label}
-        {lever.nearBaseline && <span className="ml-2 text-sm font-normal text-muted">near your normal</span>}
-        {!lever.nearBaseline && reading && <span className="num ml-2 text-sm font-normal text-muted">{reading.value}</span>}
-      </h3>
+    <li className="pt-4 pb-2" data-lever="next">
+      <div className="flex flex-wrap items-baseline gap-x-3">
+        <span className="num text-xs font-semibold text-muted">{rank}</span>
+        <h3 className="mr-auto font-semibold">{METRICS[lever.metric].label}</h3>
+        <p className="num text-sm text-muted">{lever.nearBaseline || !reading ? "Near your normal" : <ReadingLine reading={reading} />}</p>
+      </div>
+      <OffNormalBar z={lever.z} />
+      <WhatIfSwitch metric={lever.metric} className="mt-1" />
       <CitationChip lever={lever} />
-      <WhatIfSwitch metric={lever.metric} className="basis-full border-t border-line" />
     </li>
   );
 }
@@ -92,6 +107,7 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
   const tone = TONE_TEXT[strainTone(score.heartStrain)];
   const others = room.view.total - 1;
   const day = profile.days.find((d) => d.date === date);
+  const pulse = profile.beats && profile.beats.hard.night === date ? profile.beats.hard : undefined;
   const reading = (metric: MetricId): Reading | undefined => {
     const raw = day?.[metric as "rhr" | "hrv" | "resp" | "steps"];
     if (typeof raw !== "number") return undefined;
@@ -124,6 +140,7 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
               label={`Heart Strain ${score.heartStrain} out of 100. See how this number was made.`}
               word={strainWord(score.heartStrain)}
               ringClassName="mx-auto mt-2 w-72 xl:w-80"
+              backdrop={pulse && <PulseTerrain samples={pulse.samples} className="absolute inset-x-0 bottom-2 -z-10 h-44 w-full" />}
             >
               <HowMade profile={profile} />
             </WhatIfNumber>
@@ -139,13 +156,18 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
             <p className="mt-1 text-xs text-muted" data-room-note data-room-live={room.live}>
               {room.live ? `${others} real anonymous bands` : `The other ${others} bands are samples for now`}
             </p>
+            {pulse && (
+              <p className="text-xs text-muted" data-pulse-caption>
+                Behind the number: your pulse at {pulse.clock}
+              </p>
+            )}
           </section>
 
           <section aria-labelledby="levers-title" className="mt-8 xl:mt-4">
             <h2 id="levers-title" className="sr-only">
               What to change first
             </h2>
-            <ol className="flex flex-col gap-3">
+            <ol className="divide-y divide-line">
               {score.levers.map((lever, i) =>
                 i === 0 ? (
                   <FirstLever key={lever.metric} lever={lever} base={base} reading={reading(lever.metric)} />
