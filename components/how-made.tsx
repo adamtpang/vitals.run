@@ -46,7 +46,12 @@ export function HowMade({ profile }: { profile: Profile }) {
         {rows.map((row) => (
           <li key={row.metric} data-how-row={row.metric} className="rounded-2xl border border-ivory/15 p-4">
             <div className="flex items-baseline justify-between gap-3">
-              <h3 className="font-semibold text-ivory">{METRICS[row.metric].label}</h3>
+              <h3 className="font-semibold text-ivory">
+                {METRICS[row.metric].label}
+                <span className="num ml-2 text-xs font-normal text-ivory/60" data-how-endpoint>
+                  {row.metric === "steps" ? "Sensor Bio /v1/step/details" : "Sensor Bio /v1/sleep"}
+                </span>
+              </h3>
               <span className="num text-sm text-ivory/80">counts {Math.round(row.weight * 100)}%</span>
             </div>
             <p className="mt-1 text-sm text-ivory/80">

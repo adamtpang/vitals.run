@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUp, HeartPulse, Stethoscope } from "lucide-react";
+import { AboutBox, useAbout } from "@/components/about-box";
 import { Chip } from "@/components/chip";
 import { useAnswers } from "@/components/lifestyle";
 import { citation, shortRef } from "@/lib/citations";
@@ -31,6 +32,8 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false, token 
   const end = useRef<HTMLDivElement>(null);
   // The interview answers kept on this phone. They go to the server only with a question, so the coach can use them.
   const answers = useAnswers();
+  // The free text they wrote about themselves, also kept on this phone and sent only with a question.
+  const about = useAbout();
 
   useEffect(() => {
     if (turns.length > 0) end.current?.scrollIntoView({ block: "nearest" });
@@ -49,7 +52,7 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false, token 
         const res = await fetch("/api/coach", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ token, question: text, history, answers }),
+          body: JSON.stringify({ token, question: text, history, answers, about }),
           signal: AbortSignal.timeout(25_000),
         });
         if (res.ok) reply = (await res.json()) as Answer;
@@ -167,6 +170,7 @@ export function CoachPanel({ levers, protocol, context, chatOnly = false, token 
           <p className="mt-3 text-xs text-muted" data-coach-note={source}>
             {NOTES[source]}
           </p>
+          {chatOnly && <AboutBox />}
         </div>
       </section>
     </div>

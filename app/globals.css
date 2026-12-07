@@ -41,6 +41,7 @@
 
 html {
   background: var(--color-bg);
+  /* Light only (Dec 6, at Adam's call): the app looks the same whatever the device is set to. */
   color-scheme: light;
 }
 
@@ -249,7 +250,8 @@ h1.display {
 }
 
 /* Buttons: a flat pill in Manrope bold. */
-.cta {
+.cta,
+.nav-button {
   font-family: var(--font-display);
   font-weight: 700;
 }
@@ -641,55 +643,6 @@ body:has([data-tabbar]) {
   }
 }
 
-/* Dark mode. Same palette turned over: carbon, ivory, bright ember. Follows the device. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #121110;
-    --color-card: #ffffff0d;
-    --color-raised: #2a2826f2;
-    --color-line: #f7f3f01f;
-    --color-ink: #f7f3f0;
-    --color-muted: #b5a899;
-    --color-rose: #ff7140;
-    --color-rose-soft: #ff714026;
-    --color-teal: #ece5dd;
-    --color-teal-soft: #f7f3f012;
-    --color-amber: #f2c14b;
-    --color-track: #2e2b28;
-    --color-good: #4fd58a;
-    --color-good-soft: #4fd58a1f;
-    --color-warn: #f2c14b;
-    --color-warn-soft: #f2c14b1f;
-    --color-bad: #ff6257;
-    --color-bad-soft: #ff62571f;
-  }
-  html {
-    color-scheme: dark;
-  }
-  .glass {
-    background: #1b1a18d9;
-  }
-  .featured {
-    border-color: #ff714052;
-  }
-  .phone-frame {
-    box-shadow:
-      0 0 0 1px #ffffff1f,
-      0 0 0 9px #0b0a0a,
-      0 0 0 10px #ffffff26;
-  }
-  .skeleton::after {
-    background: linear-gradient(90deg, transparent, #ffffff14, transparent);
-  }
-  .whatif-switch[aria-checked="false"] .whatif-thumb {
-    background: var(--color-muted);
-  }
-  .sheet::backdrop,
-  .sheet[open]::backdrop {
-    background: rgb(0 0 0 / 0.6);
-  }
-}
-
 /* The gauge on the Number screen: an open arc, so the word for the night sits in the gap. */
 .gauge-arc {
   transition:
@@ -722,13 +675,6 @@ body:has([data-tabbar]) {
   }
 }
 
-/* Dark mode: on your own row the status chip sits on two tints, so its text is one step lighter to stay readable. */
-@media (prefers-color-scheme: dark) {
-  [data-own] .text-bad {
-    color: #ff8f86;
-  }
-}
-
 /* Folds: details that stay closed until asked for. The chevron turns when one opens. */
 .fold > summary::-webkit-details-marker {
   display: none;
@@ -743,4 +689,19 @@ body:has([data-tabbar]) {
   .fold-chevron {
     transition: none;
   }
+}
+
+/* The landing hero: Sensor Bio's ember orange running into peach (option B). Words sit on the orange side. */
+.hero-orange {
+  background: linear-gradient(165deg, #ff7140 0%, #ff8050 60%, #ffb07a 100%);
+}
+@media (min-width: 64rem) {
+  .hero-orange {
+    background: linear-gradient(120deg, #ff7140 0%, #ff8f5e 45%, #ffc890 100%);
+  }
+}
+/* On orange the headline is semibold and tight, as on Sensor Bio's home page, so white type holds up. */
+.hero-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }

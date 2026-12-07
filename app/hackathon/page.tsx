@@ -1,5 +1,6 @@
+import { SiteNav } from "@/components/site-nav";
 import type { Metadata } from "next";
-import Link from "next/link";
+
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CITATIONS } from "@/lib/citations";
 
@@ -97,16 +98,7 @@ export default function HackathonPage() {
 
   return (
     <div className="page-glow">
-      <header className="sticky top-[env(safe-area-inset-top)] z-40 border-b border-line bg-bg/80 backdrop-blur-md">
-        <div className={`${WRAP} flex h-16 items-center gap-6`}>
-          <Link href="/" className="inline-flex min-h-11 items-center text-lg font-semibold tracking-tight hover:text-rose">
-            Vitals
-          </Link>
-          <span className="ml-auto text-sm text-muted" aria-current="page">
-            Hackathon
-          </span>
-        </div>
-      </header>
+      <SiteNav current="/hackathon" />
 
       <main>
         <section className={`${WRAP} pt-12 pb-10 md:pt-16`}>

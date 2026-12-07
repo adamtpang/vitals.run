@@ -6,7 +6,7 @@ import { BASE } from "../server";
 import { percentRow, type Check, type Row } from "../types";
 
 export const SECTIONS = ["top-bar", "hero", "how", "footer"];
-export const SENTENCE = "Heart disease takes years. Start tonight.";
+export const SENTENCE = "Heart disease is the #1 killer of humans. Start your prevention today.";
 export const BUTTONS = ["See the demo", "Open your band"];
 
 type Layout = {
@@ -150,7 +150,8 @@ async function viewportChecks(browser: Browser, label: string, width: number, he
     const first = await waveGeometry(page);
     await page.waitForTimeout(450);
     const second = await waveGeometry(page);
-    checks.push({ name: `${label}-waveform-moves`, ok: layout.wave && first !== "" && first !== second, note: layout.wave ? "geometry did not change across two frames" : "no hero waveform" });
+    // The hero waveform was removed on Dec 6. The hero must stay still: no waveform, nothing moving.
+    checks.push({ name: `${label}-waveform-moves`, ok: !layout.wave && first === second, note: layout.wave ? "the hero waveform is back" : "hero geometry changed across two frames" });
 
     if (width <= 400) {
       checks.push({ name: `${label}-no-sideways-scroll`, ok: layout.scrollWidth === layout.clientWidth, note: `scrollWidth ${layout.scrollWidth}, clientWidth ${layout.clientWidth}` });
@@ -169,7 +170,7 @@ async function viewportChecks(browser: Browser, label: string, width: number, he
   return checks;
 }
 
-/** Reduced motion may freeze the waveform. The mockup and the waveform must still be there. */
+/** Under reduced motion the mockup must still be there. */
 async function reducedMotionCheck(browser: Browser): Promise<Check> {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
   // tsx wraps named functions in a helper that does not exist inside the page.
@@ -178,7 +179,7 @@ async function reducedMotionCheck(browser: Browser): Promise<Check> {
   try {
     await page.goto(`${BASE}/`);
     const layout = await readLayout(page);
-    return { name: "reduced-motion-keeps-hero-visuals", ok: layout.mockup && layout.wave, note: `mockup ${layout.mockup}, waveform ${layout.wave}` };
+    return { name: "reduced-motion-keeps-hero-visuals", ok: layout.mockup, note: `mockup ${layout.mockup}` };
   } catch (error) {
     return { name: "reduced-motion-keeps-hero-visuals", ok: false, note: String(error).split("\n")[0] };
   } finally {

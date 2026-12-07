@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { MessageCircle, X } from "lucide-react";
+import { ArrowUp, X } from "lucide-react";
 
 /**
  * The coach opens from the number screen as a bottom sheet, so the app keeps its three tabs.
@@ -15,11 +15,17 @@ export function CoachDrawer({ children }: { children: ReactNode }) {
         type="button"
         data-coach-open
         aria-haspopup="dialog"
-        className="number-button mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-line px-6 font-semibold hover:border-ink"
-        onClick={() => ref.current?.showModal()}
+        aria-label="Ask the coach"
+        className="mt-4 flex min-h-14 w-full cursor-text items-center gap-3 rounded-full border border-ink/25 bg-white py-1.5 pr-1.5 pl-5 text-left text-muted hover:border-ink"
+        onClick={() => {
+          ref.current?.showModal();
+          ref.current?.querySelector<HTMLInputElement>("#coach-question")?.focus();
+        }}
       >
-        <MessageCircle className="size-4" aria-hidden />
-        Ask the coach
+        <span className="min-w-0 flex-1 truncate">Ask the coach about your heart</span>
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-rose text-bg" aria-hidden="true">
+          <ArrowUp className="size-5" strokeWidth={2.6} />
+        </span>
       </button>
       <dialog
         ref={ref}

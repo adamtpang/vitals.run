@@ -1,5 +1,6 @@
+import { SiteNav } from "@/components/site-nav";
 import type { ComponentProps } from "react";
-import Link from "next/link";
+
 import { BandDoor } from "@/components/band-door";
 import { ArrowRight } from "lucide-react";
 import { DataChip } from "@/components/data-chip";
@@ -7,16 +8,12 @@ import { StrainRing } from "@/components/strain-ring";
 import { CITATIONS } from "@/lib/citations";
 import { getProfile } from "@/lib/profile-source";
 import { actionForLever } from "@/lib/protocol";
-import { roomFor } from "@/lib/room-source";
 import { METRICS } from "@/lib/score";
 import { SCORE_NAME, shownScore, shownWord } from "@/lib/strain-bands";
-import { PRESENTER_KEY } from "@/lib/tokens";
-import { loopingPulse, tracePath } from "@/lib/waveform";
+import { dayLabel } from "@/lib/format";
 
 const WRAP = "mx-auto w-full max-w-[75rem] px-5 sm:px-8";
 const WHO = "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)";
-const TILE_W = 1200;
-const TILE_H = 150;
 
 /**
  * A link from the landing page into the app. It is a full page load on purpose: the app opens on a clean
@@ -26,38 +23,14 @@ function AppLink(props: ComponentProps<"a">) {
   return <a {...props} />;
 }
 
-function PulseMark() {
-  return (
-    <span className="grid size-7 place-items-center rounded-lg bg-rose-soft" aria-hidden="true">
-      <svg viewBox="0 0 28 28" className="pulse-mark size-7">
-        <path d="M4 15h5l2.5-7 4 12 2.5-5H24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="stroke-rose" />
-      </svg>
-    </span>
-  );
-}
-
-/** The synthetic pulse, drawn twice side by side. The wrapper slides one tile to the left on a loop, on the compositor. No script. */
-function HeroWave() {
-  const d = tracePath(loopingPulse(), TILE_W, TILE_H);
-  return (
-    <div data-hero-wave aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[8%] h-28 opacity-25 [contain:paint] md:h-40">
-      <div className="hero-wave-track flex h-full w-[200%]">
-        {[0, 1].map((tile) => (
-          <svg key={tile} viewBox={`0 0 ${TILE_W} ${TILE_H}`} preserveAspectRatio="none" className="h-full w-1/2">
-            <path d={d} fill="none" strokeWidth="2" vectorEffect="non-scaling-stroke" className="stroke-teal" />
-          </svg>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 // One screen: the headline, a score read from a real band, two buttons (the demo, your own band). Then how it works, in three lines.
 export default async function Landing() {
   const profile = await getProfile();
-  const room = await roomFor(profile, PRESENTER_KEY);
   const { score } = profile.morning;
   const top = score.levers[0];
+  // The phone shows the same band on its best night of the week, with the worst night under it.
+  const best = profile.days.reduce<(typeof profile.days)[number] | null>((low, day) => (day.score && (!low?.score || day.score.heartStrain < low.score.heartStrain) ? day : low), null);
+  const bestScore = best?.score ?? score;
   const steps = [
     { title: "Your band measures", line: "Resting heart rate, HRV, breathing, sleep and steps, every night. No new hardware." },
     { title: "Vitals reads it", line: "Daily summaries from Sensor Bio, read-only. Each night is compared with your own normal, not an average person's." },
@@ -66,31 +39,22 @@ export default async function Landing() {
 
   return (
     <div className="page-glow">
-      <header data-section="top-bar" className="sticky top-[env(safe-area-inset-top)] z-40 border-b border-line bg-bg/80 backdrop-blur-md">
-        <div className={`${WRAP} flex h-16 items-center gap-6`}>
-          <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 text-lg font-semibold tracking-tight">
-            <PulseMark />
-            Vitals
-          </Link>
-        </div>
-      </header>
+      <SiteNav section="top-bar" />
 
       <main>
-        <section data-section="hero" className="relative">
-          <HeroWave />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-bg),transparent_20%,transparent_80%,var(--color-bg))]" />
+        <section data-section="hero" className="hero-orange relative -mt-16 pt-16 text-ivory">
           <div className={`${WRAP} relative grid min-h-[calc(100svh-4rem)] items-center gap-10 py-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14`}>
             <div>
-              <p className="text-xs font-semibold tracking-[0.08em] text-rose uppercase" data-hero-stat>
-                The world&apos;s #1 killer.{" "}
+              <p className="text-xs font-semibold tracking-[0.08em] text-[#ffe0c0] uppercase" data-hero-stat>
+                World Health Organization:{" "}
                 <a href={WHO} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
                   19.8M deaths in 2022
                 </a>
               </p>
-              <h1 className="display mt-4 text-[2.5rem] leading-[1.05] font-semibold sm:text-6xl xl:text-7xl">
-                Heart disease takes years. Start tonight.
+              <h1 className="hero-title mt-4 text-[2.25rem] leading-[1.08] font-semibold sm:text-5xl xl:text-6xl">
+                Heart disease is the #1 killer of humans. Start your prevention today.
               </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+              <p className="mt-5 max-w-xl text-lg leading-relaxed font-medium text-ivory">
                 Vitals reads your Sensor Bio band, shows how well your heart recovered overnight, and gives you a plan to bring that number up.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -98,38 +62,39 @@ export default async function Landing() {
                   id="hero-cta"
                   href="/demo"
                   data-cta
-                  className="cta inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-rose px-8 text-lg font-semibold text-bg hover:brightness-110"
+                  className="cta inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-white px-8 text-lg font-semibold text-ink hover:bg-ivory"
                 >
                   See the demo
                   <ArrowRight className="size-5" aria-hidden />
                 </AppLink>
-                <BandDoor className="cta inline-flex min-h-14 items-center justify-center rounded-full border border-ink/25 px-8 text-lg font-semibold hover:border-ink" />
+                <BandDoor className="cta inline-flex min-h-14 items-center justify-center rounded-full border-2 border-ivory/80 px-8 text-lg font-semibold text-ivory hover:border-ivory" />
               </div>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-ivory">
                 The demo is one real week from one band, no sign-up. Have a private link from the event? Open your own numbers.
               </p>
-              <p className="mt-3 text-sm text-muted" data-built-on>
+              <p className="mt-3 text-sm text-ivory" data-built-on>
                 Built on the{" "}
-                <a href="https://sensorbio.com" target="_blank" rel="noreferrer" className="font-medium text-ink underline underline-offset-4">
+                <a href="https://sensorbio.com" target="_blank" rel="noreferrer" className="font-medium text-ivory underline underline-offset-4">
                   Sensor Bio band
                 </a>
                 . Not affiliated with Sensor Bio.
               </p>
             </div>
 
-            <figure data-phone-mock className="phone-frame mx-auto w-full max-w-[19.5rem] rounded-[2.4rem] bg-bg p-5">
+            <figure data-phone-mock className="phone-frame mx-auto w-full max-w-[19.5rem] rounded-[2.4rem] bg-bg p-5 text-ink">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-                <span>{profile.morning.title}</span>
+                <span>{best ? `Best night, ${dayLabel(best.date)}` : profile.morning.title}</span>
                 <DataChip profile={profile} />
               </div>
-              <StrainRing strain={score.heartStrain} word={shownWord(score.heartStrain)} className="mx-auto mt-3 w-44 xl:w-48" />
+              <StrainRing strain={bestScore.heartStrain} word={shownWord(bestScore.heartStrain)} className="mx-auto mt-3 w-44 xl:w-48" />
               <p className="mt-2 text-center text-sm leading-snug font-semibold">
-                {SCORE_NAME} {shownScore(score.heartStrain)}
-                {room.percentWorse !== null && <>, lower than {room.percentWorse}% of other bands</>}.
+                {SCORE_NAME} {shownScore(bestScore.heartStrain)}, every signal near this band&apos;s normal.
               </p>
               <div className="featured mt-4 rounded-2xl p-3.5">
-                <p className="text-xs text-muted">Change this first</p>
-                <p className="mt-0.5 font-semibold">{METRICS[top.metric].label}</p>
+                <p className="text-xs text-muted">Same band, worst night that week</p>
+                <p className="mt-0.5 font-semibold">
+                  {SCORE_NAME} {shownScore(score.heartStrain)}: {METRICS[top.metric].label}
+                </p>
                 {!top.nearBaseline && (
                   <p className="mt-1.5 text-xs leading-snug">
                     <span className="text-rose">Try tonight: </span>
