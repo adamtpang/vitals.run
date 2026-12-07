@@ -38,7 +38,7 @@ export function SiteNav({ current, section }: { current?: string; section?: stri
           ))}
         </nav>
         <Link href="/demo" className="nav-button ml-auto inline-flex min-h-10 items-center rounded-full bg-rose px-5 text-sm text-bg hover:brightness-110 md:ml-0">
-          See the demo
+          Demo
         </Link>
       </div>
     </header>

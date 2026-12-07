@@ -2,20 +2,25 @@ import { ViewTransition } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AlertsButton } from "@/components/alerts-button";
+import { CheckinsProvider } from "@/components/checkins";
 import { Chip } from "@/components/chip";
 import { CoachDrawer } from "@/components/coach-drawer";
 import { CoachPanel } from "@/components/coach-panel";
 import { DataChip } from "@/components/data-chip";
+import { TrendChart, type ChartPoint } from "@/components/experiment-chart";
 import { Fold } from "@/components/fold";
 import { HowMade } from "@/components/how-made";
 import { NightRead, StrainScale } from "@/components/night-read";
+import { PlanMonth } from "@/components/plan-month";
+import { PlanToday } from "@/components/plan-today";
 import { PulseTerrain } from "@/components/pulse-terrain";
 import { TONE_TEXT, strainTone } from "@/components/strain-ring";
 import { TabBar } from "@/components/tab-bar";
 import { WhatIfNumber, WhatIfProvider, WhatIfSwitch } from "@/components/what-if";
 import { citation, shortRef } from "@/lib/citations";
 import { SIGNAL_UNIT, coachContext, showSignal, whatIfTable } from "@/lib/forecast";
-import type { Profile } from "@/lib/profile";
+import { planFor } from "@/lib/plan";
+import type { Profile, ScoredDay } from "@/lib/profile";
 import { actionForLever } from "@/lib/protocol";
 import type { RoomContext } from "@/lib/room-source";
 import { METRICS, STREAK_COPY, streakStates, type Lever, type MetricId } from "@/lib/score";
@@ -125,6 +130,11 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
     };
   };
   const adverse = score.levers.filter((l) => !l.nearBaseline).map((l) => l.metric);
+  const token = demo ? DEMO_TOKEN : base.slice("/p/".length);
+  const plan = planFor(score, profile.protocol);
+  const charted = profile.days.filter((d) => d.score || d.pending);
+  const series = (pick: (d: ScoredDay) => number | undefined): ChartPoint[] => charted.map((d) => ({ date: d.date, value: pick(d), pending: d.pending }));
+  const marks = { crash: profile.crashDays, experiment: [] };
 
   return (
     <WhatIfProvider table={whatIfTable(score)}>
@@ -209,6 +219,34 @@ export function ScoreHome({ profile, base, demo, room }: { profile: Profile; bas
             </Fold>
           </section>
         </div>
+
+        <section aria-labelledby="plan-title" className="mt-12 xl:max-w-2xl" data-plan-inline>
+          <h2 id="plan-title" className="display text-3xl xl:text-4xl">
+            Your game plan
+          </h2>
+          <p className="mt-1 text-muted">Built from your number. Start any day.</p>
+          <CheckinsProvider token={token} demo={demo}>
+            <div className="mt-5">
+              <PlanToday plan={plan} />
+              <PlanMonth plan={plan} />
+            </div>
+          </CheckinsProvider>
+        </section>
+
+        <section aria-labelledby="data-title" className="mt-12" data-week-inline>
+          <h2 id="data-title" className="display text-3xl xl:text-4xl">
+            Your week
+          </h2>
+          <p className="mt-1 text-muted">Dotted line: your normal.</p>
+          <div className="surface mt-5 rounded-3xl p-5 xl:grid xl:grid-cols-[1.25fr_1fr] xl:gap-x-12 xl:p-8">
+            <TrendChart title={SCORE_NAME} points={series((d) => (d.score ? shownScore(d.score.heartStrain) : undefined))} min={0} max={100} height={220} main status {...marks} />
+            <div className="mt-8 grid gap-8 sm:grid-cols-3 xl:mt-0 xl:grid-cols-1 xl:gap-4">
+              <TrendChart title="Resting heart rate, bpm" points={series((d) => d.rhr)} baseline={profile.baselineDisplay.rhr} height={150} {...marks} />
+              <TrendChart title="HRV (RMSSD), ms" points={series((d) => d.hrv)} baseline={profile.baselineDisplay.hrv} height={150} {...marks} />
+              <TrendChart title="Sleep score" points={series((d) => d.sleepScore)} height={150} {...marks} />
+            </div>
+          </div>
+        </section>
       </main>
 </ViewTransition>
       <TabBar base={base} active="today" />
